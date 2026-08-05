@@ -127,6 +127,38 @@
             color: white;
         }
 
+        /* --- NASH HIGHLIGHT BUTTON & BOX STYLES --- */
+        .term-badge {
+            display: inline-block;
+            background-color: #e2e8f0;
+            color: #2c5282;
+            border: 1px solid #3182ce;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 13px;
+            margin-left: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .term-badge:hover {
+            background-color: #3182ce;
+            color: white;
+        }
+        .detail-box {
+            display: none;
+            background: #f7fafc;
+            border-left: 4px solid #dd6b20;
+            border-right: 1px solid #e2e8f0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 15px;
+            margin-top: 12px;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -206,7 +238,6 @@
             
             <div class="grid-header">Liver Enzymes (Hepatic Biomarkers)</div>
             <div class="tabs-grid">
-                <!-- ACTIVATED SGPT / ALT TAB -->
                 <a href="#sgpt-sec" class="custom-tab lft-highlight">SGPT / ALT</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for SGOT / AST coming soon!'); return false;">SGOT / AST</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for ALP coming soon!'); return false;">Alkaline Phosphatase (ALP)</a>
@@ -240,7 +271,17 @@
                     <li><strong>High SGPT / ALT Levels:</strong> Indicates active liver cell inflammation or destruction. Major clinical causes include:
                         <ul>
                             <li><strong>Viral Hepatitis:</strong> Acute or chronic infections (Hepatitis A, B, C, Delta, E).</li>
-                            <li><strong>Fatty Liver Disease:</strong> Non-Alcoholic Fatty Liver Disease (NAFLD) or NASH.</li>
+                            <li><strong>Fatty Liver Disease:</strong> Non-Alcoholic Fatty Liver Disease (NAFLD) or 
+                                <!-- HIGHLIGHTED NASH BADGE/BUTTON -->
+                                <a href="javascript:void(0)" class="term-badge" onclick="toggleBox('nash-info')">NASH ℹ️</a>
+                            </li>
+
+                            <!-- HIDDEN DETAILS BOX FOR NASH -->
+                            <div id="nash-info" class="detail-box">
+                                <strong>What is NASH?</strong><br>
+                                <strong>NASH (Non-Alcoholic Steatohepatitis)</strong> is an advanced, severe form of Non-Alcoholic Fatty Liver Disease (NAFLD). In NASH, fat accumulation in the liver is accompanied by active inflammation and liver cell damage. If left unmanaged, NASH can progress to progressive liver scarring (fibrosis) or Cirrhosis.
+                            </div>
+
                             <li><strong>Alcoholic Liver Disease:</strong> Direct toxic damage to liver cells from heavy alcohol intake.</li>
                             <li><strong>Medications & Toxins:</strong> Overuse of paracetamol, antibiotics, statins, or herbal supplements.</li>
                         </ul>
@@ -307,6 +348,18 @@
             <p>&copy; 2026 Lab Test Guide. Designed for Medical Education.</p>
         </div>
     </footer>
+
+    <!-- JAVASCRIPT FOR TOGGLING NASH BOX -->
+    <script>
+        function toggleBox(boxId) {
+            var box = document.getElementById(boxId);
+            if (box.style.display === "block") {
+                box.style.display = "none";
+            } else {
+                box.style.display = "block";
+            }
+        }
+    </script>
 
 </body>
 </html>
