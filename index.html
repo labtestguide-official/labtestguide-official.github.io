@@ -40,14 +40,16 @@
             color: var(--primary-color);
             text-decoration: none;
         }
-        .search-box {
+        
+        /* --- SMART AUTO-SUGGEST SEARCH BAR --- */
+        .search-wrapper {
             position: relative;
             width: 100%;
-            max-width: 350px;
+            max-width: 420px;
         }
         .search-box input {
             width: 100%;
-            padding: 10px 15px;
+            padding: 12px 18px;
             border: 2px solid var(--border-color);
             border-radius: 8px;
             font-size: 14px;
@@ -57,6 +59,50 @@
         }
         .search-box input:focus {
             border-color: var(--primary-color);
+        }
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+            max-height: 280px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+        .suggestion-header {
+            padding: 8px 15px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #718096;
+            background: #edf2f7;
+            text-transform: uppercase;
+        }
+        .suggestion-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        .suggestion-item:hover {
+            background-color: #ebf8ff;
+            color: var(--primary-color);
+        }
+        .suggestion-item .panel-tag {
+            font-size: 11px;
+            background: #e2e8f0;
+            padding: 3px 8px;
+            border-radius: 12px;
+            color: #4a5568;
+            font-weight: bold;
         }
 
         .container {
@@ -84,20 +130,18 @@
         .card:hover {
             transform: translateY(-4px);
         }
-        .card-icon {
-            width: 60px;
-            height: 60px;
+        .icon-box {
+            width: 65px;
+            height: 65px;
             margin: 0 auto 15px auto;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #ebf8ff;
-            border-radius: 50%;
         }
-        .card-icon svg {
-            width: 34px;
-            height: 34px;
-            fill: var(--primary-color);
+        .icon-box svg {
+            width: 36px;
+            height: 36px;
         }
         .card h3 {
             color: #1a202c;
@@ -137,12 +181,15 @@
 </head>
 <body>
 
-    <!-- MAIN HEADER WITH LOGO AND SEARCH BAR -->
+    <!-- HEADER WITH SMART AUTO-SUGGEST SEARCH -->
     <header>
         <div class="header-container">
             <a href="index.html" class="logo">Lab Test Guide</a>
-            <div class="search-box">
-                <input type="text" id="searchInput" onkeyup="filterCards()" placeholder="Search lab tests (CBC, LFT, RFT, TSH...)...">
+            <div class="search-wrapper">
+                <div class="search-box">
+                    <input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="Type any test (Hb, TSH, SGPT, Bilirubin...)..." autocomplete="off">
+                </div>
+                <div id="suggestionsBox" class="search-suggestions"></div>
             </div>
         </div>
     </header>
@@ -152,10 +199,11 @@
         
         <div class="dashboard-grid" id="cardGrid">
             <!-- 1. CBC CARD -->
-            <div class="card" data-title="complete blood count cbc hemoglobin wbc rbc platelet">
+            <div class="card" data-title="complete blood count cbc hemoglobin hb wbc tlc rbc platelet pcv mcv mch mchc rdw neutrophils lymphocytes eosinophils monocytes">
                 <div>
-                    <div class="card-icon" style="background: #fff5f5;">
-                        <svg viewBox="0 0 24 24" style="fill: #e53e3e;"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                    <div class="icon-box" style="background: #fff5f5;">
+                        <!-- Blood Drop SVG Icon -->
+                        <svg viewBox="0 0 24 24" fill="#e53e3e"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
                     </div>
                     <h3>Complete Blood Count (CBC)</h3>
                     <p>Detailed evaluation covering Hemoglobin (Hb), WBC differentials, RBC indices, and Platelets.</p>
@@ -164,10 +212,11 @@
             </div>
 
             <!-- 2. LFT CARD -->
-            <div class="card" data-title="liver function tests lft sgpt alt bilirubin albumin sgot ast">
+            <div class="card" data-title="liver function tests lft sgpt alt bilirubin albumin sgot ast alp ggt direct bilirubin indirect bilirubin total protein globulin a/g ratio nash">
                 <div>
-                    <div class="card-icon" style="background: #ebf8ff;">
-                        <svg viewBox="0 0 24 24" style="fill: #3182ce;"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                    <div class="icon-box" style="background: #ebf8ff;">
+                        <!-- Liver/Stethoscope Medical SVG Icon -->
+                        <svg viewBox="0 0 24 24" fill="#3182ce"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
                     </div>
                     <h3>Liver Function Tests (LFT)</h3>
                     <p>Comprehensive insights covering all key liver parameters including SGPT, Bilirubin, and Albumin.</p>
@@ -176,10 +225,11 @@
             </div>
 
             <!-- 3. RFT CARD -->
-            <div class="card" data-title="kidney function tests rft renal creatinine urea bun">
+            <div class="card" data-title="kidney function tests rft renal creatinine urea bun uric acid electrolytes sodium potassium chloride">
                 <div>
-                    <div class="card-icon" style="background: #f0fff4;">
-                        <svg viewBox="0 0 24 24" style="fill: #38a169;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
+                    <div class="icon-box" style="background: #f0fff4;">
+                        <!-- Kidney/Renal SVG Icon -->
+                        <svg viewBox="0 0 24 24" fill="#38a169"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
                     </div>
                     <h3>Kidney Function Tests (RFT)</h3>
                     <p>Full clinical guide tracking Renal Health, Serum Creatinine, Blood Urea, and BUN levels.</p>
@@ -188,10 +238,11 @@
             </div>
 
             <!-- 4. LIPID PROFILE CARD -->
-            <div class="card" data-title="lipid profile panel cholesterol triglycerides hdl ldl vldl heart">
+            <div class="card" data-title="lipid profile panel cholesterol triglycerides hdl ldl vldl heart non-hdl lipid">
                 <div>
-                    <div class="card-icon" style="background: #fff5f5;">
-                        <svg viewBox="0 0 24 24" style="fill: #e53e3e;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <div class="icon-box" style="background: #fff5f5;">
+                        <!-- Heart SVG Icon -->
+                        <svg viewBox="0 0 24 24" fill="#e53e3e"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                     </div>
                     <h3>Lipid Profile Panel</h3>
                     <p>Comprehensive lipid assessment covering Cholesterol, Triglycerides, HDL, LDL, and VLDL ratios.</p>
@@ -200,10 +251,11 @@
             </div>
 
             <!-- 5. TFT CARD -->
-            <div class="card" data-title="thyroid function tests tft tsh free t3 ft4 total t4 antibodies">
+            <div class="card" data-title="thyroid function tests tft tsh free t3 ft4 free t4 ft3 total t4 total t3 anti-tpo anti-tg thyroglobulin">
                 <div>
-                    <div class="card-icon" style="background: #faf5ff;">
-                        <svg viewBox="0 0 24 24" style="fill: #8e44ad;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <div class="icon-box" style="background: #faf5ff;">
+                        <!-- Thyroid/Butterfly Medical SVG Icon -->
+                        <svg viewBox="0 0 24 24" fill="#8e44ad"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
                     </div>
                     <h3>Thyroid Function Tests (TFT)</h3>
                     <p>Comprehensive evaluation covering TSH, Free T3, Free T4, Total T3, Total T4, and Thyroid Antibodies.</p>
@@ -219,21 +271,88 @@
         </div>
     </footer>
 
-    <!-- LIVE SEARCH FUNCTIONALITY -->
+    <!-- COMPLETE PARAMETER DIRECTORY & AUTO-SUGGEST JAVASCRIPT -->
     <script>
-        function filterCards() {
-            var input = document.getElementById('searchInput').value.toLowerCase();
-            var cards = document.getElementsByClassName('card');
+        // MASTER DATABASE OF ALL TEST PARAMETERS AND TARGET LINKS
+        const masterParameters = [
+            { label: "Hemoglobin (Hb)", url: "cbc-parameter.html", panel: "CBC" },
+            { label: "Total RBC Count", url: "cbc-test.html#rbc-sec", panel: "CBC" },
+            { label: "Total WBC (TLC)", url: "cbc-test.html#wbc-sec", panel: "CBC" },
+            { label: "Platelet Count (PLT)", url: "cbc-test.html#plt-sec", panel: "CBC" },
+            { label: "PCV / Hematocrit", url: "cbc-test.html", panel: "CBC" },
+            { label: "MCV / MCH / MCHC", url: "cbc-test.html", panel: "CBC" },
+            { label: "SGPT / ALT (Liver Enzyme)", url: "lft-test.html#sgpt-sec", panel: "LFT" },
+            { label: "Total Bilirubin (Jaundice Test)", url: "lft-test.html#bili-sec", panel: "LFT" },
+            { label: "Serum Albumin", url: "lft-test.html#alb-sec", panel: "LFT" },
+            { label: "SGOT / AST", url: "lft-test.html", panel: "LFT" },
+            { label: "Alkaline Phosphatase (ALP)", url: "lft-test.html", panel: "LFT" },
+            { label: "TSH (Thyroid Stimulating)", url: "tft-test.html#tsh-sec", panel: "TFT" },
+            { label: "Free T4 (FT4)", url: "tft-test.html", panel: "TFT" },
+            { label: "Free T3 (FT3)", url: "tft-test.html", panel: "TFT" },
+            { label: "Total T4 / Total T3", url: "tft-test.html", panel: "TFT" },
+            { label: "Anti-TPO Antibodies", url: "tft-test.html", panel: "TFT" },
+            { label: "Serum Creatinine", url: "rft-test.html", panel: "RFT" },
+            { label: "Blood Urea / BUN", url: "rft-test.html", panel: "RFT" },
+            { label: "Total Cholesterol", url: "lipid-test.html", panel: "Lipid Profile" },
+            { label: "Triglycerides", url: "lipid-test.html", panel: "Lipid Profile" },
+            { label: "HDL / LDL / VLDL", url: "lipid-test.html", panel: "Lipid Profile" }
+        ];
 
-            for (var i = 0; i < cards.length; i++) {
-                var titleData = cards[i].getAttribute('data-title').toLowerCase();
-                if (titleData.indexOf(input) > -1) {
+        function handleSearch() {
+            const inputVal = document.getElementById('searchInput').value.toLowerCase().trim();
+            const suggestionsBox = document.getElementById('suggestionsBox');
+            const cards = document.getElementsByClassName('card');
+
+            // 1. Filter Grid Cards
+            for (let i = 0; i < cards.length; i++) {
+                let titleData = cards[i].getAttribute('data-title').toLowerCase();
+                if (inputVal === "" || titleData.indexOf(inputVal) > -1) {
                     cards[i].style.display = "";
                 } else {
                     cards[i].style.display = "none";
                 }
             }
+
+            // 2. Generate Interactive Suggestions Dropdown ("Did you mean to view...")
+            suggestionsBox.innerHTML = '';
+            if (inputVal.length > 0) {
+                const matches = masterParameters.filter(item => 
+                    item.label.toLowerCase().includes(inputVal) || 
+                    item.panel.toLowerCase().includes(inputVal)
+                );
+
+                if (matches.length > 0) {
+                    suggestionsBox.style.display = 'block';
+                    
+                    // Add Title
+                    const header = document.createElement('div');
+                    header.className = 'suggestion-header';
+                    header.innerText = 'Are you looking for these parameters?';
+                    suggestionsBox.appendChild(header);
+
+                    matches.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = 'suggestion-item';
+                        div.innerHTML = `<span>🔍 <strong>${item.label}</strong></span> <span class="panel-tag">${item.panel}</span>`;
+                        div.onclick = function() {
+                            window.location.href = item.url;
+                        };
+                        suggestionsBox.appendChild(div);
+                    });
+                } else {
+                    suggestionsBox.style.display = 'none';
+                }
+            } else {
+                suggestionsBox.style.display = 'none';
+            }
         }
+
+        // Close Suggestion Dropdown when clicking anywhere outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.search-wrapper')) {
+                document.getElementById('suggestionsBox').style.display = 'none';
+            }
+        });
     </script>
 
 </body>
