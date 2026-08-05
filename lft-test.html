@@ -238,6 +238,7 @@
             
             <div class="grid-header">Liver Enzymes (Hepatic Biomarkers)</div>
             <div class="tabs-grid">
+                <!-- ACTIVATED SGPT / ALT TAB -->
                 <a href="#sgpt-sec" class="custom-tab lft-highlight">SGPT / ALT</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for SGOT / AST coming soon!'); return false;">SGOT / AST</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for ALP coming soon!'); return false;">Alkaline Phosphatase (ALP)</a>
@@ -246,7 +247,8 @@
 
             <div class="grid-header">Bilirubin & Pigments</div>
             <div class="tabs-grid">
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for Total Bilirubin coming soon!'); return false;">Total Bilirubin</a>
+                <!-- ACTIVATED TOTAL BILIRUBIN TAB -->
+                <a href="#bili-sec" class="custom-tab lft-highlight">Total Bilirubin</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for Direct Bilirubin coming soon!'); return false;">Direct Bilirubin</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for Indirect Bilirubin coming soon!'); return false;">Indirect Bilirubin</a>
             </div>
@@ -272,11 +274,9 @@
                         <ul>
                             <li><strong>Viral Hepatitis:</strong> Acute or chronic infections (Hepatitis A, B, C, Delta, E).</li>
                             <li><strong>Fatty Liver Disease:</strong> Non-Alcoholic Fatty Liver Disease (NAFLD) or 
-                                <!-- HIGHLIGHTED NASH BADGE/BUTTON -->
                                 <a href="javascript:void(0)" class="term-badge" onclick="toggleBox('nash-info')">NASH ℹ️</a>
                             </li>
 
-                            <!-- HIDDEN DETAILS BOX FOR NASH -->
                             <div id="nash-info" class="detail-box">
                                 <strong>What is NASH?</strong><br>
                                 <strong>NASH (Non-Alcoholic Steatohepatitis)</strong> is an advanced, severe form of Non-Alcoholic Fatty Liver Disease (NAFLD). In NASH, fat accumulation in the liver is accompanied by active inflammation and liver cell damage. If left unmanaged, NASH can progress to progressive liver scarring (fibrosis) or Cirrhosis.
@@ -297,11 +297,23 @@
             </ul>
 
             <h2>2. Bilirubin Metabolism & Cleansing</h2>
-            <p>Bilirubin is a byproduct of red blood cell breakdown that must be processed by the liver for excretion:</p>
-            <ul>
-                <li><strong>Total Bilirubin:</strong> High levels cause Jaundice (yellow eyes and skin).</li>
-                <li><strong>Direct Bilirubin:</strong> Points toward biliary blockage or drainage issues.</li>
-            </ul>
+            <p>Bilirubin is an orange-yellow pigment formed during the normal breakdown of red blood cells. The liver processes bilirubin so it can be safely excreted from the body.</p>
+            
+            <!-- DETAILED SECTION FOR TOTAL BILIRUBIN -->
+            <div id="bili-sec">
+                <h3>Total Bilirubin</h3>
+                <p>Total Bilirubin measures the combined amount of both Unconjugated (Indirect) and Conjugated (Direct) bilirubin in blood serum. Elevated levels cause Hyperbilirubinemia, clinically manifesting as <strong>Jaundice</strong> (yellowing of skin and eyes).</p>
+                <ul>
+                    <li><strong>High Total Bilirubin (Hyperbilirubinemia):</strong> Caused by three main medical factors:
+                        <ul>
+                            <li><strong>Pre-Hepatic (Hemolytic):</strong> Excessive red blood cell destruction (e.g., Hemolytic Anemia, Malaria, Thalassemia).</li>
+                            <li><strong>Hepatic (Liver Cell Damage):</strong> Inability of damaged liver cells to clear bilirubin (e.g., Acute Hepatitis, Cirrhosis, Toxic drug injury).</li>
+                            <li><strong>Post-Hepatic (Biliary Obstruction):</strong> Blockage of bile ducts preventing drainage (e.g., Gallstones, Biliary Stricture, Pancreatic mass).</li>
+                        </ul>
+                    </li>
+                    <li><strong>Low Total Bilirubin:</strong> Generally not clinically concerning and usually indicates normal clearance.</li>
+                </ul>
+            </div>
 
             <h2>3. Synthetic Function Markers</h2>
             <p>The liver manufactures essential proteins needed for blood volume and defense:</p>
@@ -325,14 +337,14 @@
                         <td>Most specific marker for liver injury</td>
                     </tr>
                     <tr>
+                        <td><strong>Total Bilirubin</strong></td>
+                        <td>0.2 - 1.2 mg/dL</td>
+                        <td>Jaundice and hemolysis screening</td>
+                    </tr>
+                    <tr>
                         <td><strong>SGOT / AST</strong></td>
                         <td>&lt; 40 U/L</td>
                         <td>Hepatic and muscular tissue biomarker</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Total Bilirubin</strong></td>
-                        <td>0.2 - 1.2 mg/dL</td>
-                        <td>Jaundice evaluation</td>
                     </tr>
                 </tbody>
             </table>
