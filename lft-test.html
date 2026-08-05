@@ -127,7 +127,7 @@
             color: white;
         }
 
-        /* --- NASH HIGHLIGHT BUTTON & BOX STYLES --- */
+        /* --- HIGHLIGHT BADGE & POPUP BOX STYLES --- */
         .term-badge {
             display: inline-block;
             background-color: #e2e8f0;
@@ -319,7 +319,7 @@
             <h2>3. Synthetic Function Markers</h2>
             <p>The liver manufactures essential proteins needed to maintain oncotic pressure, transport hormones, and support immune function.</p>
             
-            <!-- DETAILED SECTION FOR ALBUMIN -->
+            <!-- DETAILED SECTION FOR ALBUMIN WITH DEHYDRATION POPUP -->
             <div id="alb-sec">
                 <h3>Serum Albumin</h3>
                 <p>Albumin is the most abundant serum protein produced exclusively by the liver. It prevents fluid from leaking out of blood vessels into surrounding tissues (oncotic pressure) and carries vital substances like hormones, vitamins, and drugs throughout the body.</p>
@@ -332,7 +332,16 @@
                             <li><strong>Chronic Inflammation or Infection:</strong> Systemic illness causes decreased liver production of negative acute-phase proteins.</li>
                         </ul>
                     </li>
-                    <li><strong>Hyperalbuminemia (High Serum Albumin &gt; 5.2 g/dL):</strong> Almost universally caused by severe <strong>dehydration</strong> or hemoconcentration (reduced blood plasma volume).</li>
+                    <li><strong>Hyperalbuminemia (High Serum Albumin &gt; 5.2 g/dL):</strong> Almost universally caused by severe 
+                        <!-- HIGHLIGHTED DEHYDRATION BADGE -->
+                        <a href="javascript:void(0)" class="term-badge" onclick="toggleBox('dehydration-info')">Dehydration ℹ️</a>
+                    </li>
+
+                    <!-- HIDDEN DETAILS BOX FOR DEHYDRATION -->
+                    <div id="dehydration-info" class="detail-box">
+                        <strong>What is Dehydration in Blood Testing?</strong><br>
+                        <strong>Dehydration</strong> occurs when the body loses more fluids (water) than it takes in. In blood lab tests, reduced fluid volume causes blood fluid (plasma) to shrink, making circulating proteins like Albumin appear artificially concentrated (Hemoconcentration). Common causes include severe vomiting, diarrhea, inadequate daily water intake, or excessive sweating.
+                    </div>
                 </ul>
             </div>
 
@@ -376,7 +385,7 @@
         </div>
     </footer>
 
-    <!-- JAVASCRIPT FOR TOGGLING NASH BOX -->
+    <!-- JAVASCRIPT FOR TOGGLING BOXES (NASH & DEHYDRATION) -->
     <script>
         function toggleBox(boxId) {
             var box = document.getElementById(boxId);
