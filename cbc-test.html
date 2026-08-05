@@ -218,7 +218,8 @@
 
             <div class="grid-header">White Blood Cells (WBC Line)</div>
             <div class="tabs-grid">
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for TLC coming soon!'); return false;">Total WBC (TLC)</a>
+                <!-- ACTIVE: Total WBC (TLC) Link -->
+                <a href="#wbc-sec" class="custom-tab hb-highlight">Total WBC (TLC)</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for Neutrophils coming soon!'); return false;">Neutrophils</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for Lymphocytes coming soon!'); return false;">Lymphocytes</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for Eosinophils coming soon!'); return false;">Eosinophils</a>
@@ -256,8 +257,19 @@
             </ul>
 
             <h2>2. Total & Differential White Blood Cell (WBC) Count</h2>
-            <p>White Blood Cells form the core of the body's immune defense mechanism. A differential count breaks down total WBCs into five distinct types:</p>
+            <p>White Blood Cells form the core of the body's immune defense mechanism against infectious agents, inflammatory triggers, and foreign cells.</p>
             
+            <!-- DETAILED SECTION FOR TOTAL WBC (TLC) -->
+            <div id="wbc-sec">
+                <h3>Total Leukocyte Count (TLC / Total WBC Count)</h3>
+                <p>Total WBC count reflects the overall quantity of leukocytes present in circulating blood. It is a primary clinical indicator of infection, immune response, and physiological stress.</p>
+                <ul>
+                    <li><strong>Leukocytosis (High WBC Count > 11,000 /µL):</strong> Commonly triggered by acute bacterial or severe viral infections, active systemic inflammation, tissue necrosis, severe physical stress, corticosteroid medication, or hematological malignancies such as Leukemia.</li>
+                    <li><strong>Leukopenia (Low WBC Count < 4,000 /µL):</strong> Indicates an impaired immune system. Causes include severe acute viral infections (such as Typhoid, HIV, or Dengue), bone marrow failure/suppression, autoimmune disorders (e.g., Lupus), radiation therapy, or chemotherapy.</li>
+                </ul>
+            </div>
+
+            <h3>Differential WBC Breakdown</h3>
             <ul>
                 <li><strong>Neutrophils:</strong> Primary defense against acute bacterial infections.</li>
                 <li><strong>Lymphocytes:</strong> Central to viral immunity and antibody production.</li>
@@ -298,9 +310,9 @@
                         <td>Oxygen carrying capacity</td>
                     </tr>
                     <tr>
-                        <td><strong>Total WBC Count</strong></td>
+                        <td><strong>Total WBC Count (TLC)</strong></td>
                         <td>4,000 - 11,000 /µL</td>
-                        <td>Immune response status</td>
+                        <td>Immune response and infection tracking</td>
                     </tr>
                     <tr>
                         <td><strong>Platelet Count</strong></td>
