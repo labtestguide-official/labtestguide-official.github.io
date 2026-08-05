@@ -201,12 +201,13 @@
 
             <!-- --- PARAMETER TABS SYSTEM --- -->
             <h2>Explore Specific CBC Parameters</h2>
-            <p style="font-size: 14px; color: #4a5568;">Click on any parameter below to view its clinical details:</p>
+            <p style="font-size: 14px; color: #4a5568;">Click on any highlighted parameter below to view its clinical details:</p>
             
             <div class="grid-header">Red Blood Cells (RBC Line)</div>
             <div class="tabs-grid">
+                <!-- ACTIVE: Hb Link -->
                 <a href="cbc-parameter.html" class="custom-tab hb-highlight">Hemoglobin (Hb)</a>
-                <!-- ACTIVATED TOTAL RBC COUNT TAB -->
+                <!-- ACTIVE: Total RBC Link -->
                 <a href="#rbc-sec" class="custom-tab hb-highlight">Total RBC Count</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for PCV coming soon!'); return false;">PCV / Hematocrit</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for MCV coming soon!'); return false;">MCV</a>
@@ -226,7 +227,8 @@
 
             <div class="grid-header">Platelets and Indices (PLT Line)</div>
             <div class="tabs-grid">
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for Platelets coming soon!'); return false;">Platelet Count</a>
+                <!-- ACTIVE: Platelet Count Link -->
+                <a href="#plt-sec" class="custom-tab hb-highlight">Platelet Count</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for MPV coming soon!'); return false;">MPV</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for PDW coming soon!'); return false;">PDW</a>
             </div>
@@ -263,11 +265,17 @@
             </ul>
 
             <h2>3. Platelet (PLT) Count & Indices</h2>
-            <p>Platelets are critical components involved in blood clotting and wound repair.</p>
-            <ul>
-                <li><strong>Thrombocytopenia (Low Platelets):</strong> Risk of easy bruising and spontaneous bleeding (e.g., Dengue fever, ITP).</li>
-                <li><strong>Thrombocytosis (High Platelets):</strong> Reactive surge secondary to acute inflammation, infection, or iron deficiency.</li>
-            </ul>
+            <p>Platelets are specialized cell fragments essential for blood coagulation, hemostasis, and tissue repair.</p>
+            
+            <!-- DETAILED SECTION FOR PLATELET COUNT -->
+            <div id="plt-sec">
+                <h3>Total Platelet Count (PLT)</h3>
+                <p>Platelet count measures the number of platelets circulating in the blood. They act as the body's primary defense against bleeding by forming temporary blood clots.</p>
+                <ul>
+                    <li><strong>Thrombocytopenia (Low Platelet Count):</strong> Drops below 150,000 /µL. Increases the risk of spontaneous bleeding, nosebleeds, and petechiae (small red dots on skin). Common causes include viral infections (such as Dengue or Dengue Hemorrhagic Fever), Idiopathic Thrombocytopenic Purpura (ITP), drug-induced suppression, or bone marrow disorders.</li>
+                    <li><strong>Thrombocytosis (High Platelet Count):</strong> Rises above 450,000 /µL. Can be reactive due to systemic acute inflammation, iron deficiency anemia, post-splenectomy, or clonal myeloproliferative disorders.</li>
+                </ul>
+            </div>
 
             <h2>Standard Clinical Reference Ranges</h2>
             <table>
@@ -297,7 +305,7 @@
                     <tr>
                         <td><strong>Platelet Count</strong></td>
                         <td>150,000 - 450,000 /µL</td>
-                        <td>Hemostasis and clotting</td>
+                        <td>Hemostasis and clotting capability</td>
                     </tr>
                 </tbody>
             </table>
