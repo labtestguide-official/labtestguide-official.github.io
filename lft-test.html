@@ -256,7 +256,8 @@
             <div class="grid-header">Synthetic Function (Proteins)</div>
             <div class="tabs-grid">
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for Total Protein coming soon!'); return false;">Total Protein</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for Albumin coming soon!'); return false;">Albumin</a>
+                <!-- ACTIVATED ALBUMIN TAB -->
+                <a href="#alb-sec" class="custom-tab lft-highlight">Albumin</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for Globulin coming soon!'); return false;">Globulin</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for A/G Ratio coming soon!'); return false;">A/G Ratio</a>
             </div>
@@ -316,10 +317,24 @@
             </div>
 
             <h2>3. Synthetic Function Markers</h2>
-            <p>The liver manufactures essential proteins needed for blood volume and defense:</p>
-            <ul>
-                <li><strong>Albumin:</strong> Low levels indicate long-term chronic liver illness or malnutrition.</li>
-            </ul>
+            <p>The liver manufactures essential proteins needed to maintain oncotic pressure, transport hormones, and support immune function.</p>
+            
+            <!-- DETAILED SECTION FOR ALBUMIN -->
+            <div id="alb-sec">
+                <h3>Serum Albumin</h3>
+                <p>Albumin is the most abundant serum protein produced exclusively by the liver. It prevents fluid from leaking out of blood vessels into surrounding tissues (oncotic pressure) and carries vital substances like hormones, vitamins, and drugs throughout the body.</p>
+                <ul>
+                    <li><strong>Hypoalbuminemia (Low Serum Albumin &lt; 3.5 g/dL):</strong> Indicates reduced protein synthesis or excessive protein loss. Major causes include:
+                        <ul>
+                            <li><strong>Chronic Liver Disease:</strong> Advanced Fibrosis or Cirrhosis severely impairs the liver's capacity to synthesize albumin.</li>
+                            <li><strong>Kidney Disease (Nephrotic Syndrome):</strong> Damaged kidney filters allow albumin to spill into urine.</li>
+                            <li><strong>Severe Malnutrition or Malabsorption:</strong> Inadequate dietary protein intake or intestinal disease.</li>
+                            <li><strong>Chronic Inflammation or Infection:</strong> Systemic illness causes decreased liver production of negative acute-phase proteins.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Hyperalbuminemia (High Serum Albumin &gt; 5.2 g/dL):</strong> Almost universally caused by severe <strong>dehydration</strong> or hemoconcentration (reduced blood plasma volume).</li>
+                </ul>
+            </div>
 
             <h2>Standard Clinical Reference Ranges</h2>
             <table>
@@ -342,15 +357,15 @@
                         <td>Jaundice and hemolysis screening</td>
                     </tr>
                     <tr>
-                        <td><strong>SGOT / AST</strong></td>
-                        <td>&lt; 40 U/L</td>
-                        <td>Hepatic and muscular tissue biomarker</td>
+                        <td><strong>Serum Albumin</strong></td>
+                        <td>3.5 - 5.0 g/dL</td>
+                        <td>Liver synthetic capacity & fluid balance</td>
                     </tr>
                 </tbody>
             </table>
 
             <div class="clinical-note">
-                <strong>Important Medical Disclaimer:</strong> Isolated elevations of LFT enzymes require comprehensive clinical context. Results should always be cross-referenced with symptoms and medical advice.
+                <strong>Important Medical Disclaimer:</strong> Isolated elevations or drops in LFT values require comprehensive clinical context. Results should always be cross-referenced with symptoms and medical advice.
             </div>
         </article>
     </main>
