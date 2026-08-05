@@ -20,20 +20,49 @@
         }
         header {
             background-color: white;
-            padding: 20px 0;
+            padding: 15px 0;
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
             border-bottom: 3px solid var(--primary-color);
         }
-        .container {
+        .header-container {
             width: 90%;
             max-width: 1200px;
             margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
         }
         .logo {
             font-size: 26px;
             font-weight: bold;
             color: var(--primary-color);
             text-decoration: none;
+        }
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+        .search-box input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
         }
         .dashboard-grid {
             display: grid;
@@ -55,12 +84,20 @@
         .card:hover {
             transform: translateY(-4px);
         }
-        .icon-box {
-            font-size: 42px;
-            margin-bottom: 15px;
-            text-align: center;
-            display: block;
-            line-height: 1;
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ebf8ff;
+            border-radius: 50%;
+        }
+        .card-icon svg {
+            width: 34px;
+            height: 34px;
+            fill: var(--primary-color);
         }
         .card h3 {
             color: #1a202c;
@@ -100,60 +137,74 @@
 </head>
 <body>
 
+    <!-- MAIN HEADER WITH LOGO AND SEARCH BAR -->
     <header>
-        <div class="container">
+        <div class="header-container">
             <a href="index.html" class="logo">Lab Test Guide</a>
+            <div class="search-box">
+                <input type="text" id="searchInput" onkeyup="filterCards()" placeholder="Search lab tests (CBC, LFT, RFT, TSH...)...">
+            </div>
         </div>
     </header>
 
     <main class="container">
         <h2 style="margin-top: 30px; color: #2d3748;">Clinical Diagnostic Panels</h2>
         
-        <div class="dashboard-grid">
+        <div class="dashboard-grid" id="cardGrid">
             <!-- 1. CBC CARD -->
-            <div class="card">
+            <div class="card" data-title="complete blood count cbc hemoglobin wbc rbc platelet">
                 <div>
-                    <span class="icon-box">🩸</span>
+                    <div class="card-icon" style="background: #fff5f5;">
+                        <svg viewBox="0 0 24 24" style="fill: #e53e3e;"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                    </div>
                     <h3>Complete Blood Count (CBC)</h3>
                     <p>Detailed evaluation covering Hemoglobin (Hb), WBC differentials, RBC indices, and Platelets.</p>
                 </div>
                 <a href="cbc-test.html" class="btn">Read Complete Guide &rarr;</a>
             </div>
 
-            <!-- 2. LFT CARD (LIVER ICON) -->
-            <div class="card">
+            <!-- 2. LFT CARD -->
+            <div class="card" data-title="liver function tests lft sgpt alt bilirubin albumin sgot ast">
                 <div>
-                    <span class="icon-box">🩺</span>
+                    <div class="card-icon" style="background: #ebf8ff;">
+                        <svg viewBox="0 0 24 24" style="fill: #3182ce;"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+                    </div>
                     <h3>Liver Function Tests (LFT)</h3>
                     <p>Comprehensive insights covering all key liver parameters including SGPT, Bilirubin, and Albumin.</p>
                 </div>
                 <a href="lft-test.html" class="btn">Read Complete Guide &rarr;</a>
             </div>
 
-            <!-- 3. RFT CARD (KIDNEY ICON) -->
-            <div class="card">
+            <!-- 3. RFT CARD -->
+            <div class="card" data-title="kidney function tests rft renal creatinine urea bun">
                 <div>
-                    <span class="icon-box">🫘</span>
+                    <div class="card-icon" style="background: #f0fff4;">
+                        <svg viewBox="0 0 24 24" style="fill: #38a169;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
+                    </div>
                     <h3>Kidney Function Tests (RFT)</h3>
                     <p>Full clinical guide tracking Renal Health, Serum Creatinine, Blood Urea, and BUN levels.</p>
                 </div>
                 <a href="rft-test.html" class="btn">Read Complete Guide &rarr;</a>
             </div>
 
-            <!-- 4. LIPID PROFILE CARD (HEART ICON) -->
-            <div class="card">
+            <!-- 4. LIPID PROFILE CARD -->
+            <div class="card" data-title="lipid profile panel cholesterol triglycerides hdl ldl vldl heart">
                 <div>
-                    <span class="icon-box">🫀</span>
+                    <div class="card-icon" style="background: #fff5f5;">
+                        <svg viewBox="0 0 24 24" style="fill: #e53e3e;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
                     <h3>Lipid Profile Panel</h3>
                     <p>Comprehensive lipid assessment covering Cholesterol, Triglycerides, HDL, LDL, and VLDL ratios.</p>
                 </div>
                 <a href="lipid-test.html" class="btn">Read Complete Guide &rarr;</a>
             </div>
 
-            <!-- 5. TFT CARD (THYROID ICON) -->
-            <div class="card">
+            <!-- 5. TFT CARD -->
+            <div class="card" data-title="thyroid function tests tft tsh free t3 ft4 total t4 antibodies">
                 <div>
-                    <span class="icon-box">🦋</span>
+                    <div class="card-icon" style="background: #faf5ff;">
+                        <svg viewBox="0 0 24 24" style="fill: #8e44ad;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    </div>
                     <h3>Thyroid Function Tests (TFT)</h3>
                     <p>Comprehensive evaluation covering TSH, Free T3, Free T4, Total T3, Total T4, and Thyroid Antibodies.</p>
                 </div>
@@ -167,6 +218,23 @@
             <p>&copy; 2026 Lab Test Guide. Dedicated to Public Health Education.</p>
         </div>
     </footer>
+
+    <!-- LIVE SEARCH FUNCTIONALITY -->
+    <script>
+        function filterCards() {
+            var input = document.getElementById('searchInput').value.toLowerCase();
+            var cards = document.getElementsByClassName('card');
+
+            for (var i = 0; i < cards.length; i++) {
+                var titleData = cards[i].getAttribute('data-title').toLowerCase();
+                if (titleData.indexOf(input) > -1) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
 
 </body>
 </html>
