@@ -19,6 +19,7 @@
             background-color: var(--bg-color);
             color: var(--text-color);
             line-height: 1.7;
+            scroll-behavior: smooth;
         }
         header {
             background-color: white;
@@ -59,10 +60,14 @@
             margin-top: 40px;
         }
         h3 {
-            color: #2d3748;
-            font-size: 18px;
-            margin-top: 20px;
+            color: #c53030;
+            font-size: 20px;
+            margin-top: 30px;
             margin-bottom: 8px;
+            background: #fff5f5;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border-left: 4px solid #e53e3e;
         }
         .meta {
             font-size: 14px;
@@ -188,20 +193,21 @@
             <a href="index.html" class="back-btn">&larr; Back to Dashboard</a>
             
             <h1>Complete Blood Count (CBC) Test: A Clinical Overview</h1>
-            <div class="meta">Updated: July 2026 | Verified by Laboratory Professionals</div>
+            <div class="meta">Updated: August 2026 | Verified by Laboratory Professionals</div>
             
             <div class="intro-box">
                 <strong>What is a CBC?</strong> A Complete Blood Count (CBC) is a fundamental diagnostic panel that evaluates the three primary cellular components of blood: red blood cells, white blood cells, and platelets. It serves as a crucial tool for screening, diagnosing, and monitoring various hematological conditions.
             </div>
 
-            <!-- --- FIXED PARAMETER TABS SYSTEM --- -->
+            <!-- --- PARAMETER TABS SYSTEM --- -->
             <h2>Explore Specific CBC Parameters</h2>
-            <p style="font-size: 14px; color: #4a5568;">Click on Hemoglobin (Hb) to view its dedicated guide:</p>
+            <p style="font-size: 14px; color: #4a5568;">Click on any parameter below to view its clinical details:</p>
             
             <div class="grid-header">Red Blood Cells (RBC Line)</div>
             <div class="tabs-grid">
                 <a href="cbc-parameter.html" class="custom-tab hb-highlight">Hemoglobin (Hb)</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for Total RBC coming soon!'); return false;">Total RBC Count</a>
+                <!-- ACTIVATED TOTAL RBC COUNT TAB -->
+                <a href="#rbc-sec" class="custom-tab hb-highlight">Total RBC Count</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for PCV coming soon!'); return false;">PCV / Hematocrit</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for MCV coming soon!'); return false;">MCV</a>
                 <a href="#" class="custom-tab" onclick="alert('Detailed guide for MCH coming soon!'); return false;">MCH</a>
@@ -227,42 +233,43 @@
             <!-- --- END OF TABS --- -->
 
             <h2>1. Red Blood Cell (RBC) Evaluation & Indices</h2>
-            <p>Red blood cells are responsible for transporting oxygen throughout the body. Evaluating RBCs involves analyzing both total count and specific structural indices:</p>
+            <p>Red blood cells (Erythrocytes) transport oxygen from the lungs to tissues throughout the body using hemoglobin.</p>
             
-            <h3>Total RBC Count & Hemoglobin (Hb)</h3>
-            <ul>
-                <li><strong>Anemia (Low Hb/RBC):</strong> Can result from iron deficiency, chronic diseases, or blood loss, leading to fatigue, pallor, and dyspnea.</li>
-                <li><strong>Polycythemia (High Hb/RBC):</strong> Often triggered by chronic hypoxia (e.g., smoking, COPD), dehydration, or primary bone marrow disorders.</li>
-            </ul>
+            <!-- DETAILED SECTION FOR TOTAL RBC COUNT -->
+            <div id="rbc-sec">
+                <h3>Total Red Blood Cell Count (RBC Count)</h3>
+                <p>The total RBC count measures the actual number of red blood cells per microliter (µL) of blood. It is an essential component for assessing oxygen carrying potential.</p>
+                <ul>
+                    <li><strong>High RBC Count (Erythrocytosis / Polycythemia):</strong> Indicates an abnormally high number of red blood cells. Common causes include chronic hypoxemia (e.g., severe smoking, COPD, high altitude living), dehydration, or bone marrow disorders like Polycythemia Vera.</li>
+                    <li><strong>Low RBC Count (Erythrocytopenia / Anemia):</strong> Indicates a deficit in red blood cells. Causes include acute or chronic blood loss, nutritional deficiencies (Iron, Vitamin B12, Folate), bone marrow failure, or hemolytic anemias.</li>
+                </ul>
+            </div>
 
-            <h3>RBC Indices (The Breakdown)</h3>
+            <h3>RBC Indices Breakdown</h3>
             <ul>
-                <li><strong>MCV (Mean Corpuscular Volume):</strong> Measures the average size of red blood cells. Low MCV indicates microcytic cells (commonly Iron Deficiency Anemia or Thalassemia), while high MCV indicates macrocytic cells (Vitamin B12 or Folate deficiency).</li>
-                <li><strong>MCH (Mean Corpuscular Hemoglobin):</strong> Reflects the average amount of hemoglobin per cell. Crucial for determining if anemia is hypochromic.</li>
-                <li><strong>MCHC (Mean Corpuscular Hemoglobin Concentration):</strong> Evaluates the concentration of hemoglobin within a given volume of packed RBCs.</li>
-                <li><strong>RDW (Red Cell Distribution Width):</strong> Measures the variation in RBC size (Anisocytosis). A high RDW is an early indicator of nutritional deficiency anemias.</li>
+                <li><strong>MCV (Mean Corpuscular Volume):</strong> Measures the average size of red blood cells (Microcytic vs. Macrocytic).</li>
+                <li><strong>MCH (Mean Corpuscular Hemoglobin):</strong> Reflects the average weight of hemoglobin per red cell.</li>
+                <li><strong>MCHC (Mean Corpuscular Hemoglobin Concentration):</strong> Evaluates hemoglobin concentration relative to cell volume.</li>
+                <li><strong>RDW (Red Cell Distribution Width):</strong> Measures variation in red blood cell sizes (Anisocytosis).</li>
             </ul>
 
             <h2>2. Total & Differential White Blood Cell (WBC) Count</h2>
-            <p>White Blood Cells form the core of the body's immune defense mechanism. A differential count breaks down total WBCs into five distinct types, each responding to specific pathological triggers:</p>
+            <p>White Blood Cells form the core of the body's immune defense mechanism. A differential count breaks down total WBCs into five distinct types:</p>
             
             <ul>
-                <li><strong>Neutrophils:</strong> The primary responders to bacterial infections. High counts (Neutrophilia) usually point to acute bacterial issues or tissue inflammation.</li>
-                <li><strong>Lymphocytes:</strong> Central to viral immunity and antibody production. Elevated levels (Lymphocytosis) are common in viral infections like mononucleosis or chronic lymphocytic leukemia.</li>
-                <li><strong>Eosinophils:</strong> Predominantly active during allergic reactions and parasitic infections (e.g., asthma, worm infestations).</li>
+                <li><strong>Neutrophils:</strong> Primary defense against acute bacterial infections.</li>
+                <li><strong>Lymphocytes:</strong> Central to viral immunity and antibody production.</li>
+                <li><strong>Eosinophils:</strong> Active during allergic responses and parasitic infections.</li>
             </ul>
 
             <h2>3. Platelet (PLT) Count & Indices</h2>
-            <p>Platelets are essential fragments involved in the primary hemostasis and blood clotting cascade.</p>
+            <p>Platelets are critical components involved in blood clotting and wound repair.</p>
             <ul>
-                <li><strong>Thrombocytopenia (Low Platelets):</strong> Increases the risk of spontaneous bleeding, petechiae, and bruising. Frequently observed in severe viral infections (such as Dengue), idiopathic thrombocytopenic purpura (ITP), or bone marrow suppression.</li>
-                <li><strong>Thrombocytosis (High Platelets):</strong> Can be reactive (due to acute inflammation or iron deficiency) or clonal, elevating the risk of thrombosis.</li>
-                <li><strong>MPV (Mean Platelet Volume):</strong> Indicates the uniform size of platelets; larger platelets often signal increased bone marrow production.</li>
+                <li><strong>Thrombocytopenia (Low Platelets):</strong> Risk of easy bruising and spontaneous bleeding (e.g., Dengue fever, ITP).</li>
+                <li><strong>Thrombocytosis (High Platelets):</strong> Reactive surge secondary to acute inflammation, infection, or iron deficiency.</li>
             </ul>
 
             <h2>Standard Clinical Reference Ranges</h2>
-            <p>The following table lists typical reference ranges for an adult population. Clinical decisions should always consider individual patient baselines and specific lab methodologies.</p>
-
             <table>
                 <thead>
                     <tr>
@@ -273,6 +280,11 @@
                 </thead>
                 <tbody>
                     <tr>
+                        <td><strong>Total RBC Count</strong></td>
+                        <td>Male: 4.5 - 5.9 x 10^12/L <br> Female: 4.1 - 5.1 x 10^12/L</td>
+                        <td>Oxygen transport capacity</td>
+                    </tr>
+                    <tr>
                         <td><strong>Hemoglobin (Hb)</strong></td>
                         <td>Male: 13.5 - 17.5 g/dL <br> Female: 12.0 - 15.5 g/dL</td>
                         <td>Oxygen carrying capacity</td>
@@ -280,38 +292,18 @@
                     <tr>
                         <td><strong>Total WBC Count</strong></td>
                         <td>4,000 - 11,000 /µL</td>
-                        <td>Immune and inflammatory status</td>
-                    </tr>
-                    <tr>
-                        <td><strong>MCV</strong></td>
-                        <td>80 - 100 fL</td>
-                        <td>Classification of Anemia size</td>
-                    </tr>
-                    <tr>
-                        <td><strong>RDW</strong></td>
-                        <td>11.5% - 14.5%</td>
-                        <td>Variation in RBC size</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Neutrophils</strong></td>
-                        <td>40% - 70%</td>
-                        <td>Bacterial infection response</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Lymphocytes</strong></td>
-                        <td>20% - 40%</td>
-                        <td>Viral infection response</td>
+                        <td>Immune response status</td>
                     </tr>
                     <tr>
                         <td><strong>Platelet Count</strong></td>
                         <td>150,000 - 450,000 /µL</td>
-                        <td>Clotting capability</td>
+                        <td>Hemostasis and clotting</td>
                     </tr>
                 </tbody>
             </table>
 
             <div class="clinical-note">
-                <strong>Important Medical Disclaimer:</strong> Lab results must always be interpreted in the context of clinical history, physical examination, and specific diagnostic criteria. Reference intervals may vary slightly based on laboratory equipment, regional demographics, and testing protocols.
+                <strong>Important Medical Disclaimer:</strong> Lab results must always be interpreted in context with clinical examination and symptoms under qualified medical guidance.
             </div>
         </article>
     </main>
