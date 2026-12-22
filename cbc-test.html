@@ -3,336 +3,376 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comprehensive Guide to Complete Blood Count (CBC) | Lab Test Guide</title>
+    <title>CBC Test Guide | Lab Test Guide</title>
     <style>
         :root {
-            --primary-color: #0056b3;
-            --secondary-color: #28a745;
-            --text-color: #2d3748;
-            --bg-color: #f7fafc;
-            --border-color: #e2e8f0;
+            --primary: #0056b3;
+            --danger: #dc2626;
+            --bg: #f7fafc;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
         }
+        * { box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.7;
-            scroll-behavior: smooth;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
         }
         header {
-            background-color: white;
-            padding: 20px 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            border-bottom: 3px solid var(--primary-color);
+            background: #ffffff;
+            border-bottom: 3px solid var(--primary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
         }
-        .container {
-            width: 90%;
-            max-width: 900px;
+        .header-inner {
+            max-width: 1140px;
             margin: auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
         }
-        .logo {
+        .brand {
             font-size: 24px;
-            font-weight: bold;
-            color: var(--primary-color);
+            font-weight: 700;
+            color: var(--primary);
             text-decoration: none;
         }
-        .article-content {
-            background: white;
-            padding: 40px;
-            margin-top: 30px;
-            margin-bottom: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
         }
-        h1 {
-            color: #1a202c;
-            font-size: 34px;
-            line-height: 1.3;
-            margin-bottom: 15px;
-        }
-        h2 {
-            color: var(--primary-color);
-            font-size: 24px;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 8px;
-            margin-top: 40px;
-        }
-        h3 {
-            color: #c53030;
-            font-size: 20px;
-            margin-top: 30px;
-            margin-bottom: 8px;
-            background: #fff5f5;
-            padding: 8px 12px;
-            border-radius: 6px;
-            border-left: 4px solid #e53e3e;
-        }
-        .meta {
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
             font-size: 14px;
-            color: #718096;
-            margin-bottom: 30px;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        main {
+            max-width: 1140px;
+            margin: 28px auto 60px;
+            padding: 0 20px;
         }
         .intro-box {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 20px;
-            border-radius: 4px;
-            margin-bottom: 30px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 24px;
         }
-
-        .grid-header {
-            background: #e53e3e;
-            color: white;
-            padding: 10px 15px;
-            font-weight: bold;
-            border-radius: 6px;
-            margin-top: 25px;
-            margin-bottom: 15px;
+        .intro-box h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+            color: #0f172a;
+        }
+        .intro-box p {
+            margin: 0;
+            line-height: 1.7;
+            color: #334155;
+        }
+        .section-heading {
+            margin: 26px 0 6px;
+            font-size: 24px;
+            color: #0f172a;
+        }
+        .section-sub {
+            margin: 0 0 16px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .group-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+        .group-bar {
+            background: var(--danger);
+            color: #ffffff;
+            padding: 12px 18px;
+            font-weight: 700;
             font-size: 16px;
         }
-        .tabs-grid {
+        .param-grid {
+            padding: 18px;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 12px;
-            margin-bottom: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
         }
-        .custom-tab {
-            display: block;
-            background: white;
-            border: 2px solid #e2e8f0;
+        .param-btn {
+            background: #f8fafc;
+            border: 1.5px solid var(--border);
             border-radius: 8px;
-            padding: 12px;
+            padding: 16px 14px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
             text-align: center;
-            text-decoration: none;
-            color: #2d3748;
-            font-weight: bold;
-            font-size: 14px;
-            transition: all 0.2s ease;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        .custom-tab:hover {
-            border-color: #e53e3e;
+        .param-btn:hover { transform: translateY(-2px); }
+        .param-btn.active-param {
+            border-color: var(--danger);
             background: #fff5f5;
-            color: #e53e3e;
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.12);
         }
-        .hb-highlight {
-            background: #fff5f5;
-            border: 2px solid #e53e3e;
-            color: #c53030;
+        .detail-panel {
+            display: none;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--danger);
+            border-radius: 10px;
+            padding: 22px;
+            margin: 18px 0 28px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
         }
-        .hb-highlight:hover {
-            background: #e53e3e;
-            color: white;
+        .detail-panel.open { display: block; }
+        .detail-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
         }
-
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #b91c1c;
+            background: #fef2f2;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .detail-top h2 {
+            margin: 8px 0 0;
+            font-size: 22px;
+            color: #0f172a;
+        }
+        .close-btn {
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: #334155;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 25px 0;
-            font-size: 15px;
-        }
-        table, th, td {
-            border: 1px solid var(--border-color);
+            margin: 14px 0 18px;
+            font-size: 14px;
         }
         th, td {
-            padding: 12px 15px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
             text-align: left;
         }
         th {
-            background-color: #edf2f7;
-            color: #2d3748;
-            font-weight: 600;
+            background: #f1f5f9;
+            color: #0f172a;
         }
-        tr:nth-child(even) {
-            background-color: #f7fafc;
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-bottom: 14px;
         }
-        .back-btn {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: bold;
+        .box-low {
+            background: #fff5f5;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 14px 16px;
         }
-        .back-btn:hover {
-            text-decoration: underline;
+        .box-high {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 14px 16px;
         }
-        .clinical-note {
-            background-color: #fffaf0;
-            border-left: 4px solid #dd6b20;
-            padding: 15px;
-            margin: 20px 0;
-            font-size: 14px;
-            border-radius: 4px;
+        .box-low h3 { margin: 0 0 8px; color: #991b1b; font-size: 15px; }
+        .box-high h3 { margin: 0 0 8px; color: #166534; font-size: 15px; }
+        ul { margin: 0; padding-left: 18px; line-height: 1.65; font-size: 14px; color: #334155; }
+        .note-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #334155;
         }
         footer {
-            background-color: #1a202c;
-            color: white;
+            background: #0f172a;
+            color: #e2e8f0;
             text-align: center;
-            padding: 25px 0;
+            padding: 20px;
             font-size: 14px;
-        }
-        ul {
-            padding-left: 20px;
-        }
-        li {
-            margin-bottom: 8px;
         }
     </style>
 </head>
 <body>
-
     <header>
-        <div class="container">
-            <a href="index.html" class="logo">Lab Test Guide</a>
+        <div class="header-inner">
+            <a class="brand" href="index.html">Lab Test Guide</a>
+            <nav class="nav-links">
+                <a href="index.html">Dashboard</a>
+                <a href="cbc-test.html">CBC</a>
+                <a href="lft-test.html">LFT</a>
+                <a href="rft-test.html">RFT</a>
+                <a href="lipid-test.html">Lipid Profile</a>
+                <a href="tft-test.html">TFT</a>
+            </nav>
         </div>
     </header>
 
-    <main class="container">
-        <article class="article-content">
-            <a href="index.html" class="back-btn">&larr; Back to Dashboard</a>
-            
-            <h1>Complete Blood Count (CBC) Test: A Clinical Overview</h1>
-            <div class="meta">Updated: August 2026 | Verified by Laboratory Professionals</div>
-            
-            <div class="intro-box">
-                <strong>What is a CBC?</strong> A Complete Blood Count (CBC) is a fundamental diagnostic panel that evaluates the three primary cellular components of blood: red blood cells, white blood cells, and platelets. It serves as a crucial tool for screening, diagnosing, and monitoring various hematological conditions.
+    <main>
+        <section class="intro-box">
+            <h1>Complete Blood Count (CBC)</h1>
+            <p>
+                What is a CBC? A Complete Blood Count (CBC) is a fundamental diagnostic panel that evaluates the three primary cellular components of blood: red blood cells, white blood cells, and platelets. It serves as a crucial tool for screening, diagnosing, and monitoring various hematological conditions.
+            </p>
+        </section>
+
+        <h2 class="section-heading">Explore Specific CBC Parameters</h2>
+        <p class="section-sub">Click on any highlighted parameter below to view its clinical details:</p>
+
+        <div class="group-card">
+            <div class="group-bar">Red Blood Cells (RBC Line)</div>
+            <div class="param-grid">
+                <button type="button" class="param-btn active-param" data-param="hb">Hemoglobin (Hb)</button>
+                <button type="button" class="param-btn active-param" data-param="rbc">Total RBC Count</button>
+                <button type="button" class="param-btn active-param" data-param="pcv">PCV / Hematocrit</button>
+                <button type="button" class="param-btn" data-param="mcv">MCV</button>
+                <button type="button" class="param-btn" data-param="mch">MCH</button>
+                <button type="button" class="param-btn" data-param="mchc">MCHC</button>
+                <button type="button" class="param-btn" data-param="rdw">RDW</button>
+            </div>
+        </div>
+
+        <section id="pcv-sec" class="detail-panel" aria-live="polite">
+            <div class="detail-top">
+                <div>
+                    <span class="badge">CBC Parameter Guide</span>
+                    <h2>PCV / Hematocrit (Packed Cell Volume)</h2>
+                </div>
+                <button type="button" class="close-btn" id="close-pcv">Close</button>
             </div>
 
-            <!-- --- PARAMETER TABS SYSTEM --- -->
-            <h2>Explore Specific CBC Parameters</h2>
-            <p style="font-size: 14px; color: #4a5568;">Click on any highlighted parameter below to view its clinical details:</p>
-            
-            <div class="grid-header">Red Blood Cells (RBC Line)</div>
-            <div class="tabs-grid">
-                <!-- ACTIVE: Hb Link -->
-                <a href="cbc-parameter.html" class="custom-tab hb-highlight">Hemoglobin (Hb)</a>
-                <!-- ACTIVE: Total RBC Link -->
-                <a href="#rbc-sec" class="custom-tab hb-highlight">Total RBC Count</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for PCV coming soon!'); return false;">PCV / Hematocrit</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for MCV coming soon!'); return false;">MCV</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for MCH coming soon!'); return false;">MCH</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for MCHC coming soon!'); return false;">MCHC</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for RDW coming soon!'); return false;">RDW</a>
-            </div>
+            <p style="line-height:1.7; color:#334155;">
+                <strong>PCV (Packed Cell Volume)</strong>, also known as <strong>Hematocrit (Hct)</strong>, measures the percentage of total blood volume occupied by red blood cells (RBCs). It is a key hematology parameter used alongside Hemoglobin and RBC indices to evaluate oxygen-carrying capacity, blood viscosity, and fluid balance.
+            </p>
 
-            <div class="grid-header">White Blood Cells (WBC Line)</div>
-            <div class="tabs-grid">
-                <!-- ACTIVE: Total WBC (TLC) Link -->
-                <a href="#wbc-sec" class="custom-tab hb-highlight">Total WBC (TLC)</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for Neutrophils coming soon!'); return false;">Neutrophils</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for Lymphocytes coming soon!'); return false;">Lymphocytes</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for Eosinophils coming soon!'); return false;">Eosinophils</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for Monocytes coming soon!'); return false;">Monocytes</a>
-            </div>
-
-            <div class="grid-header">Platelets and Indices (PLT Line)</div>
-            <div class="tabs-grid">
-                <!-- ACTIVE: Platelet Count Link -->
-                <a href="#plt-sec" class="custom-tab hb-highlight">Platelet Count</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for MPV coming soon!'); return false;">MPV</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for PDW coming soon!'); return false;">PDW</a>
-            </div>
-            <!-- --- END OF TABS --- -->
-
-            <h2>1. Red Blood Cell (RBC) Evaluation & Indices</h2>
-            <p>Red blood cells (Erythrocytes) transport oxygen from the lungs to tissues throughout the body using hemoglobin.</p>
-            
-            <!-- DETAILED SECTION FOR TOTAL RBC COUNT -->
-            <div id="rbc-sec">
-                <h3>Total Red Blood Cell Count (RBC Count)</h3>
-                <p>The total RBC count measures the actual number of red blood cells per microliter (µL) of blood. It is an essential component for assessing oxygen carrying potential.</p>
-                <ul>
-                    <li><strong>High RBC Count (Erythrocytosis / Polycythemia):</strong> Indicates an abnormally high number of red blood cells. Common causes include chronic hypoxemia (e.g., severe smoking, COPD, high altitude living), dehydration, or bone marrow disorders like Polycythemia Vera.</li>
-                    <li><strong>Low RBC Count (Erythrocytopenia / Anemia):</strong> Indicates a deficit in red blood cells. Causes include acute or chronic blood loss, nutritional deficiencies (Iron, Vitamin B12, Folate), bone marrow failure, or hemolytic anemias.</li>
-                </ul>
-            </div>
-
-            <h3>RBC Indices Breakdown</h3>
-            <ul>
-                <li><strong>MCV (Mean Corpuscular Volume):</strong> Measures the average size of red blood cells (Microcytic vs. Macrocytic).</li>
-                <li><strong>MCH (Mean Corpuscular Hemoglobin):</strong> Reflects the average weight of hemoglobin per red cell.</li>
-                <li><strong>MCHC (Mean Corpuscular Hemoglobin Concentration):</strong> Evaluates hemoglobin concentration relative to cell volume.</li>
-                <li><strong>RDW (Red Cell Distribution Width):</strong> Measures variation in red blood cell sizes (Anisocytosis).</li>
-            </ul>
-
-            <h2>2. Total & Differential White Blood Cell (WBC) Count</h2>
-            <p>White Blood Cells form the core of the body's immune defense mechanism against infectious agents, inflammatory triggers, and foreign cells.</p>
-            
-            <!-- DETAILED SECTION FOR TOTAL WBC (TLC) -->
-            <div id="wbc-sec">
-                <h3>Total Leukocyte Count (TLC / Total WBC Count)</h3>
-                <p>Total WBC count reflects the overall quantity of leukocytes present in circulating blood. It is a primary clinical indicator of infection, immune response, and physiological stress.</p>
-                <ul>
-                    <li><strong>Leukocytosis (High WBC Count > 11,000 /µL):</strong> Commonly triggered by acute bacterial or severe viral infections, active systemic inflammation, tissue necrosis, severe physical stress, corticosteroid medication, or hematological malignancies such as Leukemia.</li>
-                    <li><strong>Leukopenia (Low WBC Count < 4,000 /µL):</strong> Indicates an impaired immune system. Causes include severe acute viral infections (such as Typhoid, HIV, or Dengue), bone marrow failure/suppression, autoimmune disorders (e.g., Lupus), radiation therapy, or chemotherapy.</li>
-                </ul>
-            </div>
-
-            <h3>Differential WBC Breakdown</h3>
-            <ul>
-                <li><strong>Neutrophils:</strong> Primary defense against acute bacterial infections.</li>
-                <li><strong>Lymphocytes:</strong> Central to viral immunity and antibody production.</li>
-                <li><strong>Eosinophils:</strong> Active during allergic responses and parasitic infections.</li>
-            </ul>
-
-            <h2>3. Platelet (PLT) Count & Indices</h2>
-            <p>Platelets are specialized cell fragments essential for blood coagulation, hemostasis, and tissue repair.</p>
-            
-            <!-- DETAILED SECTION FOR PLATELET COUNT -->
-            <div id="plt-sec">
-                <h3>Total Platelet Count (PLT)</h3>
-                <p>Platelet count measures the number of platelets circulating in the blood. They act as the body's primary defense against bleeding by forming temporary blood clots.</p>
-                <ul>
-                    <li><strong>Thrombocytopenia (Low Platelet Count):</strong> Drops below 150,000 /µL. Increases the risk of spontaneous bleeding, nosebleeds, and petechiae (small red dots on skin). Common causes include viral infections (such as Dengue or Dengue Hemorrhagic Fever), Idiopathic Thrombocytopenic Purpura (ITP), drug-induced suppression, or bone marrow disorders.</li>
-                    <li><strong>Thrombocytosis (High Platelet Count):</strong> Rises above 450,000 /µL. Can be reactive due to systemic acute inflammation, iron deficiency anemia, post-splenectomy, or clonal myeloproliferative disorders.</li>
-                </ul>
-            </div>
-
-            <h2>Standard Clinical Reference Ranges</h2>
             <table>
                 <thead>
                     <tr>
-                        <th>Parameter</th>
-                        <th>Standard Reference Range (Adults)</th>
-                        <th>Clinical Significance</th>
+                        <th>Population Group</th>
+                        <th>Typical Reference Range</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td><strong>Total RBC Count</strong></td>
-                        <td>Male: 4.5 - 5.9 x 10^12/L <br> Female: 4.1 - 5.1 x 10^12/L</td>
-                        <td>Oxygen transport capacity</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Hemoglobin (Hb)</strong></td>
-                        <td>Male: 13.5 - 17.5 g/dL <br> Female: 12.0 - 15.5 g/dL</td>
-                        <td>Oxygen carrying capacity</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Total WBC Count (TLC)</strong></td>
-                        <td>4,000 - 11,000 /µL</td>
-                        <td>Immune response and infection tracking</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Platelet Count</strong></td>
-                        <td>150,000 - 450,000 /µL</td>
-                        <td>Hemostasis and clotting capability</td>
-                    </tr>
+                    <tr><td>Adult Males</td><td>40% – 50%</td></tr>
+                    <tr><td>Adult Females</td><td>36% – 44%</td></tr>
+                    <tr><td>Newborns</td><td>45% – 61%</td></tr>
+                    <tr><td>Children</td><td>35% – 44%</td></tr>
                 </tbody>
             </table>
 
-            <div class="clinical-note">
-                <strong>Important Medical Disclaimer:</strong> Lab results must always be interpreted in context with clinical examination and symptoms under qualified medical guidance.
+            <div class="two-col">
+                <div class="box-low">
+                    <h3>Causes of Low PCV (Hematocrit)</h3>
+                    <ul>
+                        <li>Iron, vitamin B12, or folate deficiency anemia</li>
+                        <li>Acute or chronic blood loss</li>
+                        <li>Hemodilution during pregnancy</li>
+                        <li>Chronic kidney disease and reduced erythropoietin</li>
+                        <li>Bone marrow suppression or hemolytic disorders</li>
+                    </ul>
+                </div>
+                <div class="box-high">
+                    <h3>Causes of High PCV (Hematocrit)</h3>
+                    <ul>
+                        <li>Dehydration and fluid depletion</li>
+                        <li>Hemoconcentration or plasma leakage (e.g., dengue)</li>
+                        <li>Heavy smoking or chronic pulmonary disease</li>
+                        <li>High-altitude acclimatization</li>
+                        <li>Polycythemia vera or myeloproliferative states</li>
+                    </ul>
+                </div>
             </div>
-        </article>
+
+            <div class="note-box">
+                <strong>Rule of Three &amp; Pre-Analytical Notes:</strong> In euvolemic adults, PCV is approximately <strong>3x Hemoglobin (g/dL)</strong>. Prolonged tourniquet application, delayed sample processing, or severe dehydration can skew results; always correlate with MCV, MCH, MCHC, and clinical findings.
+            </div>
+        </section>
+
+        <div class="group-card">
+            <div class="group-bar">White Blood Cells (WBC Line)</div>
+            <div class="param-grid">
+                <button type="button" class="param-btn active-param" data-param="tlc">Total WBC (TLC)</button>
+                <button type="button" class="param-btn" data-param="neutrophils">Neutrophils</button>
+                <button type="button" class="param-btn" data-param="lymphocytes">Lymphocytes</button>
+                <button type="button" class="param-btn" data-param="eosinophils">Eosinophils</button>
+                <button type="button" class="param-btn" data-param="monocytes">Monocytes</button>
+            </div>
+        </div>
     </main>
 
     <footer>
-        <div class="container">
-            <p>&copy; 2026 Lab Test Guide. Designed for Medical Education.</p>
-        </div>
+        &copy; 2026 Lab Test Guide. Educational Hematology Reference.
     </footer>
 
+    <script>
+        (function () {
+            const pcvSection = document.getElementById('pcv-sec');
+            const closePcvBtn = document.getElementById('close-pcv');
+            const buttons = document.querySelectorAll('.param-btn');
+
+            function openPcvPanel() {
+                pcvSection.classList.add('open');
+                pcvSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            buttons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const param = btn.dataset.param;
+                    if (param === 'pcv') {
+                        const willOpen = !pcvSection.classList.contains('open');
+                        pcvSection.classList.toggle('open', willOpen);
+                        if (willOpen) {
+                            pcvSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }
+                        return;
+                    }
+                    if (param === 'hb') {
+                        window.location.href = 'cbc-parameter.html?param=hb';
+                    } else if (param === 'rbc') {
+                        window.location.href = 'cbc-test.html#rbc-sec';
+                    } else if (param === 'tlc') {
+                        window.location.href = 'cbc-test.html#wbc-sec';
+                    }
+                });
+            });
+
+            if (closePcvBtn) {
+                closePcvBtn.addEventListener('click', () => {
+                    pcvSection.classList.remove('open');
+                });
+            }
+
+            if (window.location.hash === '#pcv-sec') {
+                openPcvPanel();
+            }
+        })();
+    </script>
 </body>
 </html>
