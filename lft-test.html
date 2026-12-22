@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CBC Test Guide: Normal Ranges, Hb, PCV, WBC &amp; Platelets Explained</title>
-    <meta name="description" content="Complete Blood Count (CBC) test guide with normal ranges and clinical meaning of Hemoglobin (Hb), RBC, PCV/Hematocrit, MCV, MCH, MCHC, RDW, TLC, Neutrophils, Lymphocytes, Eosinophils, and Monocytes.">
-    <meta name="keywords" content="CBC test guide, complete blood count normal range, Hb normal range, PCV hematocrit high low, MCV MCH MCHC RDW, TLC neutrophils lymphocytes eosinophils monocytes">
-    <link rel="canonical" href="https://labtestguide-official.github.io/cbc-test.html">
+    <title>LFT Test Guide: Normal Ranges, SGPT, SGOT, Bilirubin &amp; Albumin</title>
+    <meta name="description" content="Liver Function Tests (LFT) guide with normal ranges and clinical meaning of SGPT/ALT, SGOT/AST, Total/Direct/Indirect Bilirubin, ALP, GGT, Albumin, Total Protein, and A/G Ratio.">
+    <meta name="keywords" content="LFT test guide, liver function tests normal range, SGPT ALT high low, SGOT AST, bilirubin albumin, ALP GGT, A/G ratio">
+    <link rel="canonical" href="https://labtestguide-official.github.io/lft-test.html">
     <style>
         :root {
             --primary: #0056b3;
-            --danger: #dc2626;
+            --accent: #0284c7;
             --bg: #f7fafc;
             --text: #1e293b;
             --muted: #64748b;
@@ -96,7 +96,7 @@
             margin-bottom: 22px;
         }
         .group-bar {
-            background: var(--danger);
+            background: var(--accent);
             color: #ffffff;
             padding: 12px 18px;
             font-weight: 700;
@@ -109,8 +109,8 @@
             gap: 14px;
         }
         .param-btn {
-            background: #fff5f5;
-            border: 1.5px solid var(--danger);
+            background: #f0f9ff;
+            border: 1.5px solid var(--accent);
             border-radius: 8px;
             padding: 16px 14px;
             font-size: 15px;
@@ -122,15 +122,15 @@
         }
         .param-btn:hover { transform: translateY(-2px); }
         .param-btn.selected-param {
-            background: var(--danger);
+            background: var(--accent);
             color: #ffffff;
-            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.22);
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.22);
         }
         .detail-panel {
             display: none;
             background: #ffffff;
             border: 1px solid var(--border);
-            border-left: 4px solid var(--danger);
+            border-left: 4px solid var(--accent);
             border-radius: 10px;
             padding: 22px;
             margin: 18px 0 28px;
@@ -150,8 +150,8 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #b91c1c;
-            background: #fef2f2;
+            color: #0369a1;
+            background: #e0f2fe;
             padding: 4px 10px;
             border-radius: 999px;
         }
@@ -240,225 +240,226 @@
 
     <main>
         <section class="intro-box">
-            <h1>Complete Blood Count (CBC)</h1>
+            <h1>Liver Function Tests (LFT)</h1>
             <p>
-                What is a CBC? A Complete Blood Count (CBC) is a fundamental diagnostic panel that evaluates the three primary cellular components of blood: red blood cells, white blood cells, and platelets. It serves as a crucial tool for screening, diagnosing, and monitoring various hematological conditions.
+                Liver Function Tests evaluate hepatocellular integrity, biliary tract flow, and hepatic synthetic capacity through enzymes, bilirubin fractions, and serum proteins.
             </p>
         </section>
 
-        <h2 class="section-heading">Explore Specific CBC Parameters</h2>
-        <p class="section-sub">All CBC tabs below are active. Click any parameter to open its dedicated clinical guide:</p>
+        <h2 class="section-heading">Explore Specific LFT Parameters</h2>
+        <p class="section-sub">All LFT tabs below are active. Click any parameter to open its dedicated clinical guide:</p>
 
         <div class="group-card">
-            <div class="group-bar">Red Blood Cells (RBC Line)</div>
+            <div class="group-bar">Hepatocellular Enzymes</div>
             <div class="param-grid">
-                <button type="button" class="param-btn active-param" data-param="hb">Hemoglobin (Hb)</button>
-                <button type="button" class="param-btn active-param" data-param="rbc">Total RBC Count</button>
-                <button type="button" class="param-btn active-param" data-param="pcv">PCV / Hematocrit</button>
-                <button type="button" class="param-btn active-param" data-param="mcv">MCV</button>
-                <button type="button" class="param-btn active-param" data-param="mch">MCH</button>
-                <button type="button" class="param-btn active-param" data-param="mchc">MCHC</button>
-                <button type="button" class="param-btn active-param" data-param="rdw">RDW</button>
+                <button type="button" class="param-btn" data-param="sgpt">SGPT / ALT</button>
+                <button type="button" class="param-btn" data-param="sgot">SGOT / AST</button>
             </div>
         </div>
 
         <div class="group-card">
-            <div class="group-bar">White Blood Cells (WBC Line)</div>
+            <div class="group-bar">Bilirubin &amp; Cholestatic Markers</div>
             <div class="param-grid">
-                <button type="button" class="param-btn active-param" data-param="tlc">Total WBC (TLC)</button>
-                <button type="button" class="param-btn active-param" data-param="neutrophils">Neutrophils</button>
-                <button type="button" class="param-btn active-param" data-param="lymphocytes">Lymphocytes</button>
-                <button type="button" class="param-btn active-param" data-param="eosinophils">Eosinophils</button>
-                <button type="button" class="param-btn active-param" data-param="monocytes">Monocytes</button>
+                <button type="button" class="param-btn" data-param="total-bili">Total Bilirubin</button>
+                <button type="button" class="param-btn" data-param="direct-bili">Direct Bilirubin</button>
+                <button type="button" class="param-btn" data-param="indirect-bili">Indirect Bilirubin</button>
+                <button type="button" class="param-btn" data-param="alp">Alkaline Phosphatase (ALP)</button>
+                <button type="button" class="param-btn" data-param="ggt">GGT</button>
             </div>
         </div>
 
-        <section id="cbc-detail-panel" class="detail-panel" aria-live="polite"></section>
+        <div class="group-card">
+            <div class="group-bar">Synthetic Function &amp; Proteins</div>
+            <div class="param-grid">
+                <button type="button" class="param-btn" data-param="albumin">Serum Albumin</button>
+                <button type="button" class="param-btn" data-param="total-protein">Total Protein</button>
+                <button type="button" class="param-btn" data-param="ag-ratio">A/G Ratio</button>
+            </div>
+        </div>
+
+        <section id="lft-detail-panel" class="detail-panel" aria-live="polite"></section>
     </main>
 
     <footer>
-        &copy; 2026 Lab Test Guide. Educational Hematology Reference.
+        &copy; 2026 Lab Test Guide. Educational Hepatology Reference.
     </footer>
 
     <script>
         (function () {
-            const cbcData = {
-                hb: {
-                    badge: 'RBC Line • CBC Guide',
-                    title: 'Hemoglobin (Hb)',
-                    summary: 'Hemoglobin is the iron-containing oxygen-transport protein inside red blood cells that carries oxygen from the lungs to tissues and returns carbon dioxide.',
+            const lftData = {
+                sgpt: {
+                    badge: 'Hepatocellular Enzyme • LFT Guide',
+                    title: 'SGPT / ALT (Alanine Aminotransferase)',
+                    summary: 'ALT is an enzyme concentrated primarily in hepatocytes. Elevation indicates hepatocellular injury or inflammation more specifically than AST.',
                     ranges: [
-                        ['Adult Males', '13.5 – 17.5 g/dL'],
-                        ['Adult Females', '12.0 – 15.5 g/dL'],
-                        ['Children', '11.0 – 16.0 g/dL (age-dependent)']
+                        ['Adults (Assay-Dependent)', 'Up to ~40–56 U/L (verify lab reference)'],
+                        ['Sex Variation', 'Typically slightly lower in females than males']
                     ],
                     low: [
-                        'Iron deficiency anemia or blood loss',
-                        'Vitamin B12 or folate deficiency',
-                        'Chronic kidney disease or bone marrow disorders',
-                        'Hemolysis or hemoglobinopathies (e.g., thalassemia)'
+                        'Severe vitamin B6 (pyridoxine) deficiency',
+                        'End-stage liver disease with minimal remaining hepatocyte mass',
+                        'Uremia or chronic hemodialysis effects'
                     ],
                     high: [
-                        'Dehydration and hemoconcentration',
-                        'Heavy smoking or chronic lung disease',
-                        'High-altitude living',
-                        'Polycythemia vera'
+                        'Viral hepatitis (A, B, C, E)',
+                        'Metabolic dysfunction-associated steatotic liver disease (MASLD / NASH)',
+                        'Drug-induced liver injury, alcohol, or ischemic hepatitis'
                     ],
-                    note: 'Always interpret Hb alongside PCV/Hematocrit, RBC count, and MCV to classify anemia type.'
+                    note: 'Compare ALT with AST to compute the De Ritis (AST/ALT) ratio.'
                 },
-                rbc: {
-                    badge: 'RBC Line • CBC Guide',
-                    title: 'Total RBC Count (Erythrocytes)',
-                    summary: 'Measures the total number of red blood cells per microliter of blood, reflecting erythropoiesis and oxygen-carrying capacity.',
+                sgot: {
+                    badge: 'Hepatocellular Enzyme • LFT Guide',
+                    title: 'SGOT / AST (Aspartate Aminotransferase)',
+                    summary: 'AST is present in the liver as well as skeletal muscle, myocardium, kidneys, and brain, making it sensitive to multi-organ injury.',
                     ranges: [
-                        ['Adult Males', '4.5 – 5.9 × 10⁶/µL'],
-                        ['Adult Females', '4.1 – 5.1 × 10⁶/µL'],
-                        ['Children', '3.8 – 5.5 × 10⁶/µL']
+                        ['Adults (Assay-Dependent)', 'Up to ~40 U/L (verify lab reference)']
                     ],
                     low: [
-                        'Anemia (nutritional, aplastic, or hemolytic)',
-                        'Acute or chronic hemorrhage',
-                        'Kidney disease or endocrine deficiencies'
+                        'Vitamin B6 deficiency or advanced hepatic failure',
+                        'Usually less clinically prominent than elevations'
                     ],
                     high: [
-                        'Dehydration or plasma volume loss',
-                        'Chronic hypoxia, COPD, or smoking',
-                        'Polycythemia or renal erythropoietin-secreting tumors'
+                        'Hepatitis, steatohepatitis, or cirrhosis',
+                        'Alcoholic liver disease (often AST/ALT > 2)',
+                        'Myocardial injury, rhabdomyolysis, or intense exercise'
                     ],
-                    note: 'A normal or elevated RBC count with low Hb can occur in thalassemia trait; check RBC indices.'
+                    note: 'Always confirm extra-hepatic sources (such as CK) when AST rises out of proportion to ALT.'
                 },
-                pcv: {
-                    badge: 'RBC Line • CBC Guide',
-                    title: 'PCV / Hematocrit (Packed Cell Volume)',
-                    summary: 'Measures the percentage of total blood volume occupied by red blood cells, helping evaluate blood viscosity, anemia, and fluid balance.',
+                'total-bili': {
+                    badge: 'Bilirubin Fraction • LFT Guide',
+                    title: 'Total Bilirubin',
+                    summary: 'Represents the sum of unconjugated (indirect) and conjugated (direct) bilirubin in serum; levels above ~2.5–3 mg/dL often produce clinical jaundice.',
                     ranges: [
-                        ['Adult Males', '40% – 50%'],
-                        ['Adult Females', '36% – 44%'],
-                        ['Newborns', '45% – 61%'],
-                        ['Children', '35% – 44%']
-                    ],
-                    low: [
-                        'Iron, vitamin B12, or folate deficiency anemia',
-                        'Acute or chronic blood loss',
-                        'Hemodilution during pregnancy',
-                        'Chronic kidney disease or hemolysis'
-                    ],
-                    high: [
-                        'Dehydration and fluid depletion',
-                        'Plasma leakage / hemoconcentration (e.g., dengue)',
-                        'Smoking, COPD, or high altitude',
-                        'Polycythemia vera'
-                    ],
-                    note: 'Rule of Three: in euvolemic adults, PCV is roughly 3× Hemoglobin (g/dL).'
-                },
-                mcv: {
-                    badge: 'RBC Indices • CBC Guide',
-                    title: 'MCV (Mean Corpuscular Volume)',
-                    summary: 'Measures the average volume (size) of individual red blood cells in femtoliters (fL), categorizing anemias into microcytic, normocytic, or macrocytic.',
-                    ranges: [
-                        ['Adults', '80 – 100 fL'],
-                        ['Children', '75 – 96 fL (age-dependent)']
-                    ],
-                    low: [
-                        'Iron deficiency anemia (microcytic)',
-                        'Thalassemia trait or sideroblastic anemia',
-                        'Selected chronic inflammatory states'
-                    ],
-                    high: [
-                        'Vitamin B12 or folate deficiency (macrocytic)',
-                        'Liver disease or alcohol use disorder',
-                        'Hypothyroidism or reticulocytosis'
-                    ],
-                    note: 'Combine MCV with RDW and peripheral smear review for accurate morphologic classification.'
-                },
-                mch: {
-                    badge: 'RBC Indices • CBC Guide',
-                    title: 'MCH (Mean Corpuscular Hemoglobin)',
-                    summary: 'Represents the average mass (weight) of hemoglobin contained in a single red blood cell, measured in picograms (pg).',
-                    ranges: [
-                        ['Adults', '27 – 33 pg/cell']
-                    ],
-                    low: [
-                        'Iron deficiency anemia',
-                        'Thalassemia and impaired globin synthesis'
-                    ],
-                    high: [
-                        'Megaloblastic anemia (B12/folate deficiency)',
-                        'Macrocytosis without proportional hemoglobin dilution'
-                    ],
-                    note: 'MCH generally tracks closely with MCV across most hematologic conditions.'
-                },
-                mchc: {
-                    badge: 'RBC Indices • CBC Guide',
-                    title: 'MCHC (Mean Corpuscular Hemoglobin Concentration)',
-                    summary: 'Measures the average concentration of hemoglobin relative to the volume of packed red blood cells (g/dL).',
-                    ranges: [
-                        ['Adults', '32 – 36 g/dL']
-                    ],
-                    low: [
-                        'Hypochromic anemias (especially iron deficiency)',
-                        'Severe hemoglobin synthesis defects'
-                    ],
-                    high: [
-                        'Hereditary spherocytosis (true cellular density)',
-                        'Pre-analytical artifacts such as cold agglutinins or lipemia'
-                    ],
-                    note: 'Markedly elevated MCHC warrants checking for specimen clumping or lipemia.'
-                },
-                rdw: {
-                    badge: 'RBC Indices • CBC Guide',
-                    title: 'RDW (Red Cell Distribution Width)',
-                    summary: 'Quantifies variation in red blood cell size (anisocytosis); helps distinguish early iron deficiency from uncomplicated thalassemia trait.',
-                    ranges: [
-                        ['RDW-CV (Typical)', '11.5% – 14.5%']
+                        ['Adults', '0.2 – 1.2 mg/dL'],
+                        ['Neonates', 'Age- and hour-specific nomograms apply']
                     ],
                     low: [
                         'Generally not clinically significant on its own'
                     ],
                     high: [
-                        'Early iron deficiency anemia (often elevated before Hb drops)',
-                        'Mixed nutritional deficiencies (iron + B12/folate)',
-                        'Recent transfusion, bleeding, or active hemolysis'
+                        'Hemolysis or ineffective erythropoiesis',
+                        'Gilbert syndrome or hepatocellular dysfunction',
+                        'Biliary obstruction or cholestasis'
                     ],
-                    note: 'Interpreting RDW together with MCV narrows the differential diagnosis of anemia.'
+                    note: 'Fractionate into Direct and Indirect bilirubin to localize the mechanism of hyperbilirubinemia.'
                 },
-                tlc: {
-                    badge: 'WBC Line • CBC Guide',
-                    title: 'Total WBC (TLC — Total Leukocyte Count)',
-                    summary: 'Measures the total number of white blood cells circulating in blood, reflecting immune response, infection, or marrow activity.',
+                'direct-bili': {
+                    badge: 'Bilirubin Fraction • LFT Guide',
+                    title: 'Direct (Conjugated) Bilirubin',
+                    summary: 'Water-soluble bilirubin conjugated with glucuronic acid in hepatocytes and excreted into bile.',
                     ranges: [
-                        ['Adults', '4,000 – 11,000 /µL (4.0 – 11.0 × 10⁹/L)'],
-                        ['Children', '5,000 – 15,000 /µL (age-dependent)']
+                        ['Adults', '0.0 – 0.3 mg/dL (assay-dependent)']
                     ],
                     low: [
-                        'Viral infections or overwhelming sepsis',
-                        'Bone marrow suppression, chemotherapy, or drugs',
-                        'Autoimmune neutropenia or hypersplenism'
+                        'No typical pathological significance'
                     ],
                     high: [
-                        'Bacterial infections and acute inflammation',
-                        'Physical stress, trauma, or corticosteroids',
-                        'Myeloproliferative disorders or leukemias'
+                        'Gallstones, biliary strictures, or pancreatic head mass',
+                        'Cholestatic drug reactions or Dubin-Johnson / Rotor syndromes',
+                        'Acute cholestatic hepatitis'
                     ],
-                    note: 'Always review the WBC differential (Neutrophils, Lymphocytes, Eosinophils, Monocytes) with TLC.'
+                    note: 'Predominant direct elevation points toward impaired biliary excretion or intrahepatic cholestasis.'
                 },
-                neutrophils: {
-                    badge: 'WBC Differential • CBC Guide',
-                    title: 'Neutrophils',
-                    summary: 'The most abundant granulocytes and first-line phagocytes defending against bacterial infections and acute tissue injury.',
+                'indirect-bili': {
+                    badge: 'Bilirubin Fraction • LFT Guide',
+                    title: 'Indirect (Unconjugated) Bilirubin',
+                    summary: 'Calculated as Total Bilirubin minus Direct Bilirubin; bound to albumin in circulation awaiting hepatic conjugation.',
                     ranges: [
-                        ['Relative (Adults)', '40% – 70% of WBC'],
-                        ['Absolute (ANC)', '1,500 – 8,000 /µL']
+                        ['Adults', 'Approx. 0.2 – 0.8 mg/dL']
                     ],
                     low: [
-                        'Post-viral neutropenia, medications, or radiation',
-                        'Severe sepsis, marrow failure, or B12/folate deficiency'
+                        'No routine clinical significance'
                     ],
                     high: [
-                        'Acute bacterial infections',
-                        'Steroid therapy, smoking, burns, or infarction'
+                        'Hemolytic anemias or large hematoma resorption',
+                        'Gilbert syndrome (common benign inherited cause)',
+                        'Crigler-Najjar syndrome or neonatal immaturity'
                     ],
-                    note: 'Absolute Neutrophil Count (ANC) is critical for assessing infection risk.'
+                    note: 'Check reticulocyte count, LDH, and haptoglobin when evaluating unconjugated hyperbilirubinemia.'
                 },
-                lymphocytes: {
-                    badge: 'WBC Differential • CBC Guide',
+                alp: {
+                    badge: 'Cholestatic Marker • LFT Guide',
+                    title: 'Alkaline Phosphatase (ALP)',
+                    summary: 'Enzyme originating mainly from biliary canalicular membranes and bone osteoblasts, with placental contribution in late pregnancy.',
+                    ranges: [
+                        ['Adults', 'Approx. 40 – 130 U/L (assay-dependent)'],
+                        ['Growing Children & Adolescents', 'Physiologically higher due to bone growth']
+                    ],
+                    low: [
+                        'Hypophosphatasia, zinc/magnesium deficiency, or malnutrition',
+                        'Hypothyroidism or pernicious anemia'
+                    ],
+                    high: [
+                        'Biliary obstruction, cholangitis, or primary biliary cholangitis',
+                        'Bone turnover, fractures, Paget disease, or osteomalacia',
+                        'Third-trimester pregnancy'
+                    ],
+                    note: 'Pair ALP with GGT to distinguish hepatic cholestasis from bone origin.'
+                },
+                ggt: {
+                    badge: 'Cholestatic Marker • LFT Guide',
+                    title: 'GGT (Gamma-Glutamyl Transferase)',
+                    summary: 'Microsomal enzyme abundant in biliary epithelium and kidneys; helps confirm whether elevated ALP stems from the hepatobiliary tree.',
+                    ranges: [
+                        ['Adult Males', 'Approx. 10 – 71 U/L'],
+                        ['Adult Females', 'Approx. 6 – 42 U/L']
+                    ],
+                    low: [
+                        'Rarely clinically meaningful'
+                    ],
+                    high: [
+                        'Cholestasis and biliary tract disease',
+                        'Alcohol intake or enzyme induction (e.g., anticonvulsants)',
+                        'Steatotic liver disease or pancreatitis'
+                    ],
+                    note: 'Normal GGT alongside high ALP strongly favors a non-hepatic (bone) source.'
+                },
+                albumin: {
+                    badge: 'Synthetic Function • LFT Guide',
+                    title: 'Serum Albumin',
+                    summary: 'Major plasma protein synthesized exclusively by the liver; maintains oncotic pressure and reflects chronic synthetic reserve (half-life ~20 days).',
+                    ranges: [
+                        ['Adults', '3.5 – 5.0 g/dL']
+                    ],
+                    low: [
+                        'Chronic liver disease / cirrhosis',
+                        'Systemic inflammation, malnutrition, or malabsorption',
+                        'Nephrotic syndrome or protein-losing enteropathy'
+                    ],
+                    high: [
+                        'Dehydration and hemoconcentration',
+                        'Prolonged tourniquet/venous stasis during sampling'
+                    ],
+                    note: 'Acute hepatitis typically preserves albumin initially; low levels suggest chronicity or systemic illness.'
+                },
+                'total-protein': {
+                    badge: 'Synthetic Function • LFT Guide',
+                    title: 'Total Serum Protein',
+                    summary: 'Measures combined albumin and globulin fractions in serum, providing an overview of nutritional and immune protein status.',
+                    ranges: [
+                        ['Adults', '6.0 – 8.3 g/dL']
+                    ],
+                    low: [
+                        'Malnutrition, malabsorption, or severe hepatic dysfunction',
+                        'Proteinuria or chronic blood loss'
+                    ],
+                    high: [
+                        'Dehydration',
+                        'Chronic infections, autoimmune disease, or paraproteinemias'
+                    ],
+                    note: 'Always inspect albumin and globulin separately because opposing shifts can mask abnormalities.'
+                },
+                'ag-ratio': {
+                    badge: 'Synthetic Function • LFT Guide',
+                    title: 'A/G Ratio (Albumin / Globulin Ratio)',
+                    summary: 'Calculated ratio comparing serum albumin to total globulins (Total Protein minus Albumin) to highlight disproportionate protein shifts.',
+                    ranges: [
+                        ['Typical Reference', 'Approx. 1.1 – 2.5 (lab-dependent)']
+                    ],
+                    low: [
+                        'Decreased albumin (cirrhosis, nephrotic syndrome)',
+                        'Increased globulins (chronic liver disease, autoimmune disorders, multiple myeloma)'
+                    ],
+                    high: [
+                        'Hypogammaglobulinemia or immune deficiency states',
+                        'Less common than low ratios in routine practice'
