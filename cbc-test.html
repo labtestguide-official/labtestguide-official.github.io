@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CBC Test Guide: Normal Ranges, Hb, PCV, WBC &amp; Platelets Explained</title>
-    <meta name="description" content="Complete Blood Count (CBC) test guide with normal ranges and clinical meaning of Hemoglobin (Hb), PCV/Hematocrit, RBC, WBC (TLC), and Platelets.">
-    <meta name="keywords" content="CBC test guide, complete blood count normal range, Hb normal range, PCV hematocrit high low, TLC count, platelet count">
+    <meta name="description" content="Complete Blood Count (CBC) test guide with normal ranges and clinical meaning of Hemoglobin (Hb), RBC, PCV/Hematocrit, MCV, MCH, MCHC, RDW, TLC, Neutrophils, Lymphocytes, Eosinophils, and Monocytes.">
+    <meta name="keywords" content="CBC test guide, complete blood count normal range, Hb normal range, PCV hematocrit high low, MCV MCH MCHC RDW, TLC neutrophils lymphocytes eosinophils monocytes">
     <link rel="canonical" href="https://labtestguide-official.github.io/cbc-test.html">
     <style>
         :root {
@@ -109,8 +109,8 @@
             gap: 14px;
         }
         .param-btn {
-            background: #f8fafc;
-            border: 1.5px solid var(--border);
+            background: #fff5f5;
+            border: 1.5px solid var(--danger);
             border-radius: 8px;
             padding: 16px 14px;
             font-size: 15px;
@@ -118,13 +118,13 @@
             color: #0f172a;
             cursor: pointer;
             text-align: center;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
         }
         .param-btn:hover { transform: translateY(-2px); }
-        .param-btn.active-param {
-            border-color: var(--danger);
-            background: #fff5f5;
-            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.12);
+        .param-btn.selected-param {
+            background: var(--danger);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.22);
         }
         .detail-panel {
             display: none;
@@ -204,4 +204,261 @@
         }
         .box-low h3 { margin: 0 0 8px; color: #991b1b; font-size: 15px; }
         .box-high h3 { margin: 0 0 8px; color: #166534; font-size: 15px; }
-        ul { margin:
+        ul { margin: 0; padding-left: 18px; line-height: 1.65; font-size: 14px; color: #334155; }
+        .note-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #334155;
+        }
+        footer {
+            background: #0f172a;
+            color: #e2e8f0;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a class="brand" href="index.html">Lab Test Guide</a>
+            <nav class="nav-links">
+                <a href="index.html">Dashboard</a>
+                <a href="cbc-test.html">CBC</a>
+                <a href="lft-test.html">LFT</a>
+                <a href="rft-test.html">RFT</a>
+                <a href="lipid-test.html">Lipid Profile</a>
+                <a href="tft-test.html">TFT</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="intro-box">
+            <h1>Complete Blood Count (CBC)</h1>
+            <p>
+                What is a CBC? A Complete Blood Count (CBC) is a fundamental diagnostic panel that evaluates the three primary cellular components of blood: red blood cells, white blood cells, and platelets. It serves as a crucial tool for screening, diagnosing, and monitoring various hematological conditions.
+            </p>
+        </section>
+
+        <h2 class="section-heading">Explore Specific CBC Parameters</h2>
+        <p class="section-sub">All CBC tabs below are active. Click any parameter to open its dedicated clinical guide:</p>
+
+        <div class="group-card">
+            <div class="group-bar">Red Blood Cells (RBC Line)</div>
+            <div class="param-grid">
+                <button type="button" class="param-btn active-param" data-param="hb">Hemoglobin (Hb)</button>
+                <button type="button" class="param-btn active-param" data-param="rbc">Total RBC Count</button>
+                <button type="button" class="param-btn active-param" data-param="pcv">PCV / Hematocrit</button>
+                <button type="button" class="param-btn active-param" data-param="mcv">MCV</button>
+                <button type="button" class="param-btn active-param" data-param="mch">MCH</button>
+                <button type="button" class="param-btn active-param" data-param="mchc">MCHC</button>
+                <button type="button" class="param-btn active-param" data-param="rdw">RDW</button>
+            </div>
+        </div>
+
+        <div class="group-card">
+            <div class="group-bar">White Blood Cells (WBC Line)</div>
+            <div class="param-grid">
+                <button type="button" class="param-btn active-param" data-param="tlc">Total WBC (TLC)</button>
+                <button type="button" class="param-btn active-param" data-param="neutrophils">Neutrophils</button>
+                <button type="button" class="param-btn active-param" data-param="lymphocytes">Lymphocytes</button>
+                <button type="button" class="param-btn active-param" data-param="eosinophils">Eosinophils</button>
+                <button type="button" class="param-btn active-param" data-param="monocytes">Monocytes</button>
+            </div>
+        </div>
+
+        <section id="cbc-detail-panel" class="detail-panel" aria-live="polite"></section>
+    </main>
+
+    <footer>
+        &copy; 2026 Lab Test Guide. Educational Hematology Reference.
+    </footer>
+
+    <script>
+        (function () {
+            const cbcData = {
+                hb: {
+                    badge: 'RBC Line • CBC Guide',
+                    title: 'Hemoglobin (Hb)',
+                    summary: 'Hemoglobin is the iron-containing oxygen-transport protein inside red blood cells that carries oxygen from the lungs to tissues and returns carbon dioxide.',
+                    ranges: [
+                        ['Adult Males', '13.5 – 17.5 g/dL'],
+                        ['Adult Females', '12.0 – 15.5 g/dL'],
+                        ['Children', '11.0 – 16.0 g/dL (age-dependent)']
+                    ],
+                    low: [
+                        'Iron deficiency anemia or blood loss',
+                        'Vitamin B12 or folate deficiency',
+                        'Chronic kidney disease or bone marrow disorders',
+                        'Hemolysis or hemoglobinopathies (e.g., thalassemia)'
+                    ],
+                    high: [
+                        'Dehydration and hemoconcentration',
+                        'Heavy smoking or chronic lung disease',
+                        'High-altitude living',
+                        'Polycythemia vera'
+                    ],
+                    note: 'Always interpret Hb alongside PCV/Hematocrit, RBC count, and MCV to classify anemia type.'
+                },
+                rbc: {
+                    badge: 'RBC Line • CBC Guide',
+                    title: 'Total RBC Count (Erythrocytes)',
+                    summary: 'Measures the total number of red blood cells per microliter of blood, reflecting erythropoiesis and oxygen-carrying capacity.',
+                    ranges: [
+                        ['Adult Males', '4.5 – 5.9 × 10⁶/µL'],
+                        ['Adult Females', '4.1 – 5.1 × 10⁶/µL'],
+                        ['Children', '3.8 – 5.5 × 10⁶/µL']
+                    ],
+                    low: [
+                        'Anemia (nutritional, aplastic, or hemolytic)',
+                        'Acute or chronic hemorrhage',
+                        'Kidney disease or endocrine deficiencies'
+                    ],
+                    high: [
+                        'Dehydration or plasma volume loss',
+                        'Chronic hypoxia, COPD, or smoking',
+                        'Polycythemia or renal erythropoietin-secreting tumors'
+                    ],
+                    note: 'A normal or elevated RBC count with low Hb can occur in thalassemia trait; check RBC indices.'
+                },
+                pcv: {
+                    badge: 'RBC Line • CBC Guide',
+                    title: 'PCV / Hematocrit (Packed Cell Volume)',
+                    summary: 'Measures the percentage of total blood volume occupied by red blood cells, helping evaluate blood viscosity, anemia, and fluid balance.',
+                    ranges: [
+                        ['Adult Males', '40% – 50%'],
+                        ['Adult Females', '36% – 44%'],
+                        ['Newborns', '45% – 61%'],
+                        ['Children', '35% – 44%']
+                    ],
+                    low: [
+                        'Iron, vitamin B12, or folate deficiency anemia',
+                        'Acute or chronic blood loss',
+                        'Hemodilution during pregnancy',
+                        'Chronic kidney disease or hemolysis'
+                    ],
+                    high: [
+                        'Dehydration and fluid depletion',
+                        'Plasma leakage / hemoconcentration (e.g., dengue)',
+                        'Smoking, COPD, or high altitude',
+                        'Polycythemia vera'
+                    ],
+                    note: 'Rule of Three: in euvolemic adults, PCV is roughly 3× Hemoglobin (g/dL).'
+                },
+                mcv: {
+                    badge: 'RBC Indices • CBC Guide',
+                    title: 'MCV (Mean Corpuscular Volume)',
+                    summary: 'Measures the average volume (size) of individual red blood cells in femtoliters (fL), categorizing anemias into microcytic, normocytic, or macrocytic.',
+                    ranges: [
+                        ['Adults', '80 – 100 fL'],
+                        ['Children', '75 – 96 fL (age-dependent)']
+                    ],
+                    low: [
+                        'Iron deficiency anemia (microcytic)',
+                        'Thalassemia trait or sideroblastic anemia',
+                        'Selected chronic inflammatory states'
+                    ],
+                    high: [
+                        'Vitamin B12 or folate deficiency (macrocytic)',
+                        'Liver disease or alcohol use disorder',
+                        'Hypothyroidism or reticulocytosis'
+                    ],
+                    note: 'Combine MCV with RDW and peripheral smear review for accurate morphologic classification.'
+                },
+                mch: {
+                    badge: 'RBC Indices • CBC Guide',
+                    title: 'MCH (Mean Corpuscular Hemoglobin)',
+                    summary: 'Represents the average mass (weight) of hemoglobin contained in a single red blood cell, measured in picograms (pg).',
+                    ranges: [
+                        ['Adults', '27 – 33 pg/cell']
+                    ],
+                    low: [
+                        'Iron deficiency anemia',
+                        'Thalassemia and impaired globin synthesis'
+                    ],
+                    high: [
+                        'Megaloblastic anemia (B12/folate deficiency)',
+                        'Macrocytosis without proportional hemoglobin dilution'
+                    ],
+                    note: 'MCH generally tracks closely with MCV across most hematologic conditions.'
+                },
+                mchc: {
+                    badge: 'RBC Indices • CBC Guide',
+                    title: 'MCHC (Mean Corpuscular Hemoglobin Concentration)',
+                    summary: 'Measures the average concentration of hemoglobin relative to the volume of packed red blood cells (g/dL).',
+                    ranges: [
+                        ['Adults', '32 – 36 g/dL']
+                    ],
+                    low: [
+                        'Hypochromic anemias (especially iron deficiency)',
+                        'Severe hemoglobin synthesis defects'
+                    ],
+                    high: [
+                        'Hereditary spherocytosis (true cellular density)',
+                        'Pre-analytical artifacts such as cold agglutinins or lipemia'
+                    ],
+                    note: 'Markedly elevated MCHC warrants checking for specimen clumping or lipemia.'
+                },
+                rdw: {
+                    badge: 'RBC Indices • CBC Guide',
+                    title: 'RDW (Red Cell Distribution Width)',
+                    summary: 'Quantifies variation in red blood cell size (anisocytosis); helps distinguish early iron deficiency from uncomplicated thalassemia trait.',
+                    ranges: [
+                        ['RDW-CV (Typical)', '11.5% – 14.5%']
+                    ],
+                    low: [
+                        'Generally not clinically significant on its own'
+                    ],
+                    high: [
+                        'Early iron deficiency anemia (often elevated before Hb drops)',
+                        'Mixed nutritional deficiencies (iron + B12/folate)',
+                        'Recent transfusion, bleeding, or active hemolysis'
+                    ],
+                    note: 'Interpreting RDW together with MCV narrows the differential diagnosis of anemia.'
+                },
+                tlc: {
+                    badge: 'WBC Line • CBC Guide',
+                    title: 'Total WBC (TLC — Total Leukocyte Count)',
+                    summary: 'Measures the total number of white blood cells circulating in blood, reflecting immune response, infection, or marrow activity.',
+                    ranges: [
+                        ['Adults', '4,000 – 11,000 /µL (4.0 – 11.0 × 10⁹/L)'],
+                        ['Children', '5,000 – 15,000 /µL (age-dependent)']
+                    ],
+                    low: [
+                        'Viral infections or overwhelming sepsis',
+                        'Bone marrow suppression, chemotherapy, or drugs',
+                        'Autoimmune neutropenia or hypersplenism'
+                    ],
+                    high: [
+                        'Bacterial infections and acute inflammation',
+                        'Physical stress, trauma, or corticosteroids',
+                        'Myeloproliferative disorders or leukemias'
+                    ],
+                    note: 'Always review the WBC differential (Neutrophils, Lymphocytes, Eosinophils, Monocytes) with TLC.'
+                },
+                neutrophils: {
+                    badge: 'WBC Differential • CBC Guide',
+                    title: 'Neutrophils',
+                    summary: 'The most abundant granulocytes and first-line phagocytes defending against bacterial infections and acute tissue injury.',
+                    ranges: [
+                        ['Relative (Adults)', '40% – 70% of WBC'],
+                        ['Absolute (ANC)', '1,500 – 8,000 /µL']
+                    ],
+                    low: [
+                        'Post-viral neutropenia, medications, or radiation',
+                        'Severe sepsis, marrow failure, or B12/folate deficiency'
+                    ],
+                    high: [
+                        'Acute bacterial infections',
+                        'Steroid therapy, smoking, burns, or infarction'
+                    ],
+                    note: 'Absolute Neutrophil Count (ANC) is critical for assessing infection risk.'
+                },
+                lymphocytes: {
+                    badge: 'WBC Differential • CBC Guide',
