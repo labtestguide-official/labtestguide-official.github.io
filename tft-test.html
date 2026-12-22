@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TFT Test Guide | Lab Test Guide</title>
+    <title>TFT Test Guide: Normal Ranges, TSH, T3, T4, Anti-TPO &amp; Anti-Tg</title>
+    <meta name="description" content="Thyroid Function Tests (TFT) guide with interactive parameter tabs for TSH, Total T3, Free T3, Total T4, Free T4, Anti-TPO, Anti-Tg, and TRAb.">
+    <link rel="canonical" href="https://labtestguide-official.github.io/tft-test.html">
     <style>
         :root {
             --primary: #0056b3;
-            --accent: #7e22ce;
-            --danger: #dc2626;
+            --accent: #1d4ed8;
             --bg: #f7fafc;
             --text: #1e293b;
             --muted: #64748b;
@@ -42,11 +43,7 @@
             color: var(--primary);
             text-decoration: none;
         }
-        .nav-links {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
+        .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
         .nav-links a {
             color: var(--text);
             text-decoration: none;
@@ -54,45 +51,19 @@
             font-size: 14px;
         }
         .nav-links a:hover { color: var(--primary); }
-        main {
-            max-width: 1140px;
-            margin: 28px auto 60px;
-            padding: 0 20px;
-        }
-        .intro-box {
+        main { max-width: 1140px; margin: 28px auto 60px; padding: 0 20px; }
+        .intro-box, .group-card {
             background: #ffffff;
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 22px;
-            margin-bottom: 24px;
-        }
-        .intro-box h1 {
-            margin: 0 0 10px;
-            font-size: 28px;
-            color: #0f172a;
-        }
-        .intro-box p {
-            margin: 0;
-            line-height: 1.7;
-            color: #334155;
-        }
-        .section-heading {
-            margin: 26px 0 6px;
-            font-size: 24px;
-            color: #0f172a;
-        }
-        .section-sub {
-            margin: 0 0 16px;
-            color: var(--muted);
-            font-size: 14px;
-        }
-        .group-card {
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            overflow: hidden;
             margin-bottom: 22px;
         }
+        .intro-box { padding: 22px; }
+        .intro-box h1 { margin: 0 0 10px; font-size: 28px; color: #0f172a; }
+        .intro-box p { margin: 0; line-height: 1.7; color: #334155; }
+        .section-heading { margin: 26px 0 6px; font-size: 24px; color: #0f172a; }
+        .section-sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+        .group-card { overflow: hidden; }
         .group-bar {
             background: var(--accent);
             color: #ffffff;
@@ -107,8 +78,8 @@
             gap: 14px;
         }
         .param-btn {
-            background: #f8fafc;
-            border: 1.5px solid var(--border);
+            background: #eff6ff;
+            border: 1.5px solid var(--accent);
             border-radius: 8px;
             padding: 16px 14px;
             font-size: 15px;
@@ -116,14 +87,8 @@
             color: #0f172a;
             cursor: pointer;
             text-align: center;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
-        .param-btn:hover { transform: translateY(-2px); }
-        .param-btn.active-param {
-            border-color: var(--accent);
-            background: #faf5ff;
-            box-shadow: 0 0 0 2px rgba(126, 34, 206, 0.12);
-        }
+        .param-btn.selected-param { background: var(--accent); color: #ffffff; }
         .detail-panel {
             display: none;
             background: #ffffff;
@@ -132,9 +97,8 @@
             border-radius: 10px;
             padding: 22px;
             margin: 18px 0 28px;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
         }
-        .detail-panel.open { display: block; }
+        .detail-panel.open { display: block !important; }
         .detail-top {
             display: flex;
             justify-content: space-between;
@@ -147,17 +111,12 @@
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #6b21a8;
-            background: #f3e8ff;
+            color: #1d4ed8;
+            background: #dbeafe;
             padding: 4px 10px;
             border-radius: 999px;
         }
-        .detail-top h2 {
-            margin: 8px 0 0;
-            font-size: 22px;
-            color: #0f172a;
-        }
+        .detail-top h2 { margin: 8px 0 0; font-size: 22px; color: #0f172a; }
         .close-btn {
             border: 1px solid var(--border);
             background: #f8fafc;
@@ -167,39 +126,12 @@
             font-weight: 600;
             cursor: pointer;
         }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 14px 0 18px;
-            font-size: 14px;
-        }
-        th, td {
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            text-align: left;
-        }
-        th {
-            background: #f1f5f9;
-            color: #0f172a;
-        }
-        .two-col {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-        .box-low {
-            background: #fff5f5;
-            border: 1px solid #fecaca;
-            border-radius: 8px;
-            padding: 14px 16px;
-        }
-        .box-high {
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            border-radius: 8px;
-            padding: 14px 16px;
-        }
+        table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 14px; }
+        th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+        th { background: #f1f5f9; color: #0f172a; }
+        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 14px; }
+        .box-low { background: #fff5f5; border: 1px solid #fecaca; border-radius: 8px; padding: 14px 16px; }
+        .box-high { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 14px 16px; }
         .box-low h3 { margin: 0 0 8px; color: #991b1b; font-size: 15px; }
         .box-high h3 { margin: 0 0 8px; color: #166534; font-size: 15px; }
         ul { margin: 0; padding-left: 18px; line-height: 1.65; font-size: 14px; color: #334155; }
@@ -212,13 +144,7 @@
             line-height: 1.65;
             color: #334155;
         }
-        footer {
-            background: #0f172a;
-            color: #e2e8f0;
-            text-align: center;
-            padding: 20px;
-            font-size: 14px;
-        }
+        footer { background: #0f172a; color: #e2e8f0; text-align: center; padding: 20px; font-size: 14px; }
     </style>
 </head>
 <body>
@@ -250,128 +176,139 @@
         <div class="group-card">
             <div class="group-bar">Thyroid Hormones &amp; Antibodies</div>
             <div class="param-grid">
-                <button type="button" class="param-btn active-param" data-param="tsh">TSH</button>
-                <button type="button" class="param-btn active-param" data-param="total-t3">Total T3</button>
-                <button type="button" class="param-btn" data-param="free-t3">Free T3</button>
-                <button type="button" class="param-btn" data-param="total-t4">Total T4</button>
-                <button type="button" class="param-btn" data-param="free-t4">Free T4</button>
-                <button type="button" class="param-btn" data-param="anti-tpo">Anti-TPO</button>
-                <button type="button" class="param-btn" data-param="anti-tg">Anti-Tg</button>
+                <button type="button" class="param-btn" data-param="tsh" onclick="openTftTab('tsh', this)">TSH</button>
+                <button type="button" class="param-btn" data-param="total-t3" onclick="openTftTab('total-t3', this)">Total T3</button>
+                <button type="button" class="param-btn" data-param="free-t3" onclick="openTftTab('free-t3', this)">Free T3</button>
+                <button type="button" class="param-btn" data-param="total-t4" onclick="openTftTab('total-t4', this)">Total T4</button>
+                <button type="button" class="param-btn" data-param="free-t4" onclick="openTftTab('free-t4', this)">Free T4</button>
+                <button type="button" class="param-btn" data-param="anti-tpo" onclick="openTftTab('anti-tpo', this)">Anti-TPO</button>
+                <button type="button" class="param-btn" data-param="anti-tg" onclick="openTftTab('anti-tg', this)">Anti-Tg</button>
+                <button type="button" class="param-btn" data-param="trab" onclick="openTftTab('trab', this)">TRAb (TSH-R Ab)</button>
             </div>
         </div>
 
-        <section id="total-t3-sec" class="detail-panel" aria-live="polite">
-            <div class="detail-top">
-                <div>
-                    <span class="badge">TFT Parameter Guide</span>
-                    <h2>Total T3 (Total Triiodothyronine)</h2>
-                </div>
-                <button type="button" class="close-btn" id="close-total-t3">Close</button>
-            </div>
-
-            <p style="line-height:1.7; color:#334155;">
-                <strong>Total T3</strong> measures both protein-bound (primarily TBG, transthyretin, and albumin) and unbound active triiodothyronine in circulation. Although T4 is the main secretory product of the thyroid, T3 is the more biologically potent hormone driving cellular metabolism.
-            </p>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Clinical Context</th>
-                        <th>Typical Reference Notes</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>Adults (Assay-Dependent)</td><td>Approx. 80 – 200 ng/dL (verify lab-specific kit range)</td></tr>
-                    <tr><td>Binding Protein Shifts</td><td>Pregnancy, estrogen therapy, or OCPs can elevate Total T3 even when euthyroid</td></tr>
-                    <tr><td>Low Binding States</td><td>Severe illness or low albumin can lower Total T3 independently of thyroid status</td></tr>
-                </tbody>
-            </table>
-
-            <div class="two-col">
-                <div class="box-low">
-                    <h3>Causes of Low Total T3</h3>
-                    <ul>
-                        <li>Hypothyroidism (advanced or untreated)</li>
-                        <li>Non-thyroidal illness syndrome (euthyroid sick syndrome)</li>
-                        <li>Starvation, severe caloric restriction, or malnutrition</li>
-                        <li>Medications such as amiodarone, propranolol, or glucocorticoids</li>
-                        <li>Decreased TBG / binding protein levels</li>
-                    </ul>
-                </div>
-                <div class="box-high">
-                    <h3>Causes of High Total T3</h3>
-                    <ul>
-                        <li>Hyperthyroidism (Graves' disease, toxic nodular goiter, T3 toxicosis)</li>
-                        <li>Elevated thyroid-binding globulin (pregnancy, estrogens)</li>
-                        <li>Excessive triiodothyronine supplementation</li>
-                        <li>Early thyroiditis with hormone release</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="note-box">
-                <strong>Clinical Interpretation Note:</strong> Total T3 is particularly useful for detecting <strong>T3 toxicosis</strong> when TSH is suppressed and Free T4 is normal. Because binding proteins strongly affect Total T3, always interpret alongside <strong>TSH</strong>, <strong>Free T4</strong>, and <strong>Free T3</strong>.
-            </div>
-        </section>
-
-        <section id="tsh-sec" class="detail-panel" aria-live="polite">
-            <div class="detail-top">
-                <div>
-                    <span class="badge">TFT Parameter Guide</span>
-                    <h2>TSH (Thyroid Stimulating Hormone)</h2>
-                </div>
-                <button type="button" class="close-btn" id="close-tsh">Close</button>
-            </div>
-            <p style="line-height:1.7; color:#334155;">
-                Pituitary hormone regulating thyroid hormone synthesis; primary screening marker alongside Free T4 and Total T3.
-            </p>
-        </section>
+        <section id="tft-detail-panel" class="detail-panel" aria-live="polite"></section>
     </main>
 
-    <footer>
-        &copy; 2026 Lab Test Guide. Educational Endocrine Reference.
-    </footer>
+    <footer>&copy; 2026 Lab Test Guide. Educational Endocrine Reference.</footer>
 
     <script>
-        (function () {
-            const totalT3Panel = document.getElementById('total-t3-sec');
-            const tshPanel = document.getElementById('tsh-sec');
-            const buttons = document.querySelectorAll('.param-btn');
+        var tftData = {
+            tsh: { badge: 'Pituitary Axis', title: 'TSH (Thyroid-Stimulating Hormone)', summary: 'Primary screening hormone from the anterior pituitary; inversely responds to circulating thyroid hormones.', ranges: [['Adults (Typical)', '0.4 - 4.0 mIU/L (lab-dependent)'], ['Pregnancy', 'Trimester-specific ranges apply']], low: ['Primary hyperthyroidism, Graves disease, toxic nodule', 'Over-replacement with levothyroxine', 'Central hypothyroidism (with low FT4)'], high: ['Primary hypothyroidism, Hashimoto thyroiditis', 'Iodine deficiency or inadequate replacement', 'TSH-secreting pituitary adenoma (rare)'], note: 'Interpret TSH together with Free T4 and Free T3.' },
+            'total-t3': { badge: 'Thyroid Hormone', title: 'Total T3 (Triiodothyronine)', summary: 'Measures both protein-bound and free T3; more active metabolically than T4.', ranges: [['Adults', 'Approx. 80 - 200 ng/dL (lab-dependent)']], low: ['Non-thyroidal illness (euthyroid sick syndrome)', 'Severe hypothyroidism or malnutrition', 'Medications inhibiting T4-to-T3 conversion'], high: ['Hyperthyroidism, T3 toxicosis', 'Elevated TBG (pregnancy, estrogen therapy)'], note: 'Affected by binding-protein shifts; confirm with Free T3 if needed.' },
+            'free-t3': { badge: 'Thyroid Hormone', title: 'Free T3', summary: 'Unbound, biologically active fraction of triiodothyronine available to tissues.', ranges: [['Adults', 'Approx. 2.3 - 4.2 pg/mL (lab-dependent)']], low: ['Hypothyroidism, systemic illness, fasting'], high: ['Graves disease, toxic multinodular goiter, T3 thyrotoxicosis'], note: 'Helpful when TSH is suppressed with normal Free T4.' },
+            'total-t4': { badge: 'Thyroid Hormone', title: 'Total T4 (Thyroxine)', summary: 'Measures bound plus free thyroxine, the main secretory product of the thyroid gland.', ranges: [['Adults', 'Approx. 5.0 - 12.0 ug/dL (lab-dependent)']], low: ['Hypothyroidism, protein-losing states, severe illness'], high: ['Hyperthyroidism, thyroiditis, elevated TBG'], note: 'Binding-protein changes alter Total T4 without changing thyroid status.' },
+            'free-t4': { badge: 'Thyroid Hormone', title: 'Free T4', summary: 'Unbound thyroxine fraction that reflects true thyroid hormone availability.', ranges: [['Adults', 'Approx. 0.8 - 1.8 ng/dL (lab-dependent)']], low: ['Primary or central hypothyroidism', 'Antithyroid over-treatment'], high: ['Hyperthyroidism, subacute thyroiditis, excess levothyroxine'], note: 'Key companion to TSH for confirming overt vs subclinical disease.' },
+            'anti-tpo': { badge: 'Thyroid Antibody', title: 'Anti-TPO (Thyroid Peroxidase Antibody)', summary: 'Autoantibody directed against thyroid peroxidase, an enzyme required for thyroid hormone synthesis.', ranges: [['Negative / Typical', 'Method- and assay-specific cutoff (verify lab report)']], low: ['Negative / undetectable (expected in healthy individuals)'], high: ['Hashimoto thyroiditis (most common)', 'Graves disease, postpartum thyroiditis, autoimmune risk'], note: 'High titers support autoimmune etiology; antibody levels do not always match severity.' },
+            'anti-tg': { badge: 'Thyroid Antibody', title: 'Anti-Tg (Thyroglobulin Antibody)', summary: 'Autoantibody against thyroglobulin, the storage protein inside thyroid follicles.', ranges: [['Negative / Typical', 'Method- and assay-specific cutoff (verify lab report)']], low: ['Negative / undetectable (expected in most people)'], high: ['Autoimmune thyroiditis (Hashimoto / Graves)', 'Follow-up marker in differentiated thyroid cancer monitoring'], note: 'Can interfere with serum thyroglobulin measurements in oncology follow-up.' },
+            trab: { badge: 'Thyroid Antibody', title: 'TRAb (TSH Receptor Antibody)', summary: 'Autoantibodies targeting the TSH receptor; stimulating forms mimic TSH and drive hyperthyroidism.', ranges: [['Negative / Typical', 'Assay-specific cutoff (verify lab report)']], low: ['Negative / absence of TSH-receptor autoimmunity'], high: ['Graves disease (stimulating TRAb)', 'Neonatal thyrotoxicosis risk assessment in pregnancy'], note: 'Useful for confirming Graves disease and monitoring remission or relapse.' }
+        };
 
-            function togglePanel(panel) {
-                if (!panel) return;
-                const willOpen = !panel.classList.contains('open');
-                [totalT3Panel, tshPanel].forEach((p) => p && p.classList.remove('open'));
-                panel.classList.toggle('open', willOpen);
-                if (willOpen) {
-                    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        var activeTftKey = null;
+
+        function closeTftTab() {
+            var panel = document.getElementById('tft-detail-panel');
+            if (panel) {
+                panel.classList.remove('open');
+                panel.style.display = 'none';
+            }
+            var btns = document.querySelectorAll('.param-btn');
+            for (var i = 0; i < btns.length; i++) btns[i].classList.remove('selected-param');
+            activeTftKey = null;
+        }
+
+        function makeEl(tag, text, className) {
+            var el = document.createElement(tag);
+            if (className) el.className = className;
+            if (text !== undefined) el.textContent = text;
+            return el;
+        }
+
+        function openTftTab(key, btnEl) {
+            var item = tftData[key];
+            var panel = document.getElementById('tft-detail-panel');
+            if (!item || !panel) return;
+
+            if (activeTftKey === key && panel.classList.contains('open')) {
+                closeTftTab();
+                return;
+            }
+
+            panel.innerHTML = '';
+
+            var top = makeEl('div', '', 'detail-top');
+            var left = makeEl('div');
+            left.appendChild(makeEl('span', item.badge, 'badge'));
+            left.appendChild(makeEl('h2', item.title));
+            var closeBtn = makeEl('button', 'Close', 'close-btn');
+            closeBtn.type = 'button';
+            closeBtn.onclick = closeTftTab;
+            top.appendChild(left);
+            top.appendChild(closeBtn);
+            panel.appendChild(top);
+
+            var summary = makeEl('p', item.summary);
+            summary.style.lineHeight = '1.7';
+            summary.style.color = '#334155';
+            panel.appendChild(summary);
+
+            var table = makeEl('table');
+            var thead = makeEl('thead');
+            var hr = makeEl('tr');
+            hr.appendChild(makeEl('th', 'Group'));
+            hr.appendChild(makeEl('th', 'Reference Range'));
+            thead.appendChild(hr);
+            table.appendChild(thead);
+
+            var tbody = makeEl('tbody');
+            for (var r = 0; r < item.ranges.length; r++) {
+                var tr = makeEl('tr');
+                tr.appendChild(makeEl('td', item.ranges[r][0]));
+                tr.appendChild(makeEl('td', item.ranges[r][1]));
+                tbody.appendChild(tr);
+            }
+            table.appendChild(tbody);
+            panel.appendChild(table);
+
+            var cols = makeEl('div', '', 'two-col');
+            var lowBox = makeEl('div', '', 'box-low');
+            lowBox.appendChild(makeEl('h3', 'Low / Negative ' + item.title));
+            var lowUl = makeEl('ul');
+            for (var l = 0; l < item.low.length; l++) lowUl.appendChild(makeEl('li', item.low[l]));
+            lowBox.appendChild(lowUl);
+
+            var highBox = makeEl('div', '', 'box-high');
+            highBox.appendChild(makeEl('h3', 'High / Positive ' + item.title));
+            var highUl = makeEl('ul');
+            for (var h = 0; h < item.high.length; h++) highUl.appendChild(makeEl('li', item.high[h]));
+            highBox.appendChild(highUl);
+
+            cols.appendChild(lowBox);
+            cols.appendChild(highBox);
+            panel.appendChild(cols);
+
+            var note = makeEl('div', '', 'note-box');
+            note.appendChild(makeEl('strong', 'Clinical Note: '));
+            note.appendChild(document.createTextNode(item.note));
+            panel.appendChild(note);
+
+            var btns = document.querySelectorAll('.param-btn');
+            for (var i = 0; i < btns.length; i++) {
+                if (btns[i].getAttribute('data-param') === key || btns[i] === btnEl) {
+                    btns[i].classList.add('selected-param');
+                } else {
+                    btns[i].classList.remove('selected-param');
                 }
             }
 
-            buttons.forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const param = btn.dataset.param;
-                    if (param === 'total-t3') {
-                        togglePanel(totalT3Panel);
-                    } else if (param === 'tsh') {
-                        togglePanel(tshPanel);
-                    }
-                });
-            });
+            panel.classList.add('open');
+            panel.style.display = 'block';
+            activeTftKey = key;
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
 
-            document.getElementById('close-total-t3')?.addEventListener('click', () => {
-                totalT3Panel.classList.remove('open');
-            });
-            document.getElementById('close-tsh')?.addEventListener('click', () => {
-                tshPanel.classList.remove('open');
-            });
-
-            if (window.location.hash === '#total-t3-sec') {
-                totalT3Panel.classList.add('open');
-            } else if (window.location.hash === '#tsh-sec') {
-                tshPanel.classList.add('open');
-            }
-        })();
+        window.openTftTab = openTftTab;
+        window.closeTftTab = closeTftTab;
     </script>
 </body>
 </html>
