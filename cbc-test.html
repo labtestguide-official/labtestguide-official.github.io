@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CBC Test Guide: Normal Ranges, Hb, PCV, WBC &amp; Platelets Explained</title>
-    <meta name="description" content="Complete Blood Count (CBC) test guide with normal ranges and clinical meaning of Hemoglobin (Hb), RBC, PCV/Hematocrit, MCV, MCH, MCHC, RDW, TLC, Neutrophils, Lymphocytes, Eosinophils, Monocytes, and Platelets.">
+    <title>CBC Test Guide: Normal Ranges, Hb, PCV, WBC &amp; Platelets</title>
+    <meta name="description" content="Complete Blood Count (CBC) guide with interactive parameter tabs for Hb, RBC, PCV/Hematocrit, MCV, MCH, MCHC, RDW, TLC, Neutrophils, Lymphocytes, Eosinophils, Monocytes, and Platelets.">
     <link rel="canonical" href="https://labtestguide-official.github.io/cbc-test.html">
     <style>
         :root {
@@ -23,7 +23,7 @@
             color: var(--text);
         }
         header {
-            background: #ffffff;
+            background: #fff;
             border-bottom: 3px solid var(--primary);
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
         }
@@ -43,11 +43,7 @@
             color: var(--primary);
             text-decoration: none;
         }
-        .nav-links {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
+        .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
         .nav-links a {
             color: var(--text);
             text-decoration: none;
@@ -55,48 +51,20 @@
             font-size: 14px;
         }
         .nav-links a:hover { color: var(--primary); }
-        main {
-            max-width: 1140px;
-            margin: 28px auto 60px;
-            padding: 0 20px;
-        }
-        .intro-box {
-            background: #ffffff;
+        main { max-width: 1140px; margin: 28px auto 60px; padding: 0 20px; }
+        .intro-box, .group-card {
+            background: #fff;
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 22px;
-            margin-bottom: 24px;
-        }
-        .intro-box h1 {
-            margin: 0 0 10px;
-            font-size: 28px;
-            color: #0f172a;
-        }
-        .intro-box p {
-            margin: 0;
-            line-height: 1.7;
-            color: #334155;
-        }
-        .section-heading {
-            margin: 26px 0 6px;
-            font-size: 24px;
-            color: #0f172a;
-        }
-        .section-sub {
-            margin: 0 0 16px;
-            color: var(--muted);
-            font-size: 14px;
-        }
-        .group-card {
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            overflow: hidden;
             margin-bottom: 22px;
         }
+        .intro-box { padding: 22px; }
+        .intro-box h1 { margin: 0 0 10px; font-size: 28px; color: #0f172a; }
+        .intro-box p { margin: 0; line-height: 1.7; color: #334155; }
+        .group-card { overflow: hidden; }
         .group-bar {
             background: var(--danger);
-            color: #ffffff;
+            color: #fff;
             padding: 12px 18px;
             font-weight: 700;
             font-size: 16px;
@@ -116,26 +84,18 @@
             font-weight: 700;
             color: #0f172a;
             cursor: pointer;
-            text-align: center;
-            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
         }
-        .param-btn:hover { transform: translateY(-2px); }
-        .param-btn.selected-param {
-            background: var(--danger);
-            color: #ffffff;
-            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.22);
-        }
+        .param-btn.selected-param { background: var(--danger); color: #fff; }
         .detail-panel {
             display: none;
-            background: #ffffff;
+            background: #fff;
             border: 1px solid var(--border);
             border-left: 4px solid var(--danger);
             border-radius: 10px;
             padding: 22px;
             margin: 18px 0 28px;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
         }
-        .detail-panel.open { display: block !important; }
+        .detail-panel.open { display: block; }
         .detail-top {
             display: flex;
             justify-content: space-between;
@@ -148,17 +108,12 @@
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
             color: #b91c1c;
             background: #fef2f2;
             padding: 4px 10px;
             border-radius: 999px;
         }
-        .detail-top h2 {
-            margin: 8px 0 0;
-            font-size: 22px;
-            color: #0f172a;
-        }
+        .detail-top h2 { margin: 8px 0 0; font-size: 22px; color: #0f172a; }
         .close-btn {
             border: 1px solid var(--border);
             background: #f8fafc;
@@ -168,39 +123,12 @@
             font-weight: 600;
             cursor: pointer;
         }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 14px 0 18px;
-            font-size: 14px;
-        }
-        th, td {
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            text-align: left;
-        }
-        th {
-            background: #f1f5f9;
-            color: #0f172a;
-        }
-        .two-col {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-        .box-low {
-            background: #fff5f5;
-            border: 1px solid #fecaca;
-            border-radius: 8px;
-            padding: 14px 16px;
-        }
-        .box-high {
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            border-radius: 8px;
-            padding: 14px 16px;
-        }
+        table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 14px; }
+        th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+        th { background: #f1f5f9; color: #0f172a; }
+        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 14px; }
+        .box-low { background: #fff5f5; border: 1px solid #fecaca; border-radius: 8px; padding: 14px 16px; }
+        .box-high { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 14px 16px; }
         .box-low h3 { margin: 0 0 8px; color: #991b1b; font-size: 15px; }
         .box-high h3 { margin: 0 0 8px; color: #166534; font-size: 15px; }
         ul { margin: 0; padding-left: 18px; line-height: 1.65; font-size: 14px; color: #334155; }
@@ -213,13 +141,7 @@
             line-height: 1.65;
             color: #334155;
         }
-        footer {
-            background: #0f172a;
-            color: #e2e8f0;
-            text-align: center;
-            padding: 20px;
-            font-size: 14px;
-        }
+        footer { background: #0f172a; color: #e2e8f0; text-align: center; padding: 20px; font-size: 14px; }
     </style>
 </head>
 <body>
@@ -240,241 +162,160 @@
     <main>
         <section class="intro-box">
             <h1>Complete Blood Count (CBC)</h1>
-            <p>
-                What is a CBC? A Complete Blood Count (CBC) is a fundamental diagnostic panel that evaluates the three primary cellular components of blood: red blood cells, white blood cells, and platelets.
-            </p>
+            <p>Click any parameter below to open its reference range, low/high causes, and clinical note.</p>
         </section>
-
-        <h2 class="section-heading">Explore Specific CBC Parameters</h2>
-        <p class="section-sub">Click any parameter below to open its clinical guide:</p>
 
         <div class="group-card">
             <div class="group-bar">Red Blood Cells (RBC Line)</div>
             <div class="param-grid">
-                <button type="button" class="param-btn" data-param="hb" onclick="openCbcTab('hb', this)">Hemoglobin (Hb)</button>
-                <button type="button" class="param-btn" data-param="rbc" onclick="openCbcTab('rbc', this)">Total RBC Count</button>
-                <button type="button" class="param-btn" data-param="pcv" onclick="openCbcTab('pcv', this)">PCV / Hematocrit</button>
-                <button type="button" class="param-btn" data-param="mcv" onclick="openCbcTab('mcv', this)">MCV</button>
-                <button type="button" class="param-btn" data-param="mch" onclick="openCbcTab('mch', this)">MCH</button>
-                <button type="button" class="param-btn" data-param="mchc" onclick="openCbcTab('mchc', this)">MCHC</button>
-                <button type="button" class="param-btn" data-param="rdw" onclick="openCbcTab('rdw', this)">RDW</button>
+                <button type="button" class="param-btn" data-param="hb">Hemoglobin (Hb)</button>
+                <button type="button" class="param-btn" data-param="rbc">Total RBC Count</button>
+                <button type="button" class="param-btn" data-param="pcv">PCV / Hematocrit</button>
+                <button type="button" class="param-btn" data-param="mcv">MCV</button>
+                <button type="button" class="param-btn" data-param="mch">MCH</button>
+                <button type="button" class="param-btn" data-param="mchc">MCHC</button>
+                <button type="button" class="param-btn" data-param="rdw">RDW</button>
             </div>
         </div>
 
         <div class="group-card">
             <div class="group-bar">White Blood Cells (WBC Line)</div>
             <div class="param-grid">
-                <button type="button" class="param-btn" data-param="tlc" onclick="openCbcTab('tlc', this)">Total WBC (TLC)</button>
-                <button type="button" class="param-btn" data-param="neutrophils" onclick="openCbcTab('neutrophils', this)">Neutrophils</button>
-                <button type="button" class="param-btn" data-param="lymphocytes" onclick="openCbcTab('lymphocytes', this)">Lymphocytes</button>
-                <button type="button" class="param-btn" data-param="eosinophils" onclick="openCbcTab('eosinophils', this)">Eosinophils</button>
-                <button type="button" class="param-btn" data-param="monocytes" onclick="openCbcTab('monocytes', this)">Monocytes</button>
+                <button type="button" class="param-btn" data-param="tlc">Total WBC (TLC)</button>
+                <button type="button" class="param-btn" data-param="neutrophils">Neutrophils</button>
+                <button type="button" class="param-btn" data-param="lymphocytes">Lymphocytes</button>
+                <button type="button" class="param-btn" data-param="eosinophils">Eosinophils</button>
+                <button type="button" class="param-btn" data-param="monocytes">Monocytes</button>
             </div>
         </div>
 
         <div class="group-card">
-            <div class="group-bar">Platelets (Thrombocytes)</div>
+            <div class="group-bar">Platelets</div>
             <div class="param-grid">
-                <button type="button" class="param-btn" data-param="platelets" onclick="openCbcTab('platelets', this)">Platelet Count (PLT)</button>
+                <button type="button" class="param-btn" data-param="platelets">Platelet Count (PLT)</button>
             </div>
         </div>
 
         <section id="cbc-detail-panel" class="detail-panel" aria-live="polite"></section>
     </main>
 
-    <footer>
-        &copy; 2026 Lab Test Guide. Educational Hematology Reference.
-    </footer>
+    <footer>&copy; 2026 Lab Test Guide. Educational Hematology Reference.</footer>
 
     <script>
-        var cbcData = {
-            hb: {
-                badge: 'RBC Line',
-                title: 'Hemoglobin (Hb)',
-                summary: 'Oxygen-transport protein inside red blood cells that delivers oxygen from lungs to tissues.',
-                ranges: [['Adult Males', '13.5 - 17.5 g/dL'], ['Adult Females', '12.0 - 15.5 g/dL']],
-                low: ['Iron, B12, or folate deficiency', 'Blood loss, CKD, or hemolysis'],
-                high: ['Dehydration, smoking, COPD, or polycythemia'],
-                note: 'Correlate with PCV/Hematocrit and MCV.'
-            },
-            rbc: {
-                badge: 'RBC Line',
-                title: 'Total RBC Count',
-                summary: 'Total number of red blood cells per microliter of blood.',
-                ranges: [['Adult Males', '4.5 - 5.9 x 10^6/uL'], ['Adult Females', '4.1 - 5.1 x 10^6/uL']],
-                low: ['Anemia, bleeding, or marrow suppression'],
-                high: ['Dehydration, hypoxia, or polycythemia'],
-                note: 'Interpret alongside Hb and RBC indices.'
-            },
-            pcv: {
-                badge: 'RBC Line',
-                title: 'PCV / Hematocrit',
-                summary: 'Percentage of total blood volume occupied by red blood cells.',
-                ranges: [['Adult Males', '40% - 50%'], ['Adult Females', '36% - 44%'], ['Newborns', '45% - 61%']],
-                low: ['Anemia, blood loss, pregnancy, or CKD'],
-                high: ['Dehydration, dengue plasma leakage, smoking, or polycythemia'],
-                note: 'Rule of Three: PCV is roughly 3x Hb (g/dL) in euvolemic adults.'
-            },
-            mcv: {
-                badge: 'RBC Indices',
-                title: 'MCV',
-                summary: 'Average size (volume) of red blood cells in femtoliters (fL).',
-                ranges: [['Adults', '80 - 100 fL']],
-                low: ['Iron deficiency or thalassemia trait'],
-                high: ['B12/folate deficiency, liver disease, or hypothyroidism'],
-                note: 'Helps classify microcytic, normocytic, and macrocytic anemia.'
-            },
-            mch: {
-                badge: 'RBC Indices',
-                title: 'MCH',
-                summary: 'Average amount of hemoglobin per red blood cell in picograms (pg).',
-                ranges: [['Adults', '27 - 33 pg/cell']],
-                low: ['Iron deficiency or thalassemia'],
-                high: ['Megaloblastic anemia or macrocytosis'],
-                note: 'Usually tracks with MCV.'
-            },
-            mchc: {
-                badge: 'RBC Indices',
-                title: 'MCHC',
-                summary: 'Average concentration of hemoglobin inside packed red blood cells.',
-                ranges: [['Adults', '32 - 36 g/dL']],
-                low: ['Hypochromic / iron deficiency anemia'],
-                high: ['Hereditary spherocytosis or sample clumping/lipemia'],
-                note: 'Verify pre-analytical factors if markedly elevated.'
-            },
-            rdw: {
-                badge: 'RBC Indices',
-                title: 'RDW',
-                summary: 'Variation in red blood cell size (anisocytosis).',
-                ranges: [['Adults', '11.5% - 14.5%']],
-                low: ['Generally not clinically significant'],
-                high: ['Early iron deficiency, mixed deficiency, or hemolysis'],
-                note: 'Useful with MCV to differentiate iron deficiency from thalassemia trait.'
-            },
-            tlc: {
-                badge: 'WBC Line',
-                title: 'Total WBC (TLC)',
-                summary: 'Total circulating white blood cells reflecting immune and inflammatory status.',
-                ranges: [['Adults', '4,000 - 11,000 /uL']],
-                low: ['Viral infections, sepsis, or marrow suppression'],
-                high: ['Bacterial infection, inflammation, stress, or steroids'],
-                note: 'Always check the differential count.'
-            },
-            neutrophils: {
-                badge: 'WBC Differential',
-                title: 'Neutrophils',
-                summary: 'Primary phagocytes defending against bacterial infections.',
-                ranges: [['Adults', '40% - 70%']],
-                low: ['Post-viral, drug-induced, or severe neutropenia'],
-                high: ['Acute bacterial infection, stress, or corticosteroids'],
-                note: 'Review Absolute Neutrophil Count (ANC).'
-            },
-            lymphocytes: {
-                badge: 'WBC Differential',
-                title: 'Lymphocytes',
-                summary: 'Immune cells involved in viral defense and antibody responses.',
-                ranges: [['Adults', '20% - 40%']],
-                low: ['Acute stress, steroids, or immunodeficiency'],
-                high: ['Viral infections or chronic lymphoproliferative states'],
-                note: 'Higher percentages are common in young children.'
-            },
-            eosinophils: {
-                badge: 'WBC Differential',
-                title: 'Eosinophils',
-                summary: 'Granulocytes linked to allergic reactions and parasitic infections.',
-                ranges: [['Adults', '1% - 6%']],
-                low: ['Acute stress or systemic steroids'],
-                high: ['Allergies, asthma, drug reactions, or parasites'],
-                note: 'Correlate with clinical history and medications.'
-            },
-            monocytes: {
-                badge: 'WBC Differential',
-                title: 'Monocytes',
-                summary: 'Precursors to macrophages involved in chronic inflammation and tissue cleanup.',
-                ranges: [['Adults', '2% - 10%']],
-                low: ['Marrow suppression or immunosuppression'],
-                high: ['Recovery phase, chronic infections (e.g., TB), or autoimmune states'],
-                note: 'Repeat CBC if persistently elevated.'
-            },
-            platelets: {
-                badge: 'Platelets',
-                title: 'Platelet Count (PLT)',
-                summary: 'Cell fragments essential for blood clotting and hemostasis.',
-                ranges: [['Adults', '150,000 - 450,000 /uL']],
-                low: ['Dengue, ITP, viral illness, or marrow disorders'],
-                high: ['Reactive thrombocytosis, iron deficiency, or myeloproliferative states'],
-                note: 'Check peripheral smear to rule out platelet clumping.'
-            }
-        };
+        (function () {
+            const cbcData = {
+                hb: { badge: 'RBC Line', title: 'Hemoglobin (Hb)', summary: 'Oxygen-carrying protein inside red blood cells.', ranges: [['Males', '13.5 - 17.5 g/dL'], ['Females', '12.0 - 15.5 g/dL']], low: ['Iron, B12, or folate deficiency', 'Bleeding, CKD, or hemolysis'], high: ['Dehydration, smoking, COPD, polycythemia'], note: 'Interpret with PCV and MCV.' },
+                rbc: { badge: 'RBC Line', title: 'Total RBC Count', summary: 'Total red blood cells per microliter of blood.', ranges: [['Males', '4.5 - 5.9 x 10^6/uL'], ['Females', '4.1 - 5.1 x 10^6/uL']], low: ['Anemia, bleeding, marrow suppression'], high: ['Dehydration, hypoxia, polycythemia'], note: 'Review alongside Hb and indices.' },
+                pcv: { badge: 'RBC Line', title: 'PCV / Hematocrit', summary: 'Percentage of blood volume occupied by red blood cells.', ranges: [['Males', '40% - 50%'], ['Females', '36% - 44%']], low: ['Anemia, blood loss, pregnancy, CKD'], high: ['Dehydration, dengue hemoconcentration, polycythemia'], note: 'Roughly 3x Hemoglobin in euvolemic adults.' },
+                mcv: { badge: 'RBC Indices', title: 'MCV', summary: 'Average red cell volume in femtoliters (fL).', ranges: [['Adults', '80 - 100 fL']], low: ['Iron deficiency, thalassemia trait'], high: ['B12/folate deficiency, liver disease, hypothyroidism'], note: 'Classifies microcytic vs macrocytic anemia.' },
+                mch: { badge: 'RBC Indices', title: 'MCH', summary: 'Average hemoglobin mass per red cell (pg).', ranges: [['Adults', '27 - 33 pg/cell']], low: ['Iron deficiency, thalassemia'], high: ['Megaloblastic anemia'], note: 'Usually tracks with MCV.' },
+                mchc: { badge: 'RBC Indices', title: 'MCHC', summary: 'Hemoglobin concentration per packed cell volume.', ranges: [['Adults', '32 - 36 g/dL']], low: ['Hypochromic / iron deficiency anemia'], high: ['Hereditary spherocytosis, clumping/lipemia'], note: 'Verify specimen quality if high.' },
+                rdw: { badge: 'RBC Indices', title: 'RDW', summary: 'Variation in red blood cell size.', ranges: [['Adults', '11.5% - 14.5%']], low: ['Usually not significant'], high: ['Early iron deficiency, mixed deficiency, hemolysis'], note: 'Pair with MCV for differential.' },
+                tlc: { badge: 'WBC Line', title: 'Total WBC (TLC)', summary: 'Total circulating white blood cells.', ranges: [['Adults', '4,000 - 11,000 /uL']], low: ['Viral illness, sepsis, marrow suppression'], high: ['Bacterial infection, inflammation, steroids'], note: 'Review differential counts.' },
+                neutrophils: { badge: 'WBC Differential', title: 'Neutrophils', summary: 'First-line defense against bacterial infections.', ranges: [['Adults', '40% - 70%']], low: ['Post-viral, drug effect, neutropenia'], high: ['Acute bacterial infection, stress, steroids'], note: 'Check Absolute Neutrophil Count.' },
+                lymphocytes: { badge: 'WBC Differential', title: 'Lymphocytes', summary: 'Cells involved in viral defense and immunity.', ranges: [['Adults', '20% - 40%']], low: ['Stress, steroids, immunodeficiency'], high: ['Viral infections, chronic lymphoproliferative states'], note: 'Higher in young children.' },
+                eosinophils: { badge: 'WBC Differential', title: 'Eosinophils', summary: 'Granulocytes linked to allergy and parasites.', ranges: [['Adults', '1% - 6%']], low: ['Stress, corticosteroids'], high: ['Allergies, asthma, drug reactions, parasites'], note: 'Correlate with history.' },
+                monocytes: { badge: 'WBC Differential', title: 'Monocytes', summary: 'Precursors to macrophages in chronic inflammation.', ranges: [['Adults', '2% - 10%']], low: ['Marrow suppression'], high: ['Recovery phase, TB, autoimmune disease'], note: 'Repeat if persistently elevated.' },
+                platelets: { badge: 'Platelets', title: 'Platelet Count (PLT)', summary: 'Cell fragments required for clotting.', ranges: [['Adults', '150,000 - 450,000 /uL']], low: ['Dengue, ITP, viral illness, marrow disorders'], high: ['Reactive thrombocytosis, iron deficiency'], note: 'Rule out clumping on smear.' }
+            };
 
-        var currentCbcKey = null;
+            const panel = document.getElementById('cbc-detail-panel');
+            let activeKey = null;
 
-        function escapeHtml(text) {
-            return String(text)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
-        }
-
-        function closeCbcTab() {
-            var panel = document.getElementById('cbc-detail-panel');
-            if (panel) {
-                panel.style.display = 'none';
-                panel.className = 'detail-panel';
-            }
-            var btns = document.querySelectorAll('.param-btn');
-            for (var i = 0; i < btns.length; i++) {
-                btns[i].classList.remove('selected-param');
-            }
-            currentCbcKey = null;
-        }
-
-        function openCbcTab(key, btnEl, shouldScroll) {
-            var item = cbcData[key];
-            var panel = document.getElementById('cbc-detail-panel');
-            if (!item || !panel) return;
-
-            if (currentCbcKey === key && panel.style.display === 'block') {
-                closeCbcTab();
-                return;
+            function makeEl(tag, text, className) {
+                const el = document.createElement(tag);
+                if (className) el.className = className;
+                if (text !== undefined) el.textContent = text;
+                return el;
             }
 
-            var rows = '';
-            for (var r = 0; r < item.ranges.length; r++) {
-                rows += '<tr><td>' + escapeHtml(item.ranges[r][0]) + '</td><td>' + escapeHtml(item.ranges[r][1]) + '</td></tr>';
-            }
-            var lowItems = '';
-            for (var l = 0; l < item.low.length; l++) {
-                lowItems += '<li>' + escapeHtml(item.low[l]) + '</li>';
-            }
-            var highItems = '';
-            for (var h = 0; h < item.high.length; h++) {
-                highItems += '<li>' + escapeHtml(item.high[h]) + '</li>';
+            function render(key) {
+                const item = cbcData[key];
+                if (!item || !panel) return;
+
+                if (activeKey === key && panel.classList.contains('open')) {
+                    panel.classList.remove('open');
+                    activeKey = null;
+                    document.querySelectorAll('.param-btn').forEach((b) => b.classList.remove('selected-param'));
+                    return;
+                }
+
+                panel.replaceChildren();
+
+                const top = makeEl('div', '', 'detail-top');
+                const left = makeEl('div');
+                left.appendChild(makeEl('span', item.badge, 'badge'));
+                left.appendChild(makeEl('h2', item.title));
+                const closeBtn = makeEl('button', 'Close', 'close-btn');
+                closeBtn.type = 'button';
+                closeBtn.addEventListener('click', () => {
+                    panel.classList.remove('open');
+                    activeKey = null;
+                    document.querySelectorAll('.param-btn').forEach((b) => b.classList.remove('selected-param'));
+                });
+                top.appendChild(left);
+                top.appendChild(closeBtn);
+                panel.appendChild(top);
+
+                const summary = makeEl('p', item.summary);
+                summary.style.lineHeight = '1.7';
+                summary.style.color = '#334155';
+                panel.appendChild(summary);
+
+                const table = makeEl('table');
+                const thead = makeEl('thead');
+                const hr = makeEl('tr');
+                hr.appendChild(makeEl('th', 'Group'));
+                hr.appendChild(makeEl('th', 'Reference Range'));
+                thead.appendChild(hr);
+                table.appendChild(thead);
+
+                const tbody = makeEl('tbody');
+                item.ranges.forEach(([g, r]) => {
+                    const tr = makeEl('tr');
+                    tr.appendChild(makeEl('td', g));
+                    tr.appendChild(makeEl('td', r));
+                    tbody.appendChild(tr);
+                });
+                table.appendChild(tbody);
+                panel.appendChild(table);
+
+                const cols = makeEl('div', '', 'two-col');
+                const lowBox = makeEl('div', '', 'box-low');
+                lowBox.appendChild(makeEl('h3', 'Low ' + item.title));
+                const lowUl = makeEl('ul');
+                item.low.forEach((x) => lowUl.appendChild(makeEl('li', x)));
+                lowBox.appendChild(lowUl);
+
+                const highBox = makeEl('div', '', 'box-high');
+                highBox.appendChild(makeEl('h3', 'High ' + item.title));
+                const highUl = makeEl('ul');
+                item.high.forEach((x) => highUl.appendChild(makeEl('li', x)));
+                highBox.appendChild(highUl);
+
+                cols.appendChild(lowBox);
+                cols.appendChild(highBox);
+                panel.appendChild(cols);
+
+                const note = makeEl('div', '', 'note-box');
+                note.appendChild(makeEl('strong', 'Clinical Note: '));
+                note.appendChild(document.createTextNode(item.note));
+                panel.appendChild(note);
+
+                document.querySelectorAll('.param-btn').forEach((b) => {
+                    b.classList.toggle('selected-param', b.dataset.param === key);
+                });
+                panel.classList.add('open');
+                activeKey = key;
+                panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
 
-            panel.innerHTML =
-                '<div class="detail-top">' +
-                    '<div>' +
-                        '<span class="badge">' + escapeHtml(item.badge) + '</span>' +
-                        '<h2>' + escapeHtml(item.title) + '</h2>' +
-                    '</div>' +
-                    '<button type="button" class="close-btn" onclick="closeCbcTab()">Close</button>' +
-                '</div>' +
-                '<p style="line-height:1.7;color:#334155;">' + escapeHtml(item.summary) + '</p>' +
-                '<table><thead><tr><th>Group</th><th>Reference Range</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-                '<div class="two-col">' +
-                    '<div class="box-low"><h3>Low ' + escapeHtml(item.title) + '</h3><ul>' + lowItems + '</ul></div>' +
-                    '<div class="box-high"><h3>High ' + escapeHtml(item.title) + '</h3><ul>' + highItems + '</ul></div>' +
-                '</div>' +
-                '<div class="note-box"><strong>Clinical Note:</strong> ' + escapeHtml(item.note) + '</div>';
-
-            panel.className = 'detail-panel open';
-            panel.style.display = 'block';
-            currentCbcKey = key;
-
-            var btns = document.querySelectorAll('.param-btn');
-            for (var i = 0; i < btns.length; i++) {
-                if (btns[i].getAttribute('data-param') === key || btns[i] === btnEl) {
-                    btns[i].classList.add('selected-param');
-                } else {
-                    btns[i].classList.remove('selected-param');
+            document.addEventListener('click', (e) => {
+                const btn = e.target.closest('.param-btn');
+                if (!btn) return;
+                render(btn.dataset.param);
+            });
+        })();
+    </script>
+</body>
+</html>
