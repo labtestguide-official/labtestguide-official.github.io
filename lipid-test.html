@@ -3,296 +3,356 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lipid Profile Test Guide | Lab Guide</title>
+    <title>Lipid Profile Guide: Cholesterol, Triglycerides, HDL, LDL &amp; VLDL</title>
+    <meta name="description" content="Lipid Profile test guide with interactive tabs for Total Cholesterol, Triglycerides, HDL Cholesterol, LDL Cholesterol, VLDL Cholesterol, and Chol/HDL Ratio.">
+    <link rel="canonical" href="https://labtestguide-official.github.io/lipid-test.html">
     <style>
         :root {
             --primary: #0056b3;
-            --primary-dark: #003d82;
-            --text-main: #1a202c;
-            --text-muted: #4a5568;
-            --bg-light: #f8fafc;
-            --danger: #e53e3e;
-            --success: #38a169;
-            --warning: #dd6b20;
+            --accent: #0f766e;
+            --bg: #f7fafc;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
         }
+        * { box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
-            padding: 0;
-            background-color: var(--bg-light);
-            color: var(--text-main);
-            line-height: 1.6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
         }
         header {
-            background-color: white;
-            padding: 15px 0;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            background: #ffffff;
+            border-bottom: 3px solid var(--primary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
         }
-        .container {
-            width: 90%;
-            max-width: 960px;
+        .header-inner {
+            max-width: 1140px;
             margin: auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
         }
-        .logo {
+        .brand {
             font-size: 24px;
             font-weight: 700;
             color: var(--primary);
             text-decoration: none;
         }
-        .main-content {
-            padding: 40px 0;
-        }
-        .test-header {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
-            border-left: 5px solid #ecc94b;
-            margin-bottom: 30px;
-        }
-        .test-header h1 {
-            margin: 0 0 10px 0;
-            color: var(--primary);
-            font-size: 28px;
-        }
-        .info-section {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
-            margin-bottom: 25px;
-        }
-        .info-section h2 {
-            color: var(--primary-dark);
-            font-size: 20px;
-            margin-top: 0;
-            border-bottom: 2px solid #edf2f7;
-            padding-bottom: 10px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            font-size: 15px;
-        }
-        th, td {
-            padding: 14px 15px;
-            text-align: left;
-            border-bottom: 1px solid #edf2f7;
-        }
-        th {
-            background-color: #f8fafc;
-            color: var(--primary);
-            font-weight: 600;
-        }
-        .status-normal {
-            color: var(--success);
-            font-weight: bold;
-            background: #f0fff4;
-            padding: 4px 8px;
-            border-radius: 4px;
-        }
-        .status-high {
-            color: var(--danger);
-            font-weight: bold;
-            background: #fff5f5;
-            padding: 4px 8px;
-            border-radius: 4px;
-        }
-        .parameter-block {
-            margin-bottom: 25px;
-            padding-bottom: 20px;
-            border-bottom: 1px dashed #e2e8f0;
-        }
-        .parameter-block:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-        .parameter-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 5px;
-            display: flex;
-            align-items: center;
-        }
-        .parameter-title span {
-            font-size: 11px;
-            background: #ebf8ff;
-            color: var(--primary);
-            padding: 2px 8px;
-            border-radius: 10px;
-            margin-left: 10px;
-        }
-        .insight-heading {
-            font-size: 13px;
-            font-weight: bold;
-            color: #4a5568;
-            margin: 5px 0 2px 0;
-        }
-        .btn-back {
-            display: inline-block;
-            background-color: #e2e8f0;
-            color: var(--text-main);
+        .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+        .nav-links a {
+            color: var(--text);
             text-decoration: none;
-            padding: 10px 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        main { max-width: 1140px; margin: 28px auto 60px; padding: 0 20px; }
+        .intro-box, .group-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 22px;
+        }
+        .intro-box { padding: 22px; }
+        .intro-box h1 { margin: 0 0 10px; font-size: 28px; color: #0f172a; }
+        .intro-box p { margin: 0; line-height: 1.7; color: #334155; }
+        .section-heading { margin: 26px 0 6px; font-size: 24px; color: #0f172a; }
+        .section-sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+        .group-card { overflow: hidden; }
+        .group-bar {
+            background: var(--accent);
+            color: #ffffff;
+            padding: 12px 18px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .param-grid {
+            padding: 18px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+        }
+        .param-btn {
+            background: #f0fdfa;
+            border: 1.5px solid var(--accent);
+            border-radius: 8px;
+            padding: 16px 14px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            text-align: center;
+        }
+        .param-btn.selected-param { background: var(--accent); color: #ffffff; }
+        .detail-panel {
+            display: none;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 22px;
+            margin: 18px 0 28px;
+        }
+        .detail-panel.open { display: block !important; }
+        .detail-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #0f766e;
+            background: #ccfbf1;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .detail-top h2 { margin: 8px 0 0; font-size: 22px; color: #0f172a; }
+        .close-btn {
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: #334155;
+            padding: 7px 14px;
             border-radius: 6px;
             font-weight: 600;
-            margin-top: 20px;
+            cursor: pointer;
         }
-        .btn-back:hover {
-            background-color: #cbd5e0;
+        table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 14px; }
+        th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+        th { background: #f1f5f9; color: #0f172a; }
+        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 14px; }
+        .box-low { background: #fff5f5; border: 1px solid #fecaca; border-radius: 8px; padding: 14px 16px; }
+        .box-high { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 14px 16px; }
+        .box-low h3 { margin: 0 0 8px; color: #991b1b; font-size: 15px; }
+        .box-high h3 { margin: 0 0 8px; color: #166534; font-size: 15px; }
+        ul { margin: 0; padding-left: 18px; line-height: 1.65; font-size: 14px; color: #334155; }
+        .note-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #334155;
         }
-        footer {
-            background-color: #1a202c;
-            color: white;
-            text-align: center;
-            padding: 20px 0;
-            margin-top: 40px;
-        }
-        ul {
-            padding-left: 20px;
-        }
-        li {
-            margin-bottom: 10px;
-        }
+        footer { background: #0f172a; color: #e2e8f0; text-align: center; padding: 20px; font-size: 14px; }
     </style>
 </head>
 <body>
-
     <header>
-        <div class="container">
-            <a href="index.html" class="logo">🔬 Lab Test Guide</a>
+        <div class="header-inner">
+            <a class="brand" href="index.html">Lab Test Guide</a>
+            <nav class="nav-links">
+                <a href="index.html">Dashboard</a>
+                <a href="cbc-test.html">CBC</a>
+                <a href="lft-test.html">LFT</a>
+                <a href="rft-test.html">RFT</a>
+                <a href="lipid-test.html">Lipid Profile</a>
+                <a href="tft-test.html">TFT</a>
+            </nav>
         </div>
     </header>
 
-    <main class="container main-content">
-        <!-- Test Title Header -->
-        <div class="test-header">
-            <h1>Lipid Profile Test</h1>
-            <p>A comprehensive blood panel evaluated to assess cardiovascular health, circulating cholesterol fractions, and total triglyceride levels.</p>
-        </div>
+    <main>
+        <section class="intro-box">
+            <h1>Lipid Profile</h1>
+            <p>
+                A Lipid Profile measures circulating fats and lipoproteins to assess atherosclerotic cardiovascular risk, metabolic health, and response to lifestyle or lipid-lowering therapy.
+            </p>
+        </section>
 
-        <!-- Clinical Parameters & Reference Ranges Table -->
-        <div class="info-section">
-            <h2>Clinical Parameters & Reference Ranges</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Test Parameter</th>
-                        <th>Optimal / Normal Range</th>
-                        <th>Borderline / High Risk</th>
-                        <th>Core Medical Function</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Total Cholesterol</strong></td>
-                        <td><span class="status-normal">Less than 200 mg/dL</span></td>
-                        <td><span class="status-high">240 mg/dL or Higher</span></td>
-                        <td>Overall summation of all cholesterol fractions in circulation.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>LDL Cholesterol</strong></td>
-                        <td><span class="status-normal">Less than 100 mg/dL</span></td>
-                        <td><span class="status-high">160 mg/dL or Higher</span></td>
-                        <td>Bad Cholesterol; deposits plaque directly onto arterial walls.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Non-HDL Cholesterol</strong></td>
-                        <td><span class="status-normal">Less than 130 mg/dL</span></td>
-                        <td><span class="status-high">160 mg/dL or Higher</span></td>
-                        <td>Total atherogenic lipid particles (Total Cholesterol minus HDL).</td>
-                    </tr>
-                    <tr>
-                        <td><strong>HDL Cholesterol</strong></td>
-                        <td><span class="status-normal">More than 40 - 50 mg/dL</span></td>
-                        <td><span class="status-high">Less than 40 mg/dL (Low)</span></td>
-                        <td>Good Cholesterol; scavenges circulating fat and clears it via liver.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Triglycerides</strong></td>
-                        <td><span class="status-normal">Less than 150 mg/dL</span></td>
-                        <td><span class="status-high">200 mg/dL or Higher</span></td>
-                        <td>Circulating fat stored from excess caloric intake.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <h2 class="section-heading">Explore Specific Lipid Parameters</h2>
+        <p class="section-sub">All Lipid Profile tabs below are active. Click any parameter to open its clinical guide:</p>
 
-        <!-- NEW SECTION: Detailed Heart Health & Management Insights -->
-        <div class="info-section">
-            <h2>Clinical Insights & Heart Health Management</h2>
-            <p style="font-size: 14px; color: var(--text-muted); margin-top: -5px; margin-bottom: 20px;">Understand how each lipid marker acts on your cardiovascular system and how it can be medically managed:</p>
-
-            <!-- 1. Total Cholesterol -->
-            <div class="parameter-block">
-                <div class="parameter-title">Total Cholesterol <span>Overview Marker</span></div>
-                <div class="insight-heading">Cardiovascular Impact:</div>
-                <p style="margin: 0 0 8px 0; font-size: 14.5px;">It represents the sum of all cholesterol elements in your blood. Consistently elevated total cholesterol serves as a primary warning indicator of early lipid accumulation in the bloodstream, gradually forcing the heart to exert higher pressure to sustain normal systemic circulation.</p>
-                <div class="insight-heading">How it is Controlled:</div>
-                <p style="margin: 0; font-size: 14.5px; color: var(--text-muted);">Primarily managed by filtering out industrial trans-fats (hydrogenated oils, deep-fried fast foods) from daily nutrition, coupled with initiating a standard regimen of at least 30 minutes of moderate aerobic cardiovascular activity daily.</p>
-            </div>
-
-            <!-- 2. LDL Cholesterol -->
-            <div class="parameter-block">
-                <div class="parameter-title">LDL (Low-Density Lipoprotein) <span style="background:#fff5f5; color:#e53e3e;">The Bad Cholesterol</span></div>
-                <div class="insight-heading">Cardiovascular Impact:</div>
-                <p style="margin: 0 0 8px 0; font-size: 14.5px;">Highly atherogenic particles that actively infiltrate the delicate inner endothelial linings of arteries. Over time, these oxidized particles build up into dense fat blocks called arterial plaques, narrowing the pathways, restricting oxygenated blood flow, and directly multiplying the immediate risk of myocardial infarction (Heart Attack).</p>
-                <div class="insight-heading">How it is Controlled:</div>
-                <p style="margin: 0; font-size: 14.5px; color: var(--text-muted);">Controlled strictly via heavy dietary soluble fibers (oat bran, legumes, green leafy vegetables) which prompt the liver to absorb more LDL from circulation. When lifestyle modifications fall short, clinical management heavily relies on HMG-CoA reductase inhibitors (Statins like Atorvastatin or Rosuvastatin) to downregulate hepatic cholesterol biosynthesis.</p>
-            </div>
-
-            <!-- 3. Non-HDL Cholesterol -->
-            <div class="parameter-block">
-                <div class="parameter-title">Non-HDL Cholesterol <span style="background:#fffaf0; color:#dd6b20;">The Atherogenic Panel</span></div>
-                <div class="insight-heading">Cardiovascular Impact:</div>
-                <p style="margin: 0 0 8px 0; font-size: 14.5px;">Modern clinical cardiology prioritizes Non-HDL over basic LDL metrics because it computes all hazardous particles combined (LDL, VLDL, and IDL). It measures the total volume of plaque-forming units circulating in the blood vessel network, making it a hyper-accurate tracker for potential cardiovascular strokes.</p>
-                <div class="insight-heading">How it is Controlled:</div>
-                <p style="margin: 0; font-size: 14.5px; color: var(--text-muted);">Requires sweeping reductions in daily simple sugars, high-fructose syrups, and refined carbohydrates (white flour, processed pastries). Total cessation of tobacco consumption is vital, as smoking creates micro-tears in blood vessels, accelerating the rate at which these specific lipids bind to arterial linings.</p>
-            </div>
-
-            <!-- 4. HDL Cholesterol -->
-            <div class="parameter-block">
-                <div class="parameter-title">HDL (High-Density Lipoprotein) <span style="background:#f0fff4; color:#38a169;">The Good Cholesterol</span></div>
-                <div class="insight-heading">Cardiovascular Impact:</div>
-                <p style="margin: 0 0 8px 0; font-size: 14.5px;">Acts as the biological vacuum cleaner of the circulatory framework. Its role is reverse cholesterol transport: scouring the arterial networks to gather stray, floating lipid plaques and carrying them safely back to the liver for metabolic breakdown and biliary excretion. Low readings compromise vascular defense mechanisms.</p>
-                <div class="insight-heading">How it is Controlled / Elevated:</div>
-                <p style="margin: 0; font-size: 14.5px; color: var(--text-muted);">Unlike other parameters, the clinical goal here is to **increase** values. Elevated through intensive high-intensity interval training (HIIT), running, swimming, and incorporating healthy monounsaturated fats (Extra Virgin Olive Oil, tree nuts, and Omega-3 rich fatty fish) into the diet.</p>
-            </div>
-
-            <!-- 5. Triglycerides -->
-            <div class="parameter-block">
-                <div class="parameter-title">Triglycerides <span>Caloric Storage Fats</span></div>
-                <div class="insight-heading">Cardiovascular Impact:</div>
-                <p style="margin: 0 0 8px 0; font-size: 14.5px;">This fat represents unspent metabolic fuel. When the body encounters excess carbohydrate or caloric intake, the liver converts this energy surplus into triglycerides. Extremely high systemic concentrations dramatically increase blood viscosity, promote arterial hardening (atherosclerosis), and raise the risks of acute pancreatitis.</p>
-                <div class="insight-heading">How it is Controlled:</div>
-                <p style="margin: 0; font-size: 14.5px; color: var(--text-muted);">Managed effectively by targeted bodyweight reduction and restricting simple dietary carbohydrates (rice, potatoes, sugars). Eliminating processed beverages and synthetic juices is mandatory, as these sources cause immediate spikes in hepatic triglyceride production.</p>
+        <div class="group-card">
+            <div class="group-bar">Core Lipids &amp; Lipoproteins</div>
+            <div class="param-grid">
+                <button type="button" class="param-btn" data-param="total-chol" onclick="openLipidTab('total-chol', this)">Total Cholesterol</button>
+                <button type="button" class="param-btn" data-param="triglycerides" onclick="openLipidTab('triglycerides', this)">Triglycerides</button>
+                <button type="button" class="param-btn" data-param="hdl" onclick="openLipidTab('hdl', this)">HDL Cholesterol</button>
+                <button type="button" class="param-btn" data-param="ldl" onclick="openLipidTab('ldl', this)">LDL Cholesterol</button>
+                <button type="button" class="param-btn" data-param="vldl" onclick="openLipidTab('vldl', this)">VLDL Cholesterol</button>
+                <button type="button" class="param-btn" data-param="chol-hdl-ratio" onclick="openLipidTab('chol-hdl-ratio', this)">Total Chol / HDL Ratio</button>
             </div>
         </div>
 
-        <!-- Patient Preparation -->
-        <div class="info-section">
-            <h2>Patient Preparation & Pre-test Requirements</h2>
-            <ul>
-                <li><strong>Fasting Guidelines:</strong> 
-                    <br>A strict <strong>9 to 12 hours</strong> of fasting is required prior to sample collection. Only plain, unflavored water is permitted during this period.
-                </li>
-                <li><strong>Dietary Restrictions:</strong> 
-                    <br>Avoid consuming heavily fatty meals, high-sugar items, or alcohol for at least 24 hours before the test to prevent transient spikes in lipid markers.
-                </li>
-            </ul>
-        </div>
-
-        <a href="index.html" class="btn-back">&larr; Back to Home Page</a>
+        <section id="lipid-detail-panel" class="detail-panel" aria-live="polite"></section>
     </main>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Lab Test Guide. Professional Diagnostic Resource.</p>
-        </div>
-    </footer>
+    <footer>&copy; 2026 Lab Test Guide. Educational Cardiology &amp; Biochemistry Reference.</footer>
 
+    <script>
+        var lipidData = {
+            'total-chol': {
+                badge: 'Lipid Profile',
+                title: 'Total Cholesterol',
+                summary: 'Measures the combined cholesterol content across all lipoprotein fractions (LDL, HDL, and VLDL) in serum.',
+                ranges: [['Desirable', '< 200 mg/dL'], ['Borderline High', '200 - 239 mg/dL'], ['High', '>= 240 mg/dL']],
+                low: ['Malnutrition or malabsorption', 'Severe liver disease or hyperthyroidism', 'Chronic anemia or malignancy'],
+                high: ['High saturated/trans-fat diet, familial hypercholesterolemia', 'Hypothyroidism, nephrotic syndrome, cholestasis'],
+                note: 'Always interpret alongside LDL, HDL, and Triglycerides rather than in isolation.'
+            },
+            triglycerides: {
+                badge: 'Lipid Profile',
+                title: 'Triglycerides',
+                summary: 'Primary storage form of dietary and hepatic fat circulating in chylomicrons and VLDL particles.',
+                ranges: [['Normal (Fasting)', '< 150 mg/dL'], ['Borderline High', '150 - 199 mg/dL'], ['High', '200 - 499 mg/dL'], ['Very High', '>= 500 mg/dL']],
+                low: ['Malnutrition, malabsorption, or hyperthyroidism', 'Intensive lipid-lowering therapy'],
+                high: ['Uncontrolled diabetes, insulin resistance, obesity', 'Alcohol intake, refined carbs, hypothyroidism, pancreatitis risk (>= 500 mg/dL)'],
+                note: 'Values >= 400 mg/dL can reduce the accuracy of calculated Friedewald LDL.'
+            },
+            hdl: {
+                badge: 'Lipid Profile',
+                title: 'HDL Cholesterol (Good Cholesterol)',
+                summary: 'High-density lipoprotein mediates reverse cholesterol transport, clearing excess cholesterol from peripheral tissues.',
+                ranges: [['Males (Protective)', '>= 40 mg/dL'], ['Females (Protective)', '>= 50 mg/dL'], ['Low / Risk', '< 40 mg/dL (M) / < 50 mg/dL (F)']],
+                low: ['Metabolic syndrome, type 2 diabetes, obesity', 'Smoking, physical inactivity, high-triglyceride states'],
+                high: ['Regular aerobic exercise, moderate alcohol, genetic factors'],
+                note: 'Higher HDL generally associates with lower risk, though overall risk depends on ApoB/LDL and comorbidities.'
+            },
+            ldl: {
+                badge: 'Lipid Profile',
+                title: 'LDL Cholesterol (Bad Cholesterol)',
+                summary: 'Low-density lipoprotein is the main atherogenic carrier delivering cholesterol into arterial walls.',
+                ranges: [['Optimal', '< 100 mg/dL'], ['Near Optimal', '100 - 129 mg/dL'], ['Borderline High', '130 - 159 mg/dL'], ['High / Very High', '>= 160 / >= 190 mg/dL']],
+                low: ['Malnutrition, liver failure, hyperthyroidism, statin therapy'],
+                high: ['Saturated fat intake, familial hypercholesterolemia', 'Hypothyroidism, chronic kidney disease, nephrotic syndrome'],
+                note: 'Target LDL goals are individualized based on ASCVD risk, diabetes, and blood pressure.'
+            },
+            vldl: {
+                badge: 'Lipid Profile',
+                title: 'VLDL Cholesterol',
+                summary: 'Very-low-density lipoprotein carries endogenous triglycerides from the liver and converts into LDL.',
+                ranges: [['Typical Fasting', 'Approx. 5 - 40 mg/dL (often Triglycerides / 5)']],
+                low: ['Malnutrition or impaired hepatic lipoprotein export'],
+                high: ['Elevated triglycerides, insulin resistance, fatty liver', 'Excess caloric or sugar intake'],
+                note: 'Mostly reflects triglyceride burden rather than an independent treatment target.'
+            },
+            'chol-hdl-ratio': {
+                badge: 'Risk Ratio',
+                title: 'Total Cholesterol / HDL Ratio',
+                summary: 'Calculated ratio comparing total circulating cholesterol against protective HDL cholesterol.',
+                ranges: [['Optimal', '< 3.5 - 4.0'], ['Moderate Risk', 'Around 5.0'], ['High Risk', '> 5.0 - 6.0+']],
+                low: ['High HDL or low total cholesterol (usually favorable)'],
+                high: ['Elevated LDL/non-HDL paired with low HDL'],
+                note: 'Use as a quick summary alongside direct LDL and clinical risk factors.'
+            }
+        };
+
+        var activeLipidKey = null;
+
+        function closeLipidTab() {
+            var panel = document.getElementById('lipid-detail-panel');
+            if (panel) {
+                panel.classList.remove('open');
+                panel.style.display = 'none';
+            }
+            var btns = document.querySelectorAll('.param-btn');
+            for (var i = 0; i < btns.length; i++) btns[i].classList.remove('selected-param');
+            activeLipidKey = null;
+        }
+
+        function makeEl(tag, text, className) {
+            var el = document.createElement(tag);
+            if (className) el.className = className;
+            if (text !== undefined) el.textContent = text;
+            return el;
+        }
+
+        function openLipidTab(key, btnEl) {
+            var item = lipidData[key];
+            var panel = document.getElementById('lipid-detail-panel');
+            if (!item || !panel) return;
+
+            if (activeLipidKey === key && panel.classList.contains('open')) {
+                closeLipidTab();
+                return;
+            }
+
+            panel.innerHTML = '';
+
+            var top = makeEl('div', '', 'detail-top');
+            var left = makeEl('div');
+            left.appendChild(makeEl('span', item.badge, 'badge'));
+            left.appendChild(makeEl('h2', item.title));
+            var closeBtn = makeEl('button', 'Close', 'close-btn');
+            closeBtn.type = 'button';
+            closeBtn.onclick = closeLipidTab;
+            top.appendChild(left);
+            top.appendChild(closeBtn);
+            panel.appendChild(top);
+
+            var summary = makeEl('p', item.summary);
+            summary.style.lineHeight = '1.7';
+            summary.style.color = '#334155';
+            panel.appendChild(summary);
+
+            var table = makeEl('table');
+            var thead = makeEl('thead');
+            var hr = makeEl('tr');
+            hr.appendChild(makeEl('th', 'Category'));
+            hr.appendChild(makeEl('th', 'Reference / Target Range'));
+            thead.appendChild(hr);
+            table.appendChild(thead);
+
+            var tbody = makeEl('tbody');
+            for (var r = 0; r < item.ranges.length; r++) {
+                var tr = makeEl('tr');
+                tr.appendChild(makeEl('td', item.ranges[r][0]));
+                tr.appendChild(makeEl('td', item.ranges[r][1]));
+                tbody.appendChild(tr);
+            }
+            table.appendChild(tbody);
+            panel.appendChild(table);
+
+            var cols = makeEl('div', '', 'two-col');
+            var lowBox = makeEl('div', '', 'box-low');
+            lowBox.appendChild(makeEl('h3', 'Low ' + item.title));
+            var lowUl = makeEl('ul');
+            for (var l = 0; l < item.low.length; l++) lowUl.appendChild(makeEl('li', item.low[l]));
+            lowBox.appendChild(lowUl);
+
+            var highBox = makeEl('div', '', 'box-high');
+            highBox.appendChild(makeEl('h3', 'High ' + item.title));
+            var highUl = makeEl('ul');
+            for (var h = 0; h < item.high.length; h++) highUl.appendChild(makeEl('li', item.high[h]));
+            highBox.appendChild(highUl);
+
+            cols.appendChild(lowBox);
+            cols.appendChild(highBox);
+            panel.appendChild(cols);
+
+            var note = makeEl('div', '', 'note-box');
+            note.appendChild(makeEl('strong', 'Clinical Note: '));
+            note.appendChild(document.createTextNode(item.note));
+            panel.appendChild(note);
+
+            var btns = document.querySelectorAll('.param-btn');
+            for (var i = 0; i < btns.length; i++) {
+                if (btns[i].getAttribute('data-param') === key || btns[i] === btnEl) {
+                    btns[i].classList.add('selected-param');
+                } else {
+                    btns[i].classList.remove('selected-param');
+                }
+            }
+
+            panel.classList.add('open');
+            panel.style.display = 'block';
+            activeLipidKey = key;
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        window.openLipidTab = openLipidTab;
+        window.closeLipidTab = closeLipidTab;
+    </script>
 </body>
 </html>
