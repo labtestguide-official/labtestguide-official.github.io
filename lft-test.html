@@ -4,8 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LFT Test Guide: Normal Ranges, SGPT, SGOT, Bilirubin &amp; Albumin</title>
-    <meta name="description" content="Liver Function Tests (LFT) guide with normal ranges and clinical meaning of SGPT/ALT, SGOT/AST, Total/Direct/Indirect Bilirubin, ALP, GGT, Albumin, Total Protein, and A/G Ratio.">
-    <meta name="keywords" content="LFT test guide, liver function tests normal range, SGPT ALT high low, SGOT AST, bilirubin albumin, ALP GGT, A/G ratio">
+    <meta name="description" content="Liver Function Tests (LFT) guide with interactive parameter tabs for SGPT/ALT, SGOT/AST, Total/Direct/Indirect Bilirubin, ALP, GGT, Albumin, Total Protein, and A/G Ratio.">
     <link rel="canonical" href="https://labtestguide-official.github.io/lft-test.html">
     <style>
         :root {
@@ -44,11 +43,7 @@
             color: var(--primary);
             text-decoration: none;
         }
-        .nav-links {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
+        .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
         .nav-links a {
             color: var(--text);
             text-decoration: none;
@@ -56,45 +51,19 @@
             font-size: 14px;
         }
         .nav-links a:hover { color: var(--primary); }
-        main {
-            max-width: 1140px;
-            margin: 28px auto 60px;
-            padding: 0 20px;
-        }
-        .intro-box {
+        main { max-width: 1140px; margin: 28px auto 60px; padding: 0 20px; }
+        .intro-box, .group-card {
             background: #ffffff;
             border: 1px solid var(--border);
             border-radius: 10px;
-            padding: 22px;
-            margin-bottom: 24px;
-        }
-        .intro-box h1 {
-            margin: 0 0 10px;
-            font-size: 28px;
-            color: #0f172a;
-        }
-        .intro-box p {
-            margin: 0;
-            line-height: 1.7;
-            color: #334155;
-        }
-        .section-heading {
-            margin: 26px 0 6px;
-            font-size: 24px;
-            color: #0f172a;
-        }
-        .section-sub {
-            margin: 0 0 16px;
-            color: var(--muted);
-            font-size: 14px;
-        }
-        .group-card {
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            overflow: hidden;
             margin-bottom: 22px;
         }
+        .intro-box { padding: 22px; }
+        .intro-box h1 { margin: 0 0 10px; font-size: 28px; color: #0f172a; }
+        .intro-box p { margin: 0; line-height: 1.7; color: #334155; }
+        .section-heading { margin: 26px 0 6px; font-size: 24px; color: #0f172a; }
+        .section-sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+        .group-card { overflow: hidden; }
         .group-bar {
             background: var(--accent);
             color: #ffffff;
@@ -118,14 +87,8 @@
             color: #0f172a;
             cursor: pointer;
             text-align: center;
-            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
         }
-        .param-btn:hover { transform: translateY(-2px); }
-        .param-btn.selected-param {
-            background: var(--accent);
-            color: #ffffff;
-            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.22);
-        }
+        .param-btn.selected-param { background: var(--accent); color: #ffffff; }
         .detail-panel {
             display: none;
             background: #ffffff;
@@ -134,9 +97,8 @@
             border-radius: 10px;
             padding: 22px;
             margin: 18px 0 28px;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
         }
-        .detail-panel.open { display: block; }
+        .detail-panel.open { display: block !important; }
         .detail-top {
             display: flex;
             justify-content: space-between;
@@ -149,17 +111,12 @@
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
             color: #0369a1;
             background: #e0f2fe;
             padding: 4px 10px;
             border-radius: 999px;
         }
-        .detail-top h2 {
-            margin: 8px 0 0;
-            font-size: 22px;
-            color: #0f172a;
-        }
+        .detail-top h2 { margin: 8px 0 0; font-size: 22px; color: #0f172a; }
         .close-btn {
             border: 1px solid var(--border);
             background: #f8fafc;
@@ -169,39 +126,12 @@
             font-weight: 600;
             cursor: pointer;
         }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 14px 0 18px;
-            font-size: 14px;
-        }
-        th, td {
-            padding: 10px 12px;
-            border: 1px solid var(--border);
-            text-align: left;
-        }
-        th {
-            background: #f1f5f9;
-            color: #0f172a;
-        }
-        .two-col {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-        .box-low {
-            background: #fff5f5;
-            border: 1px solid #fecaca;
-            border-radius: 8px;
-            padding: 14px 16px;
-        }
-        .box-high {
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            border-radius: 8px;
-            padding: 14px 16px;
-        }
+        table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 14px; }
+        th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+        th { background: #f1f5f9; color: #0f172a; }
+        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 14px; }
+        .box-low { background: #fff5f5; border: 1px solid #fecaca; border-radius: 8px; padding: 14px 16px; }
+        .box-high { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 14px 16px; }
         .box-low h3 { margin: 0 0 8px; color: #991b1b; font-size: 15px; }
         .box-high h3 { margin: 0 0 8px; color: #166534; font-size: 15px; }
         ul { margin: 0; padding-left: 18px; line-height: 1.65; font-size: 14px; color: #334155; }
@@ -214,13 +144,7 @@
             line-height: 1.65;
             color: #334155;
         }
-        footer {
-            background: #0f172a;
-            color: #e2e8f0;
-            text-align: center;
-            padding: 20px;
-            font-size: 14px;
-        }
+        footer { background: #0f172a; color: #e2e8f0; text-align: center; padding: 20px; font-size: 14px; }
     </style>
 </head>
 <body>
@@ -247,219 +171,175 @@
         </section>
 
         <h2 class="section-heading">Explore Specific LFT Parameters</h2>
-        <p class="section-sub">All LFT tabs below are active. Click any parameter to open its dedicated clinical guide:</p>
+        <p class="section-sub">Click any parameter below to open its clinical guide:</p>
 
         <div class="group-card">
             <div class="group-bar">Hepatocellular Enzymes</div>
             <div class="param-grid">
-                <button type="button" class="param-btn" data-param="sgpt">SGPT / ALT</button>
-                <button type="button" class="param-btn" data-param="sgot">SGOT / AST</button>
+                <button type="button" class="param-btn" data-param="sgpt" onclick="openLftTab('sgpt', this)">SGPT / ALT</button>
+                <button type="button" class="param-btn" data-param="sgot" onclick="openLftTab('sgot', this)">SGOT / AST</button>
             </div>
         </div>
 
         <div class="group-card">
             <div class="group-bar">Bilirubin &amp; Cholestatic Markers</div>
             <div class="param-grid">
-                <button type="button" class="param-btn" data-param="total-bili">Total Bilirubin</button>
-                <button type="button" class="param-btn" data-param="direct-bili">Direct Bilirubin</button>
-                <button type="button" class="param-btn" data-param="indirect-bili">Indirect Bilirubin</button>
-                <button type="button" class="param-btn" data-param="alp">Alkaline Phosphatase (ALP)</button>
-                <button type="button" class="param-btn" data-param="ggt">GGT</button>
+                <button type="button" class="param-btn" data-param="total-bili" onclick="openLftTab('total-bili', this)">Total Bilirubin</button>
+                <button type="button" class="param-btn" data-param="direct-bili" onclick="openLftTab('direct-bili', this)">Direct Bilirubin</button>
+                <button type="button" class="param-btn" data-param="indirect-bili" onclick="openLftTab('indirect-bili', this)">Indirect Bilirubin</button>
+                <button type="button" class="param-btn" data-param="alp" onclick="openLftTab('alp', this)">Alkaline Phosphatase (ALP)</button>
+                <button type="button" class="param-btn" data-param="ggt" onclick="openLftTab('ggt', this)">GGT</button>
             </div>
         </div>
 
         <div class="group-card">
             <div class="group-bar">Synthetic Function &amp; Proteins</div>
             <div class="param-grid">
-                <button type="button" class="param-btn" data-param="albumin">Serum Albumin</button>
-                <button type="button" class="param-btn" data-param="total-protein">Total Protein</button>
-                <button type="button" class="param-btn" data-param="ag-ratio">A/G Ratio</button>
+                <button type="button" class="param-btn" data-param="albumin" onclick="openLftTab('albumin', this)">Serum Albumin</button>
+                <button type="button" class="param-btn" data-param="total-protein" onclick="openLftTab('total-protein', this)">Total Protein</button>
+                <button type="button" class="param-btn" data-param="ag-ratio" onclick="openLftTab('ag-ratio', this)">A/G Ratio</button>
             </div>
         </div>
 
         <section id="lft-detail-panel" class="detail-panel" aria-live="polite"></section>
     </main>
 
-    <footer>
-        &copy; 2026 Lab Test Guide. Educational Hepatology Reference.
-    </footer>
+    <footer>&copy; 2026 Lab Test Guide. Educational Hepatology Reference.</footer>
 
     <script>
-        (function () {
-            const lftData = {
-                sgpt: {
-                    badge: 'Hepatocellular Enzyme • LFT Guide',
-                    title: 'SGPT / ALT (Alanine Aminotransferase)',
-                    summary: 'ALT is an enzyme concentrated primarily in hepatocytes. Elevation indicates hepatocellular injury or inflammation more specifically than AST.',
-                    ranges: [
-                        ['Adults (Assay-Dependent)', 'Up to ~40–56 U/L (verify lab reference)'],
-                        ['Sex Variation', 'Typically slightly lower in females than males']
-                    ],
-                    low: [
-                        'Severe vitamin B6 (pyridoxine) deficiency',
-                        'End-stage liver disease with minimal remaining hepatocyte mass',
-                        'Uremia or chronic hemodialysis effects'
-                    ],
-                    high: [
-                        'Viral hepatitis (A, B, C, E)',
-                        'Metabolic dysfunction-associated steatotic liver disease (MASLD / NASH)',
-                        'Drug-induced liver injury, alcohol, or ischemic hepatitis'
-                    ],
-                    note: 'Compare ALT with AST to compute the De Ritis (AST/ALT) ratio.'
-                },
-                sgot: {
-                    badge: 'Hepatocellular Enzyme • LFT Guide',
-                    title: 'SGOT / AST (Aspartate Aminotransferase)',
-                    summary: 'AST is present in the liver as well as skeletal muscle, myocardium, kidneys, and brain, making it sensitive to multi-organ injury.',
-                    ranges: [
-                        ['Adults (Assay-Dependent)', 'Up to ~40 U/L (verify lab reference)']
-                    ],
-                    low: [
-                        'Vitamin B6 deficiency or advanced hepatic failure',
-                        'Usually less clinically prominent than elevations'
-                    ],
-                    high: [
-                        'Hepatitis, steatohepatitis, or cirrhosis',
-                        'Alcoholic liver disease (often AST/ALT > 2)',
-                        'Myocardial injury, rhabdomyolysis, or intense exercise'
-                    ],
-                    note: 'Always confirm extra-hepatic sources (such as CK) when AST rises out of proportion to ALT.'
-                },
-                'total-bili': {
-                    badge: 'Bilirubin Fraction • LFT Guide',
-                    title: 'Total Bilirubin',
-                    summary: 'Represents the sum of unconjugated (indirect) and conjugated (direct) bilirubin in serum; levels above ~2.5–3 mg/dL often produce clinical jaundice.',
-                    ranges: [
-                        ['Adults', '0.2 – 1.2 mg/dL'],
-                        ['Neonates', 'Age- and hour-specific nomograms apply']
-                    ],
-                    low: [
-                        'Generally not clinically significant on its own'
-                    ],
-                    high: [
-                        'Hemolysis or ineffective erythropoiesis',
-                        'Gilbert syndrome or hepatocellular dysfunction',
-                        'Biliary obstruction or cholestasis'
-                    ],
-                    note: 'Fractionate into Direct and Indirect bilirubin to localize the mechanism of hyperbilirubinemia.'
-                },
-                'direct-bili': {
-                    badge: 'Bilirubin Fraction • LFT Guide',
-                    title: 'Direct (Conjugated) Bilirubin',
-                    summary: 'Water-soluble bilirubin conjugated with glucuronic acid in hepatocytes and excreted into bile.',
-                    ranges: [
-                        ['Adults', '0.0 – 0.3 mg/dL (assay-dependent)']
-                    ],
-                    low: [
-                        'No typical pathological significance'
-                    ],
-                    high: [
-                        'Gallstones, biliary strictures, or pancreatic head mass',
-                        'Cholestatic drug reactions or Dubin-Johnson / Rotor syndromes',
-                        'Acute cholestatic hepatitis'
-                    ],
-                    note: 'Predominant direct elevation points toward impaired biliary excretion or intrahepatic cholestasis.'
-                },
-                'indirect-bili': {
-                    badge: 'Bilirubin Fraction • LFT Guide',
-                    title: 'Indirect (Unconjugated) Bilirubin',
-                    summary: 'Calculated as Total Bilirubin minus Direct Bilirubin; bound to albumin in circulation awaiting hepatic conjugation.',
-                    ranges: [
-                        ['Adults', 'Approx. 0.2 – 0.8 mg/dL']
-                    ],
-                    low: [
-                        'No routine clinical significance'
-                    ],
-                    high: [
-                        'Hemolytic anemias or large hematoma resorption',
-                        'Gilbert syndrome (common benign inherited cause)',
-                        'Crigler-Najjar syndrome or neonatal immaturity'
-                    ],
-                    note: 'Check reticulocyte count, LDH, and haptoglobin when evaluating unconjugated hyperbilirubinemia.'
-                },
-                alp: {
-                    badge: 'Cholestatic Marker • LFT Guide',
-                    title: 'Alkaline Phosphatase (ALP)',
-                    summary: 'Enzyme originating mainly from biliary canalicular membranes and bone osteoblasts, with placental contribution in late pregnancy.',
-                    ranges: [
-                        ['Adults', 'Approx. 40 – 130 U/L (assay-dependent)'],
-                        ['Growing Children & Adolescents', 'Physiologically higher due to bone growth']
-                    ],
-                    low: [
-                        'Hypophosphatasia, zinc/magnesium deficiency, or malnutrition',
-                        'Hypothyroidism or pernicious anemia'
-                    ],
-                    high: [
-                        'Biliary obstruction, cholangitis, or primary biliary cholangitis',
-                        'Bone turnover, fractures, Paget disease, or osteomalacia',
-                        'Third-trimester pregnancy'
-                    ],
-                    note: 'Pair ALP with GGT to distinguish hepatic cholestasis from bone origin.'
-                },
-                ggt: {
-                    badge: 'Cholestatic Marker • LFT Guide',
-                    title: 'GGT (Gamma-Glutamyl Transferase)',
-                    summary: 'Microsomal enzyme abundant in biliary epithelium and kidneys; helps confirm whether elevated ALP stems from the hepatobiliary tree.',
-                    ranges: [
-                        ['Adult Males', 'Approx. 10 – 71 U/L'],
-                        ['Adult Females', 'Approx. 6 – 42 U/L']
-                    ],
-                    low: [
-                        'Rarely clinically meaningful'
-                    ],
-                    high: [
-                        'Cholestasis and biliary tract disease',
-                        'Alcohol intake or enzyme induction (e.g., anticonvulsants)',
-                        'Steatotic liver disease or pancreatitis'
-                    ],
-                    note: 'Normal GGT alongside high ALP strongly favors a non-hepatic (bone) source.'
-                },
-                albumin: {
-                    badge: 'Synthetic Function • LFT Guide',
-                    title: 'Serum Albumin',
-                    summary: 'Major plasma protein synthesized exclusively by the liver; maintains oncotic pressure and reflects chronic synthetic reserve (half-life ~20 days).',
-                    ranges: [
-                        ['Adults', '3.5 – 5.0 g/dL']
-                    ],
-                    low: [
-                        'Chronic liver disease / cirrhosis',
-                        'Systemic inflammation, malnutrition, or malabsorption',
-                        'Nephrotic syndrome or protein-losing enteropathy'
-                    ],
-                    high: [
-                        'Dehydration and hemoconcentration',
-                        'Prolonged tourniquet/venous stasis during sampling'
-                    ],
-                    note: 'Acute hepatitis typically preserves albumin initially; low levels suggest chronicity or systemic illness.'
-                },
-                'total-protein': {
-                    badge: 'Synthetic Function • LFT Guide',
-                    title: 'Total Serum Protein',
-                    summary: 'Measures combined albumin and globulin fractions in serum, providing an overview of nutritional and immune protein status.',
-                    ranges: [
-                        ['Adults', '6.0 – 8.3 g/dL']
-                    ],
-                    low: [
-                        'Malnutrition, malabsorption, or severe hepatic dysfunction',
-                        'Proteinuria or chronic blood loss'
-                    ],
-                    high: [
-                        'Dehydration',
-                        'Chronic infections, autoimmune disease, or paraproteinemias'
-                    ],
-                    note: 'Always inspect albumin and globulin separately because opposing shifts can mask abnormalities.'
-                },
-                'ag-ratio': {
-                    badge: 'Synthetic Function • LFT Guide',
-                    title: 'A/G Ratio (Albumin / Globulin Ratio)',
-                    summary: 'Calculated ratio comparing serum albumin to total globulins (Total Protein minus Albumin) to highlight disproportionate protein shifts.',
-                    ranges: [
-                        ['Typical Reference', 'Approx. 1.1 – 2.5 (lab-dependent)']
-                    ],
-                    low: [
-                        'Decreased albumin (cirrhosis, nephrotic syndrome)',
-                        'Increased globulins (chronic liver disease, autoimmune disorders, multiple myeloma)'
-                    ],
-                    high: [
-                        'Hypogammaglobulinemia or immune deficiency states',
-                        'Less common than low ratios in routine practice'
+        var lftData = {
+            sgpt: { badge: 'Hepatocellular Enzyme', title: 'SGPT / ALT', summary: 'Enzyme concentrated in hepatocytes; elevated levels indicate hepatocellular injury.', ranges: [['Adults', 'Up to ~40 - 56 U/L (lab-dependent)']], low: ['Vitamin B6 deficiency', 'End-stage liver damage'], high: ['Viral hepatitis, fatty liver, drug injury, alcohol'], note: 'Compare with AST for the De Ritis ratio.' },
+            sgot: { badge: 'Hepatocellular Enzyme', title: 'SGOT / AST', summary: 'Enzyme present in liver, heart, muscle, and kidneys.', ranges: [['Adults', 'Up to ~40 U/L (lab-dependent)']], low: ['Vitamin B6 deficiency', 'Advanced hepatic failure'], high: ['Hepatitis, cirrhosis, muscle injury, heavy exertion'], note: 'Check CK if extra-hepatic muscle source is suspected.' },
+            'total-bili': { badge: 'Bilirubin Fraction', title: 'Total Bilirubin', summary: 'Sum of unconjugated (indirect) and conjugated (direct) bilirubin.', ranges: [['Adults', '0.2 - 1.2 mg/dL']], low: ['Usually not significant'], high: ['Hemolysis, Gilbert syndrome, hepatitis, obstruction'], note: 'Fractionate into Direct and Indirect for localization.' },
+            'direct-bili': { badge: 'Bilirubin Fraction', title: 'Direct Bilirubin', summary: 'Conjugated, water-soluble bilirubin excreted in bile.', ranges: [['Adults', '0.0 - 0.3 mg/dL']], low: ['No typical pathological significance'], high: ['Gallstones, biliary stricture, cholestatic hepatitis'], note: 'Points toward biliary outflow or cholestatic issues.' },
+            'indirect-bili': { badge: 'Bilirubin Fraction', title: 'Indirect Bilirubin', summary: 'Unconjugated bilirubin calculated as Total minus Direct.', ranges: [['Adults', 'Approx. 0.2 - 0.8 mg/dL']], low: ['No routine significance'], high: ['Hemolysis, Gilbert syndrome, neonatal jaundice'], note: 'Review reticulocytes, LDH, and haptoglobin.' },
+            alp: { badge: 'Cholestatic Marker', title: 'Alkaline Phosphatase (ALP)', summary: 'Enzyme from biliary tract, bone, and late pregnancy placenta.', ranges: [['Adults', 'Approx. 40 - 130 U/L'], ['Children', 'Physiologically higher']], low: ['Hypophosphatasia, zinc deficiency, hypothyroidism'], high: ['Biliary obstruction, bone turnover, pregnancy'], note: 'Pair with GGT to confirm hepatic origin.' },
+            ggt: { badge: 'Cholestatic Marker', title: 'GGT', summary: 'Biliary enzyme used to verify cholestasis and alcohol/drug induction.', ranges: [['Males', '10 - 71 U/L'], ['Females', '6 - 42 U/L']], low: ['Rarely clinically meaningful'], high: ['Cholestasis, alcohol intake, fatty liver, anticonvulsants'], note: 'Normal GGT with high ALP favors a bone source.' },
+            albumin: { badge: 'Synthetic Function', title: 'Serum Albumin', summary: 'Liver-synthesized protein reflecting chronic synthetic reserve.', ranges: [['Adults', '3.5 - 5.0 g/dL']], low: ['Cirrhosis, inflammation, malnutrition, nephrotic syndrome'], high: ['Dehydration, prolonged tourniquet'], note: 'Usually stays normal in early acute hepatitis.' },
+            'total-protein': { badge: 'Synthetic Function', title: 'Total Protein', summary: 'Combined albumin and globulin levels in serum.', ranges: [['Adults', '6.0 - 8.3 g/dL']], low: ['Malnutrition, malabsorption, proteinuria'], high: ['Dehydration, chronic infection, autoimmune disease'], note: 'Inspect albumin and globulin separately.' },
+            'ag-ratio': { badge: 'Synthetic Function', title: 'A/G Ratio', summary: 'Ratio of albumin to total globulins.', ranges: [['Typical', 'Approx. 1.1 - 2.5']], low: ['Low albumin or elevated globulins'], high: ['Hypogammaglobulinemia'], note: 'Reversal warrants protein electrophoresis.' }
+        };
+
+        var activeLftKey = null;
+
+        function closeLftTab() {
+            var panel = document.getElementById('lft-detail-panel');
+            if (panel) {
+                panel.classList.remove('open');
+                panel.style.display = 'none';
+            }
+            var btns = document.querySelectorAll('.param-btn');
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].classList.remove('selected-param');
+            }
+            activeLftKey = null;
+        }
+
+        function makeEl(tag, text, className) {
+            var el = document.createElement(tag);
+            if (className) el.className = className;
+            if (text !== undefined) el.textContent = text;
+            return el;
+        }
+
+        function openLftTab(key, btnEl) {
+            var item = lftData[key];
+            var panel = document.getElementById('lft-detail-panel');
+            if (!item || !panel) return;
+
+            if (activeLftKey === key && panel.classList.contains('open')) {
+                closeLftTab();
+                return;
+            }
+
+            panel.innerHTML = '';
+
+            var top = makeEl('div', '', 'detail-top');
+            var left = makeEl('div');
+            left.appendChild(makeEl('span', item.badge, 'badge'));
+            left.appendChild(makeEl('h2', item.title));
+            var closeBtn = makeEl('button', 'Close', 'close-btn');
+            closeBtn.type = 'button';
+            closeBtn.onclick = closeLftTab;
+            top.appendChild(left);
+            top.appendChild(closeBtn);
+            panel.appendChild(top);
+
+            var summary = makeEl('p', item.summary);
+            summary.style.lineHeight = '1.7';
+            summary.style.color = '#334155';
+            panel.appendChild(summary);
+
+            var table = makeEl('table');
+            var thead = makeEl('thead');
+            var hr = makeEl('tr');
+            hr.appendChild(makeEl('th', 'Group'));
+            hr.appendChild(makeEl('th', 'Reference Range'));
+            thead.appendChild(hr);
+            table.appendChild(thead);
+
+            var tbody = makeEl('tbody');
+            for (var r = 0; r < item.ranges.length; r++) {
+                var tr = makeEl('tr');
+                tr.appendChild(makeEl('td', item.ranges[r][0]));
+                tr.appendChild(makeEl('td', item.ranges[r][1]));
+                tbody.appendChild(tr);
+            }
+            table.appendChild(tbody);
+            panel.appendChild(table);
+
+            var cols = makeEl('div', '', 'two-col');
+            var lowBox = makeEl('div', '', 'box-low');
+            lowBox.appendChild(makeEl('h3', 'Low ' + item.title));
+            var lowUl = makeEl('ul');
+            for (var l = 0; l < item.low.length; l++) lowUl.appendChild(makeEl('li', item.low[l]));
+            lowBox.appendChild(lowUl);
+
+            var highBox = makeEl('div', '', 'box-high');
+            highBox.appendChild(makeEl('h3', 'High ' + item.title));
+            var highUl = makeEl('ul');
+            for (var h = 0; h < item.high.length; h++) highUl.appendChild(makeEl('li', item.high[h]));
+            highBox.appendChild(highUl);
+
+            cols.appendChild(lowBox);
+            cols.appendChild(highBox);
+            panel.appendChild(cols);
+
+            var note = makeEl('div', '', 'note-box');
+            note.appendChild(makeEl('strong', 'Clinical Note: '));
+            note.appendChild(document.createTextNode(item.note));
+            panel.appendChild(note);
+
+            var btns = document.querySelectorAll('.param-btn');
+            for (var i = 0; i < btns.length; i++) {
+                if (btns[i].getAttribute('data-param') === key || btns[i] === btnEl) {
+                    btns[i].classList.add('selected-param');
+                } else {
+                    btns[i].classList.remove('selected-param');
+                }
+            }
+
+            panel.classList.add('open');
+            panel.style.display = 'block';
+            activeLftKey = key;
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        window.openLftTab = openLftTab;
+        window.closeLftTab = closeLftTab;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var btns = document.querySelectorAll('.param-btn');
+            for (var i = 0; i < btns.length; i++) {
+                (function (btn) {
+                    if (!btn.getAttribute('onclick')) {
+                        btn.addEventListener('click', function () {
+                            openLftTab(btn.getAttribute('data-param'), btn);
+                        });
+                    }
+                })(btns[i]);
+            }
+        });
+    </script>
+</body>
+</html>
