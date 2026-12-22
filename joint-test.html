@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joint &amp; Arthritis Test Guide: RA Factor, Anti-CCP, Uric Acid, CRP &amp; ESR</title>
+    <meta name="description" content="Joint pain and arthritis lab test guide with interactive tabs for RA Factor, Anti-CCP, Uric Acid, CRP, ESR, and ANA.">
+    <link rel="canonical" href="https://labtestguide-official.github.io/joint-test.html">
+    <style>
+        :root {
+            --primary: #0056b3;
+            --accent: #7c3aed;
+            --bg: #f7fafc;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+        header {
+            background: #ffffff;
+            border-bottom: 3px solid var(--primary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        .header-inner {
+            max-width: 1140px;
+            margin: auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .brand {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        main { max-width: 1140px; margin: 28px auto 60px; padding: 0 20px; }
+        .intro-box, .group-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 22px;
+        }
+        .intro-box { padding: 22px; }
+        .intro-box h1 { margin: 0 0 10px; font-size: 28px; color: #0f172a; }
+        .intro-box p { margin: 0; line-height: 1.7; color: #334155; }
+        .section-heading { margin: 26px 0 6px; font-size: 24px; color: #0f172a; }
+        .section-sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+        .group-card { overflow: hidden; }
+        .group-bar {
+            background: var(--accent);
+            color: #ffffff;
+            padding: 12px 18px;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .param-grid {
+            padding: 18px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+        }
+        .param-btn {
+            background: #f5f3ff;
+            border: 1.5px solid var(--accent);
+            border-radius: 8px;
+            padding: 16px 14px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            text-align: center;
+        }
+        .param-btn.selected-param { background: var(--accent); color: #ffffff; }
+        .detail-panel {
+            display: none;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 22px;
+            margin: 18px 0 28px;
+        }
+        .detail-panel.open { display: block !important; }
+        .detail-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #6d28d9;
+            background: #ede9fe;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .detail-top h2 { margin: 8px 0 0; font-size: 22px; color: #0f172a; }
+        .close-btn {
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: #334155;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 14px; }
+        th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+        th { background: #f1f5f9; color: #0f172a; }
+        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 14px; }
+        .box-low { background: #fff5f5; border: 1px solid #fecaca; border-radius: 8px; padding: 14px 16px; }
+        .box-high { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 14px 16px; }
+        .box-low h3 { margin: 0 0 8px; color: #991b1b; font-size: 15px; }
+        .box-high h3 { margin: 0 0 8px; color: #166534; font-size: 15px; }
+        ul { margin: 0; padding-left: 18px; line-height: 1.65; font-size: 14px; color: #334155; }
+        .note-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #334155;
+        }
+        footer { background: #0f172a; color: #e2e8f0; text-align: center; padding: 20px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <a class="brand" href="index.html">Lab Test Guide</a>
+            <nav class="nav-links">
+                <a href="index.html">Dashboard</a>
+                <a href="cbc-test.html">CBC</a>
+                <a href="lft-test.html">LFT</a>
+                <a href="rft-test.html">RFT</a>
+                <a href="lipid-test.html">Lipid Profile</a>
+                <a href="tft-test.html">TFT</a>
+                <a href="joint-test.html">Joint Panel</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="intro-box">
+            <h1>Joint &amp; Arthritis Panel</h1>
+            <p>
+                Joint and autoimmune markers help evaluate joint pain, morning stiffness, swelling, gout, and inflammatory arthritis.
+            </p>
+        </section>
+
+        <h2 class="section-heading">Explore Joint &amp; Rheumatology Parameters</h2>
+        <p class="section-sub">Click any parameter below to open its reference range, low/high causes, and clinical note:</p>
+
+        <div class="group-card">
+            <div class="group-bar">Autoimmune &amp; Metabolic Joint Markers</div>
+            <div class="param-grid">
+                <button type="button" class="param-btn" data-param="ra-factor" onclick="openJointTab('ra-factor', this)">RA Factor</button>
+                <button type="button" class="param-btn" data-param="anti-ccp" onclick="openJointTab('anti-ccp', this)">Anti-CCP</button>
+                <button type="button" class="param-btn" data-param="uric-acid" onclick="openJointTab('uric-acid', this)">Uric Acid</button>
+                <button type="button" class="param-btn" data-param="crp" onclick="openJointTab('crp', this)">CRP</button>
+                <button type="button" class="param-btn" data-param="esr" onclick="openJointTab('esr', this)">ESR</button>
+                <button type="button" class="param-btn" data-param="ana" onclick="openJointTab('ana', this)">ANA</button>
+            </div>
+        </div>
+
+        <section id="joint-detail-panel" class="detail-panel" aria-live="polite"></section>
+    </main>
+
+    <footer>&copy; 2026 Lab Test Guide. Educational Rheumatology Reference.</footer>
+
+    <script>
+        var jointData = {
+            'ra-factor': {
+                badge: 'Rheumatology',
+                title: 'RA Factor (Rheumatoid Factor)',
+                summary: 'Autoantibody commonly associated with rheumatoid arthritis and certain chronic inflammatory or infectious conditions.',
+                ranges: [['Negative / Typical', 'Lab- and method-specific cutoff (IU/mL)']],
+                low: ['Negative / absent (seen in seronegative RA or healthy adults)'],
+                high: ['Rheumatoid arthritis, Sjogren syndrome, lupus', 'Chronic infections (e.g., hepatitis), older age'],
+                note: 'Can be positive without RA; pair with Anti-CCP and joint examination.'
+            },
+            'anti-ccp': {
+                badge: 'Rheumatology',
+                title: 'Anti-CCP (Anti-Cyclic Citrullinated Peptide)',
+                summary: 'High-specificity autoantibody used to diagnose and estimate prognosis in rheumatoid arthritis.',
+                ranges: [['Negative / Typical', 'Assay-specific reference cutoff']],
+                low: ['Negative / undetectable in most non-RA individuals'],
+                high: ['Rheumatoid arthritis (often early or pre-clinical)', 'Higher titers can correlate with erosive disease risk'],
+                note: 'More specific for RA than RA Factor alone.'
+            },
+            'uric-acid': {
+                badge: 'Metabolic Joint Marker',
+                title: 'Serum Uric Acid',
+                summary: 'End product of purine metabolism; elevated levels can crystallize in joints and trigger gout.',
+                ranges: [['Males', 'Approx. 3.4 - 7.0 mg/dL'], ['Females', 'Approx. 2.4 - 6.0 mg/dL']],
+                low: ['Low purine intake, Fanconi syndrome, uricosuric therapy'],
+                high: ['Gout, high purine diet or alcohol, reduced kidney clearance', 'Cell turnover or metabolic syndrome'],
+                note: 'Levels can appear normal during an acute gout flare.'
+            },
+            crp: {
+                badge: 'Inflammation Marker',
+                title: 'CRP (C-Reactive Protein)',
+                summary: 'Acute-phase protein produced by the liver that rises rapidly with active inflammation.',
+                ranges: [['Typical', 'Method-dependent (often < 3 - 10 mg/L)']],
+                low: ['Low or absent acute systemic inflammation'],
+                high: ['Active synovitis, bacterial infection, flare of arthritis', 'Tissue injury or post-operative recovery'],
+                note: 'Responds faster to treatment changes than ESR.'
+            },
+            esr: {
+                badge: 'Inflammation Marker',
+                title: 'ESR (Erythrocyte Sedimentation Rate)',
+                summary: 'Indirect measure of how quickly red blood cells settle in a tube over one hour.',
+                ranges: [['Males', 'Age-dependent (often 0 - 15 mm/hr)'], ['Females', 'Age-dependent (often 0 - 20 mm/hr)']],
+                low: ['Polycythemia, sickle cell, marked leukocytosis'],
+                high: ['Inflammatory arthritis, polymyalgia rheumatica, infections', 'Anemia, pregnancy, aging'],
+                note: 'Non-specific; interpret with CRP, CBC, and clinical symptoms.'
+            },
+            ana: {
+                badge: 'Autoimmune Screen',
+                title: 'ANA (Antinuclear Antibodies)',
+                summary: 'Screening test for autoantibodies directed against cell nuclear components.',
+                ranges: [['Negative / Typical', 'Titer- and pattern-dependent (verify lab report)']],
+                low: ['Negative (reduces likelihood of untreated SLE)'],
+                high: ['Systemic lupus erythematosus (SLE), mixed connective tissue disease', 'Sjogren syndrome, scleroderma, autoimmune hepatitis'],
+                note: 'Follow positive ANA with specific ENA/dsDNA panels as clinically indicated.'
+            }
+        };
+
+        var activeJointKey = null;
+
+        function closeJointTab() {
+            var panel = document.getElementById('joint-detail-panel');
+            if (panel) {
+                panel.classList.remove('open');
+                panel.style.display = 'none';
+            }
+            var btns = document.querySelectorAll('.param-btn');
+            for (var i = 0; i < btns.length; i++) btns[i].classList.remove('selected-param');
+            activeJointKey = null;
+        }
+
+        function makeEl(tag, text, className) {
+            var el = document.createElement(tag);
+            if (className) el.className = className;
+            if (text !== undefined) el.textContent = text;
+            return el;
+        }
+
+        function openJointTab(key, btnEl) {
+            var item = jointData[key];
+            var panel = document.getElementById('joint-detail-panel');
+            if (!item || !panel) return;
+
+            if (activeJointKey === key && panel.classList.contains('open')) {
+                closeJointTab();
+                return;
+            }
+
+            panel.innerHTML = '';
+
+            var top = makeEl('div', '', 'detail-top');
+            var left = makeEl('div');
+            left.appendChild(makeEl('span', item.badge, 'badge'));
+            left.appendChild(makeEl('h2', item.title));
+            var closeBtn = makeEl('button', 'Close', 'close-btn');
+            closeBtn.type = 'button';
+            closeBtn.onclick = closeJointTab;
+            top.appendChild(left);
+            top.appendChild(closeBtn);
+            panel.appendChild(top);
+
+            var summary = makeEl('p', item.summary);
+            summary.style.lineHeight = '1.7';
+            summary.style.color = '#334155';
+            panel.appendChild(summary);
+
+            var table = makeEl('table');
+            var thead = makeEl('thead');
+            var hr = makeEl('tr');
+            hr.appendChild(makeEl('th', 'Group'));
+            hr.appendChild(makeEl('th', 'Reference Range'));
+            thead.appendChild(hr);
+            table.appendChild(thead);
+
+            var tbody = makeEl('tbody');
+            for (var r = 0; r < item.ranges.length; r++) {
+                var tr = makeEl('tr');
+                tr.appendChild(makeEl('td', item.ranges[r][0]));
+                tr.appendChild(makeEl('td', item.ranges[r][1]));
+                tbody.appendChild(tr);
+            }
+            table.appendChild(tbody);
+            panel.appendChild(table);
+
+            var cols = makeEl('div', '', 'two-col');
+            var lowBox = makeEl('div', '', 'box-low');
+            lowBox.appendChild(makeEl('h3', 'Low / Negative ' + item.title));
+            var lowUl = makeEl('ul');
+            for (var l = 0; l < item.low.length; l++) lowUl.appendChild(makeEl('li', item.low[l]));
+            lowBox.appendChild(lowUl);
+
+            var highBox = makeEl('div', '', 'box-high');
+            highBox.appendChild(makeEl('h3', 'High / Positive ' + item.title));
+            var highUl = makeEl('ul');
+            for (var h = 0; h < item.high.length; h++) highUl.appendChild(makeEl('li', item.high[h]));
+            highBox.appendChild(highUl);
+
+            cols.appendChild(lowBox);
+            cols.appendChild(highBox);
+            panel.appendChild(cols);
+
+            var note = makeEl('div', '', 'note-box');
+            note.appendChild(makeEl('strong', 'Clinical Note: '));
+            note.appendChild(document.createTextNode(item.note));
+            panel.appendChild(note);
+
+            var btns = document.querySelectorAll('.param-btn');
+            for (var i = 0; i < btns.length; i++) {
+                if (btns[i].getAttribute('data-param') === key || btns[i] === btnEl) {
+                    btns[i].classList.add('selected-param');
+                } else {
+                    btns[i].classList.remove('selected-param');
+                }
+            }
+
+            panel.classList.add('open');
+            panel.style.display = 'block';
+            activeJointKey = key;
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        window.openJointTab = openJointTab;
+        window.closeJointTab = closeJointTab;
+    </script>
+</body>
+</html>
