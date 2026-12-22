@@ -95,7 +95,7 @@
             padding: 22px;
             margin: 18px 0 28px;
         }
-        .detail-panel.open { display: block; }
+        .detail-panel.open { display: block !important; }
         .detail-top {
             display: flex;
             justify-content: space-between;
@@ -168,31 +168,31 @@
         <div class="group-card">
             <div class="group-bar">Red Blood Cells (RBC Line)</div>
             <div class="param-grid">
-                <button type="button" class="param-btn" data-param="hb">Hemoglobin (Hb)</button>
-                <button type="button" class="param-btn" data-param="rbc">Total RBC Count</button>
-                <button type="button" class="param-btn" data-param="pcv">PCV / Hematocrit</button>
-                <button type="button" class="param-btn" data-param="mcv">MCV</button>
-                <button type="button" class="param-btn" data-param="mch">MCH</button>
-                <button type="button" class="param-btn" data-param="mchc">MCHC</button>
-                <button type="button" class="param-btn" data-param="rdw">RDW</button>
+                <button type="button" class="param-btn" data-param="hb" onclick="openCbcTab('hb', this)">Hemoglobin (Hb)</button>
+                <button type="button" class="param-btn" data-param="rbc" onclick="openCbcTab('rbc', this)">Total RBC Count</button>
+                <button type="button" class="param-btn" data-param="pcv" onclick="openCbcTab('pcv', this)">PCV / Hematocrit</button>
+                <button type="button" class="param-btn" data-param="mcv" onclick="openCbcTab('mcv', this)">MCV</button>
+                <button type="button" class="param-btn" data-param="mch" onclick="openCbcTab('mch', this)">MCH</button>
+                <button type="button" class="param-btn" data-param="mchc" onclick="openCbcTab('mchc', this)">MCHC</button>
+                <button type="button" class="param-btn" data-param="rdw" onclick="openCbcTab('rdw', this)">RDW</button>
             </div>
         </div>
 
         <div class="group-card">
             <div class="group-bar">White Blood Cells (WBC Line)</div>
             <div class="param-grid">
-                <button type="button" class="param-btn" data-param="tlc">Total WBC (TLC)</button>
-                <button type="button" class="param-btn" data-param="neutrophils">Neutrophils</button>
-                <button type="button" class="param-btn" data-param="lymphocytes">Lymphocytes</button>
-                <button type="button" class="param-btn" data-param="eosinophils">Eosinophils</button>
-                <button type="button" class="param-btn" data-param="monocytes">Monocytes</button>
+                <button type="button" class="param-btn" data-param="tlc" onclick="openCbcTab('tlc', this)">Total WBC (TLC)</button>
+                <button type="button" class="param-btn" data-param="neutrophils" onclick="openCbcTab('neutrophils', this)">Neutrophils</button>
+                <button type="button" class="param-btn" data-param="lymphocytes" onclick="openCbcTab('lymphocytes', this)">Lymphocytes</button>
+                <button type="button" class="param-btn" data-param="eosinophils" onclick="openCbcTab('eosinophils', this)">Eosinophils</button>
+                <button type="button" class="param-btn" data-param="monocytes" onclick="openCbcTab('monocytes', this)">Monocytes</button>
             </div>
         </div>
 
         <div class="group-card">
             <div class="group-bar">Platelets</div>
             <div class="param-grid">
-                <button type="button" class="param-btn" data-param="platelets">Platelet Count (PLT)</button>
+                <button type="button" class="param-btn" data-param="platelets" onclick="openCbcTab('platelets', this)">Platelet Count (PLT)</button>
             </div>
         </div>
 
@@ -202,120 +202,129 @@
     <footer>&copy; 2026 Lab Test Guide. Educational Hematology Reference.</footer>
 
     <script>
-        (function () {
-            const cbcData = {
-                hb: { badge: 'RBC Line', title: 'Hemoglobin (Hb)', summary: 'Oxygen-carrying protein inside red blood cells.', ranges: [['Males', '13.5 - 17.5 g/dL'], ['Females', '12.0 - 15.5 g/dL']], low: ['Iron, B12, or folate deficiency', 'Bleeding, CKD, or hemolysis'], high: ['Dehydration, smoking, COPD, polycythemia'], note: 'Interpret with PCV and MCV.' },
-                rbc: { badge: 'RBC Line', title: 'Total RBC Count', summary: 'Total red blood cells per microliter of blood.', ranges: [['Males', '4.5 - 5.9 x 10^6/uL'], ['Females', '4.1 - 5.1 x 10^6/uL']], low: ['Anemia, bleeding, marrow suppression'], high: ['Dehydration, hypoxia, polycythemia'], note: 'Review alongside Hb and indices.' },
-                pcv: { badge: 'RBC Line', title: 'PCV / Hematocrit', summary: 'Percentage of blood volume occupied by red blood cells.', ranges: [['Males', '40% - 50%'], ['Females', '36% - 44%']], low: ['Anemia, blood loss, pregnancy, CKD'], high: ['Dehydration, dengue hemoconcentration, polycythemia'], note: 'Roughly 3x Hemoglobin in euvolemic adults.' },
-                mcv: { badge: 'RBC Indices', title: 'MCV', summary: 'Average red cell volume in femtoliters (fL).', ranges: [['Adults', '80 - 100 fL']], low: ['Iron deficiency, thalassemia trait'], high: ['B12/folate deficiency, liver disease, hypothyroidism'], note: 'Classifies microcytic vs macrocytic anemia.' },
-                mch: { badge: 'RBC Indices', title: 'MCH', summary: 'Average hemoglobin mass per red cell (pg).', ranges: [['Adults', '27 - 33 pg/cell']], low: ['Iron deficiency, thalassemia'], high: ['Megaloblastic anemia'], note: 'Usually tracks with MCV.' },
-                mchc: { badge: 'RBC Indices', title: 'MCHC', summary: 'Hemoglobin concentration per packed cell volume.', ranges: [['Adults', '32 - 36 g/dL']], low: ['Hypochromic / iron deficiency anemia'], high: ['Hereditary spherocytosis, clumping/lipemia'], note: 'Verify specimen quality if high.' },
-                rdw: { badge: 'RBC Indices', title: 'RDW', summary: 'Variation in red blood cell size.', ranges: [['Adults', '11.5% - 14.5%']], low: ['Usually not significant'], high: ['Early iron deficiency, mixed deficiency, hemolysis'], note: 'Pair with MCV for differential.' },
-                tlc: { badge: 'WBC Line', title: 'Total WBC (TLC)', summary: 'Total circulating white blood cells.', ranges: [['Adults', '4,000 - 11,000 /uL']], low: ['Viral illness, sepsis, marrow suppression'], high: ['Bacterial infection, inflammation, steroids'], note: 'Review differential counts.' },
-                neutrophils: { badge: 'WBC Differential', title: 'Neutrophils', summary: 'First-line defense against bacterial infections.', ranges: [['Adults', '40% - 70%']], low: ['Post-viral, drug effect, neutropenia'], high: ['Acute bacterial infection, stress, steroids'], note: 'Check Absolute Neutrophil Count.' },
-                lymphocytes: { badge: 'WBC Differential', title: 'Lymphocytes', summary: 'Cells involved in viral defense and immunity.', ranges: [['Adults', '20% - 40%']], low: ['Stress, steroids, immunodeficiency'], high: ['Viral infections, chronic lymphoproliferative states'], note: 'Higher in young children.' },
-                eosinophils: { badge: 'WBC Differential', title: 'Eosinophils', summary: 'Granulocytes linked to allergy and parasites.', ranges: [['Adults', '1% - 6%']], low: ['Stress, corticosteroids'], high: ['Allergies, asthma, drug reactions, parasites'], note: 'Correlate with history.' },
-                monocytes: { badge: 'WBC Differential', title: 'Monocytes', summary: 'Precursors to macrophages in chronic inflammation.', ranges: [['Adults', '2% - 10%']], low: ['Marrow suppression'], high: ['Recovery phase, TB, autoimmune disease'], note: 'Repeat if persistently elevated.' },
-                platelets: { badge: 'Platelets', title: 'Platelet Count (PLT)', summary: 'Cell fragments required for clotting.', ranges: [['Adults', '150,000 - 450,000 /uL']], low: ['Dengue, ITP, viral illness, marrow disorders'], high: ['Reactive thrombocytosis, iron deficiency'], note: 'Rule out clumping on smear.' }
-            };
+        var cbcData = {
+            hb: { badge: 'RBC Line', title: 'Hemoglobin (Hb)', summary: 'Oxygen-carrying protein inside red blood cells.', ranges: [['Males', '13.5 - 17.5 g/dL'], ['Females', '12.0 - 15.5 g/dL']], low: ['Iron, B12, or folate deficiency', 'Bleeding, CKD, or hemolysis'], high: ['Dehydration, smoking, COPD, polycythemia'], note: 'Interpret with PCV and MCV.' },
+            rbc: { badge: 'RBC Line', title: 'Total RBC Count', summary: 'Total red blood cells per microliter of blood.', ranges: [['Males', '4.5 - 5.9 x 10^6/uL'], ['Females', '4.1 - 5.1 x 10^6/uL']], low: ['Anemia, bleeding, marrow suppression'], high: ['Dehydration, hypoxia, polycythemia'], note: 'Review alongside Hb and indices.' },
+            pcv: { badge: 'RBC Line', title: 'PCV / Hematocrit', summary: 'Percentage of blood volume occupied by red blood cells.', ranges: [['Males', '40% - 50%'], ['Females', '36% - 44%']], low: ['Anemia, blood loss, pregnancy, CKD'], high: ['Dehydration, dengue hemoconcentration, polycythemia'], note: 'Roughly 3x Hemoglobin in euvolemic adults.' },
+            mcv: { badge: 'RBC Indices', title: 'MCV', summary: 'Average red cell volume in femtoliters (fL).', ranges: [['Adults', '80 - 100 fL']], low: ['Iron deficiency, thalassemia trait'], high: ['B12/folate deficiency, liver disease, hypothyroidism'], note: 'Classifies microcytic vs macrocytic anemia.' },
+            mch: { badge: 'RBC Indices', title: 'MCH', summary: 'Average hemoglobin mass per red cell (pg).', ranges: [['Adults', '27 - 33 pg/cell']], low: ['Iron deficiency, thalassemia'], high: ['Megaloblastic anemia'], note: 'Usually tracks with MCV.' },
+            mchc: { badge: 'RBC Indices', title: 'MCHC', summary: 'Hemoglobin concentration per packed cell volume.', ranges: [['Adults', '32 - 36 g/dL']], low: ['Hypochromic / iron deficiency anemia'], high: ['Hereditary spherocytosis, clumping/lipemia'], note: 'Verify specimen quality if high.' },
+            rdw: { badge: 'RBC Indices', title: 'RDW', summary: 'Variation in red blood cell size.', ranges: [['Adults', '11.5% - 14.5%']], low: ['Usually not significant'], high: ['Early iron deficiency, mixed deficiency, hemolysis'], note: 'Pair with MCV for differential.' },
+            tlc: { badge: 'WBC Line', title: 'Total WBC (TLC)', summary: 'Total circulating white blood cells.', ranges: [['Adults', '4,000 - 11,000 /uL']], low: ['Viral illness, sepsis, marrow suppression'], high: ['Bacterial infection, inflammation, steroids'], note: 'Review differential counts.' },
+            neutrophils: { badge: 'WBC Differential', title: 'Neutrophils', summary: 'First-line defense against bacterial infections.', ranges: [['Adults', '40% - 70%']], low: ['Post-viral, drug effect, neutropenia'], high: ['Acute bacterial infection, stress, steroids'], note: 'Check Absolute Neutrophil Count.' },
+            lymphocytes: { badge: 'WBC Differential', title: 'Lymphocytes', summary: 'Cells involved in viral defense and immunity.', ranges: [['Adults', '20% - 40%']], low: ['Stress, steroids, immunodeficiency'], high: ['Viral infections, chronic lymphoproliferative states'], note: 'Higher in young children.' },
+            eosinophils: { badge: 'WBC Differential', title: 'Eosinophils', summary: 'Granulocytes linked to allergy and parasites.', ranges: [['Adults', '1% - 6%']], low: ['Stress, corticosteroids'], high: ['Allergies, asthma, drug reactions, parasites'], note: 'Correlate with history.' },
+            monocytes: { badge: 'WBC Differential', title: 'Monocytes', summary: 'Precursors to macrophages in chronic inflammation.', ranges: [['Adults', '2% - 10%']], low: ['Marrow suppression'], high: ['Recovery phase, TB, autoimmune disease'], note: 'Repeat if persistently elevated.' },
+            platelets: { badge: 'Platelets', title: 'Platelet Count (PLT)', summary: 'Cell fragments required for clotting.', ranges: [['Adults', '150,000 - 450,000 /uL']], low: ['Dengue, ITP, viral illness, marrow disorders'], high: ['Reactive thrombocytosis, iron deficiency'], note: 'Rule out clumping on smear.' }
+        };
 
-            const panel = document.getElementById('cbc-detail-panel');
-            let activeKey = null;
+        var activeCbcKey = null;
 
-            function makeEl(tag, text, className) {
-                const el = document.createElement(tag);
-                if (className) el.className = className;
-                if (text !== undefined) el.textContent = text;
-                return el;
+        function closeCbcTab() {
+            var panel = document.getElementById('cbc-detail-panel');
+            if (panel) {
+                panel.classList.remove('open');
+                panel.style.display = 'none';
+            }
+            var btns = document.querySelectorAll('.param-btn');
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].classList.remove('selected-param');
+            }
+            activeCbcKey = null;
+        }
+
+        function makeEl(tag, text, className) {
+            var el = document.createElement(tag);
+            if (className) el.className = className;
+            if (text !== undefined) el.textContent = text;
+            return el;
+        }
+
+        function openCbcTab(key, btnEl) {
+            var item = cbcData[key];
+            var panel = document.getElementById('cbc-detail-panel');
+            if (!item || !panel) return;
+
+            if (activeCbcKey === key && panel.classList.contains('open')) {
+                closeCbcTab();
+                return;
             }
 
-            function render(key) {
-                const item = cbcData[key];
-                if (!item || !panel) return;
+            panel.innerHTML = '';
 
-                if (activeKey === key && panel.classList.contains('open')) {
-                    panel.classList.remove('open');
-                    activeKey = null;
-                    document.querySelectorAll('.param-btn').forEach((b) => b.classList.remove('selected-param'));
-                    return;
+            var top = makeEl('div', '', 'detail-top');
+            var left = makeEl('div');
+            left.appendChild(makeEl('span', item.badge, 'badge'));
+            left.appendChild(makeEl('h2', item.title));
+            var closeBtn = makeEl('button', 'Close', 'close-btn');
+            closeBtn.type = 'button';
+            closeBtn.onclick = closeCbcTab;
+            top.appendChild(left);
+            top.appendChild(closeBtn);
+            panel.appendChild(top);
+
+            var summary = makeEl('p', item.summary);
+            summary.style.lineHeight = '1.7';
+            summary.style.color = '#334155';
+            panel.appendChild(summary);
+
+            var table = makeEl('table');
+            var thead = makeEl('thead');
+            var hr = makeEl('tr');
+            hr.appendChild(makeEl('th', 'Group'));
+            hr.appendChild(makeEl('th', 'Reference Range'));
+            thead.appendChild(hr);
+            table.appendChild(thead);
+
+            var tbody = makeEl('tbody');
+            for (var r = 0; r < item.ranges.length; r++) {
+                var tr = makeEl('tr');
+                tr.appendChild(makeEl('td', item.ranges[r][0]));
+                tr.appendChild(makeEl('td', item.ranges[r][1]));
+                tbody.appendChild(tr);
+            }
+            table.appendChild(tbody);
+            panel.appendChild(table);
+
+            var cols = makeEl('div', '', 'two-col');
+            var lowBox = makeEl('div', '', 'box-low');
+            lowBox.appendChild(makeEl('h3', 'Low ' + item.title));
+            var lowUl = makeEl('ul');
+            for (var l = 0; l < item.low.length; l++) lowUl.appendChild(makeEl('li', item.low[l]));
+            lowBox.appendChild(lowUl);
+
+            var highBox = makeEl('div', '', 'box-high');
+            highBox.appendChild(makeEl('h3', 'High ' + item.title));
+            var highUl = makeEl('ul');
+            for (var h = 0; h < item.high.length; h++) highUl.appendChild(makeEl('li', item.high[h]));
+            highBox.appendChild(highUl);
+
+            cols.appendChild(lowBox);
+            cols.appendChild(highBox);
+            panel.appendChild(cols);
+
+            var note = makeEl('div', '', 'note-box');
+            note.appendChild(makeEl('strong', 'Clinical Note: '));
+            note.appendChild(document.createTextNode(item.note));
+            panel.appendChild(note);
+
+            var btns = document.querySelectorAll('.param-btn');
+            for (var i = 0; i < btns.length; i++) {
+                if (btns[i].getAttribute('data-param') === key || btns[i] === btnEl) {
+                    btns[i].classList.add('selected-param');
+                } else {
+                    btns[i].classList.remove('selected-param');
                 }
-
-                panel.replaceChildren();
-
-                const top = makeEl('div', '', 'detail-top');
-                const left = makeEl('div');
-                left.appendChild(makeEl('span', item.badge, 'badge'));
-                left.appendChild(makeEl('h2', item.title));
-                const closeBtn = makeEl('button', 'Close', 'close-btn');
-                closeBtn.type = 'button';
-                closeBtn.addEventListener('click', () => {
-                    panel.classList.remove('open');
-                    activeKey = null;
-                    document.querySelectorAll('.param-btn').forEach((b) => b.classList.remove('selected-param'));
-                });
-                top.appendChild(left);
-                top.appendChild(closeBtn);
-                panel.appendChild(top);
-
-                const summary = makeEl('p', item.summary);
-                summary.style.lineHeight = '1.7';
-                summary.style.color = '#334155';
-                panel.appendChild(summary);
-
-                const table = makeEl('table');
-                const thead = makeEl('thead');
-                const hr = makeEl('tr');
-                hr.appendChild(makeEl('th', 'Group'));
-                hr.appendChild(makeEl('th', 'Reference Range'));
-                thead.appendChild(hr);
-                table.appendChild(thead);
-
-                const tbody = makeEl('tbody');
-                item.ranges.forEach(([g, r]) => {
-                    const tr = makeEl('tr');
-                    tr.appendChild(makeEl('td', g));
-                    tr.appendChild(makeEl('td', r));
-                    tbody.appendChild(tr);
-                });
-                table.appendChild(tbody);
-                panel.appendChild(table);
-
-                const cols = makeEl('div', '', 'two-col');
-                const lowBox = makeEl('div', '', 'box-low');
-                lowBox.appendChild(makeEl('h3', 'Low ' + item.title));
-                const lowUl = makeEl('ul');
-                item.low.forEach((x) => lowUl.appendChild(makeEl('li', x)));
-                lowBox.appendChild(lowUl);
-
-                const highBox = makeEl('div', '', 'box-high');
-                highBox.appendChild(makeEl('h3', 'High ' + item.title));
-                const highUl = makeEl('ul');
-                item.high.forEach((x) => highUl.appendChild(makeEl('li', x)));
-                highBox.appendChild(highUl);
-
-                cols.appendChild(lowBox);
-                cols.appendChild(highBox);
-                panel.appendChild(cols);
-
-                const note = makeEl('div', '', 'note-box');
-                note.appendChild(makeEl('strong', 'Clinical Note: '));
-                note.appendChild(document.createTextNode(item.note));
-                panel.appendChild(note);
-
-                document.querySelectorAll('.param-btn').forEach((b) => {
-                    b.classList.toggle('selected-param', b.dataset.param === key);
-                });
-                panel.classList.add('open');
-                activeKey = key;
-                panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
 
-            document.addEventListener('click', (e) => {
-                const btn = e.target.closest('.param-btn');
-                if (!btn) return;
-                render(btn.dataset.param);
-            });
-        })();
+            panel.classList.add('open');
+            panel.style.display = 'block';
+            activeCbcKey = key;
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        window.openCbcTab = openCbcTab;
+        window.closeCbcTab = closeCbcTab;
     </script>
 </body>
 </html>
