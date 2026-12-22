@@ -3,399 +3,462 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comprehensive Guide to Liver Function Tests (LFT) | Lab Test Guide</title>
+    <title>CBC Test Guide: Normal Ranges, Hb, PCV, WBC &amp; Platelets Explained</title>
+    <meta name="description" content="Complete Blood Count (CBC) test guide with normal ranges and clinical meaning of Hemoglobin (Hb), RBC, PCV/Hematocrit, MCV, MCH, MCHC, RDW, TLC, Neutrophils, Lymphocytes, Eosinophils, and Monocytes.">
+    <meta name="keywords" content="CBC test guide, complete blood count normal range, Hb normal range, PCV hematocrit high low, MCV MCH MCHC RDW, TLC neutrophils lymphocytes eosinophils monocytes">
+    <link rel="canonical" href="https://labtestguide-official.github.io/cbc-test.html">
     <style>
         :root {
-            --primary-color: #0056b3;
-            --secondary-color: #28a745;
-            --text-color: #2d3748;
-            --bg-color: #f7fafc;
-            --border-color: #e2e8f0;
+            --primary: #0056b3;
+            --danger: #dc2626;
+            --bg: #f7fafc;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
         }
+        * { box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.7;
-            scroll-behavior: smooth;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
         }
         header {
-            background-color: white;
-            padding: 20px 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            border-bottom: 3px solid var(--primary-color);
+            background: #ffffff;
+            border-bottom: 3px solid var(--primary);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
         }
-        .container {
-            width: 90%;
-            max-width: 900px;
+        .header-inner {
+            max-width: 1140px;
             margin: auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
         }
-        .logo {
+        .brand {
             font-size: 24px;
-            font-weight: bold;
-            color: var(--primary-color);
+            font-weight: 700;
+            color: var(--primary);
             text-decoration: none;
         }
-        .article-content {
-            background: white;
-            padding: 40px;
-            margin-top: 30px;
-            margin-bottom: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
         }
-        h1 {
-            color: #1a202c;
-            font-size: 34px;
-            line-height: 1.3;
-            margin-bottom: 15px;
-        }
-        h2 {
-            color: var(--primary-color);
-            font-size: 24px;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 8px;
-            margin-top: 40px;
-        }
-        h3 {
-            color: #2b6cb0;
-            font-size: 20px;
-            margin-top: 30px;
-            margin-bottom: 8px;
-            background: #ebf8ff;
-            padding: 8px 12px;
-            border-radius: 6px;
-            border-left: 4px solid #2b6cb0;
-        }
-        .meta {
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
             font-size: 14px;
-            color: #718096;
-            margin-bottom: 30px;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        main {
+            max-width: 1140px;
+            margin: 28px auto 60px;
+            padding: 0 20px;
         }
         .intro-box {
-            background-color: #ebf8ff;
-            border-left: 4px solid #3182ce;
-            padding: 20px;
-            border-radius: 4px;
-            margin-bottom: 30px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 24px;
         }
-
-        /* --- LFT PARAMETER TABS SYSTEM --- */
-        .grid-header {
-            background: #2b6cb0;
-            color: white;
-            padding: 10px 15px;
-            font-weight: bold;
-            border-radius: 6px;
-            margin-top: 25px;
-            margin-bottom: 15px;
+        .intro-box h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+            color: #0f172a;
+        }
+        .intro-box p {
+            margin: 0;
+            line-height: 1.7;
+            color: #334155;
+        }
+        .section-heading {
+            margin: 26px 0 6px;
+            font-size: 24px;
+            color: #0f172a;
+        }
+        .section-sub {
+            margin: 0 0 16px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .group-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+        .group-bar {
+            background: var(--danger);
+            color: #ffffff;
+            padding: 12px 18px;
+            font-weight: 700;
             font-size: 16px;
         }
-        .tabs-grid {
+        .param-grid {
+            padding: 18px;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 12px;
-            margin-bottom: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
         }
-        .custom-tab {
-            display: block;
-            background: white;
-            border: 2px solid #e2e8f0;
+        .param-btn {
+            background: #fff5f5;
+            border: 1.5px solid var(--danger);
             border-radius: 8px;
-            padding: 12px;
-            text-align: center;
-            text-decoration: none;
-            color: #2d3748;
-            font-weight: bold;
-            font-size: 14px;
-            transition: all 0.2s ease;
-        }
-        .custom-tab:hover {
-            border-color: #2b6cb0;
-            background: #ebf8ff;
-            color: #2b6cb0;
-        }
-        .lft-highlight {
-            background: #ebf8ff;
-            border: 2px solid #2b6cb0;
-            color: #2b6cb0;
-        }
-        .lft-highlight:hover {
-            background: #2b6cb0;
-            color: white;
-        }
-
-        /* --- HIGHLIGHT BADGE & POPUP BOX STYLES --- */
-        .term-badge {
-            display: inline-block;
-            background-color: #e2e8f0;
-            color: #2c5282;
-            border: 1px solid #3182ce;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-weight: bold;
-            text-decoration: none;
-            font-size: 13px;
-            margin-left: 4px;
+            padding: 16px 14px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
             cursor: pointer;
-            transition: all 0.2s;
+            text-align: center;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
         }
-        .term-badge:hover {
-            background-color: #3182ce;
-            color: white;
+        .param-btn:hover { transform: translateY(-2px); }
+        .param-btn.selected-param {
+            background: var(--danger);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.22);
         }
-        .detail-box {
+        .detail-panel {
             display: none;
-            background: #f7fafc;
-            border-left: 4px solid #dd6b20;
-            border-right: 1px solid #e2e8f0;
-            border-top: 1px solid #e2e8f0;
-            border-bottom: 1px solid #e2e8f0;
-            padding: 15px;
-            margin-top: 12px;
-            margin-bottom: 12px;
-            border-radius: 4px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--danger);
+            border-radius: 10px;
+            padding: 22px;
+            margin: 18px 0 28px;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
         }
-
+        .detail-panel.open { display: block; }
+        .detail-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #b91c1c;
+            background: #fef2f2;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .detail-top h2 {
+            margin: 8px 0 0;
+            font-size: 22px;
+            color: #0f172a;
+        }
+        .close-btn {
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            color: #334155;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 25px 0;
-            font-size: 15px;
-        }
-        table, th, td {
-            border: 1px solid var(--border-color);
+            margin: 14px 0 18px;
+            font-size: 14px;
         }
         th, td {
-            padding: 12px 15px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
             text-align: left;
         }
         th {
-            background-color: #edf2f7;
-            color: #2d3748;
-            font-weight: 600;
+            background: #f1f5f9;
+            color: #0f172a;
         }
-        tr:nth-child(even) {
-            background-color: #f7fafc;
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-bottom: 14px;
         }
-        .back-btn {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: bold;
+        .box-low {
+            background: #fff5f5;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 14px 16px;
         }
-        .back-btn:hover {
-            text-decoration: underline;
+        .box-high {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 14px 16px;
         }
-        .clinical-note {
-            background-color: #fffaf0;
-            border-left: 4px solid #dd6b20;
-            padding: 15px;
-            margin: 20px 0;
-            font-size: 14px;
-            border-radius: 4px;
+        .box-low h3 { margin: 0 0 8px; color: #991b1b; font-size: 15px; }
+        .box-high h3 { margin: 0 0 8px; color: #166534; font-size: 15px; }
+        ul { margin: 0; padding-left: 18px; line-height: 1.65; font-size: 14px; color: #334155; }
+        .note-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #334155;
         }
         footer {
-            background-color: #1a202c;
-            color: white;
+            background: #0f172a;
+            color: #e2e8f0;
             text-align: center;
-            padding: 25px 0;
+            padding: 20px;
             font-size: 14px;
-        }
-        ul {
-            padding-left: 20px;
-        }
-        li {
-            margin-bottom: 8px;
         }
     </style>
 </head>
 <body>
-
     <header>
-        <div class="container">
-            <a href="index.html" class="logo">Lab Test Guide</a>
+        <div class="header-inner">
+            <a class="brand" href="index.html">Lab Test Guide</a>
+            <nav class="nav-links">
+                <a href="index.html">Dashboard</a>
+                <a href="cbc-test.html">CBC</a>
+                <a href="lft-test.html">LFT</a>
+                <a href="rft-test.html">RFT</a>
+                <a href="lipid-test.html">Lipid Profile</a>
+                <a href="tft-test.html">TFT</a>
+            </nav>
         </div>
     </header>
 
-    <main class="container">
-        <article class="article-content">
-            <a href="index.html" class="back-btn">&larr; Back to Dashboard</a>
-            
-            <h1>Liver Function Tests (LFT): A Clinical Overview</h1>
-            <div class="meta">Updated: August 2026 | Verified by Laboratory Professionals</div>
-            
-            <div class="intro-box">
-                <strong>What is an LFT Panel?</strong> Liver Function Tests (LFTs) are groups of blood tests designed to evaluate the clinical status of the liver and biliary tract. They measure specific enzymes, proteins, and substances synthesized or cleared by the liver to screen for hepatic injury, infections, and metabolic abnormalities.
+    <main>
+        <section class="intro-box">
+            <h1>Complete Blood Count (CBC)</h1>
+            <p>
+                What is a CBC? A Complete Blood Count (CBC) is a fundamental diagnostic panel that evaluates the three primary cellular components of blood: red blood cells, white blood cells, and platelets. It serves as a crucial tool for screening, diagnosing, and monitoring various hematological conditions.
+            </p>
+        </section>
+
+        <h2 class="section-heading">Explore Specific CBC Parameters</h2>
+        <p class="section-sub">All CBC tabs below are active. Click any parameter to open its dedicated clinical guide:</p>
+
+        <div class="group-card">
+            <div class="group-bar">Red Blood Cells (RBC Line)</div>
+            <div class="param-grid">
+                <button type="button" class="param-btn active-param" data-param="hb">Hemoglobin (Hb)</button>
+                <button type="button" class="param-btn active-param" data-param="rbc">Total RBC Count</button>
+                <button type="button" class="param-btn active-param" data-param="pcv">PCV / Hematocrit</button>
+                <button type="button" class="param-btn active-param" data-param="mcv">MCV</button>
+                <button type="button" class="param-btn active-param" data-param="mch">MCH</button>
+                <button type="button" class="param-btn active-param" data-param="mchc">MCHC</button>
+                <button type="button" class="param-btn active-param" data-param="rdw">RDW</button>
             </div>
+        </div>
 
-            <!-- --- LFT TABS SYSTEM --- -->
-            <h2>Explore Specific LFT Parameters</h2>
-            <p style="font-size: 14px; color: #4a5568;">Click on any specific parameter below to view its clinical significance and detailed breakdown:</p>
-            
-            <div class="grid-header">Liver Enzymes (Hepatic Biomarkers)</div>
-            <div class="tabs-grid">
-                <!-- ACTIVATED SGPT / ALT TAB -->
-                <a href="#sgpt-sec" class="custom-tab lft-highlight">SGPT / ALT</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for SGOT / AST coming soon!'); return false;">SGOT / AST</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for ALP coming soon!'); return false;">Alkaline Phosphatase (ALP)</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for GGT coming soon!'); return false;">GGT</a>
+        <div class="group-card">
+            <div class="group-bar">White Blood Cells (WBC Line)</div>
+            <div class="param-grid">
+                <button type="button" class="param-btn active-param" data-param="tlc">Total WBC (TLC)</button>
+                <button type="button" class="param-btn active-param" data-param="neutrophils">Neutrophils</button>
+                <button type="button" class="param-btn active-param" data-param="lymphocytes">Lymphocytes</button>
+                <button type="button" class="param-btn active-param" data-param="eosinophils">Eosinophils</button>
+                <button type="button" class="param-btn active-param" data-param="monocytes">Monocytes</button>
             </div>
+        </div>
 
-            <div class="grid-header">Bilirubin & Pigments</div>
-            <div class="tabs-grid">
-                <!-- ACTIVATED TOTAL BILIRUBIN TAB -->
-                <a href="#bili-sec" class="custom-tab lft-highlight">Total Bilirubin</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for Direct Bilirubin coming soon!'); return false;">Direct Bilirubin</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for Indirect Bilirubin coming soon!'); return false;">Indirect Bilirubin</a>
-            </div>
-
-            <div class="grid-header">Synthetic Function (Proteins)</div>
-            <div class="tabs-grid">
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for Total Protein coming soon!'); return false;">Total Protein</a>
-                <!-- ACTIVATED ALBUMIN TAB -->
-                <a href="#alb-sec" class="custom-tab lft-highlight">Albumin</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for Globulin coming soon!'); return false;">Globulin</a>
-                <a href="#" class="custom-tab" onclick="alert('Detailed guide for A/G Ratio coming soon!'); return false;">A/G Ratio</a>
-            </div>
-            <!-- --- END OF TABS --- -->
-
-            <h2>1. Clinical Significance of Liver Enzymes</h2>
-            <p>Enzymes are intracellular proteins released into the bloodstream in large quantities during hepatocyte injury or biliary obstruction:</p>
-            
-            <!-- DETAILED SECTION FOR SGPT / ALT -->
-            <div id="sgpt-sec">
-                <h3>SGPT / ALT (Alanine Aminotransferase)</h3>
-                <p>Alanine Aminotransferase (ALT / SGPT) is an enzyme primarily localized inside liver cells (hepatocytes). Because of its high concentration in the liver, it is the most specific biomarker for detecting hepatocellular damage.</p>
-                <ul>
-                    <li><strong>High SGPT / ALT Levels:</strong> Indicates active liver cell inflammation or destruction. Major clinical causes include:
-                        <ul>
-                            <li><strong>Viral Hepatitis:</strong> Acute or chronic infections (Hepatitis A, B, C, Delta, E).</li>
-                            <li><strong>Fatty Liver Disease:</strong> Non-Alcoholic Fatty Liver Disease (NAFLD) or 
-                                <a href="javascript:void(0)" class="term-badge" onclick="toggleBox('nash-info')">NASH ℹ️</a>
-                            </li>
-
-                            <div id="nash-info" class="detail-box">
-                                <strong>What is NASH?</strong><br>
-                                <strong>NASH (Non-Alcoholic Steatohepatitis)</strong> is an advanced, severe form of Non-Alcoholic Fatty Liver Disease (NAFLD). In NASH, fat accumulation in the liver is accompanied by active inflammation and liver cell damage. If left unmanaged, NASH can progress to progressive liver scarring (fibrosis) or Cirrhosis.
-                            </div>
-
-                            <li><strong>Alcoholic Liver Disease:</strong> Direct toxic damage to liver cells from heavy alcohol intake.</li>
-                            <li><strong>Medications & Toxins:</strong> Overuse of paracetamol, antibiotics, statins, or herbal supplements.</li>
-                        </ul>
-                    </li>
-                    <li><strong>Low SGPT / ALT Levels:</strong> Considered clinically normal and safe. Abnormally low values may occasionally be linked with Vitamin B6 deficiency.</li>
-                </ul>
-            </div>
-
-            <h3>Other Hepatic Enzymes</h3>
-            <ul>
-                <li><strong>AST / SGOT (Aspartate Aminotransferase):</strong> Found in liver tissue, heart, and muscles. High AST alongside ALT helps calculate the AST/ALT ratio to distinguish alcoholic liver damage from non-alcoholic causes.</li>
-                <li><strong>ALP (Alkaline Phosphatase):</strong> Primarily associated with bile ducts. Marked elevation indicates biliary tract obstruction (such as gallstones).</li>
-            </ul>
-
-            <h2>2. Bilirubin Metabolism & Cleansing</h2>
-            <p>Bilirubin is an orange-yellow pigment formed during the normal breakdown of red blood cells. The liver processes bilirubin so it can be safely excreted from the body.</p>
-            
-            <!-- DETAILED SECTION FOR TOTAL BILIRUBIN -->
-            <div id="bili-sec">
-                <h3>Total Bilirubin</h3>
-                <p>Total Bilirubin measures the combined amount of both Unconjugated (Indirect) and Conjugated (Direct) bilirubin in blood serum. Elevated levels cause Hyperbilirubinemia, clinically manifesting as <strong>Jaundice</strong> (yellowing of skin and eyes).</p>
-                <ul>
-                    <li><strong>High Total Bilirubin (Hyperbilirubinemia):</strong> Caused by three main medical factors:
-                        <ul>
-                            <li><strong>Pre-Hepatic (Hemolytic):</strong> Excessive red blood cell destruction (e.g., Hemolytic Anemia, Malaria, Thalassemia).</li>
-                            <li><strong>Hepatic (Liver Cell Damage):</strong> Inability of damaged liver cells to clear bilirubin (e.g., Acute Hepatitis, Cirrhosis, Toxic drug injury).</li>
-                            <li><strong>Post-Hepatic (Biliary Obstruction):</strong> Blockage of bile ducts preventing drainage (e.g., Gallstones, Biliary Stricture, Pancreatic mass).</li>
-                        </ul>
-                    </li>
-                    <li><strong>Low Total Bilirubin:</strong> Generally not clinically concerning and usually indicates normal clearance.</li>
-                </ul>
-            </div>
-
-            <h2>3. Synthetic Function Markers</h2>
-            <p>The liver manufactures essential proteins needed to maintain oncotic pressure, transport hormones, and support immune function.</p>
-            
-            <!-- DETAILED SECTION FOR ALBUMIN WITH DEHYDRATION POPUP -->
-            <div id="alb-sec">
-                <h3>Serum Albumin</h3>
-                <p>Albumin is the most abundant serum protein produced exclusively by the liver. It prevents fluid from leaking out of blood vessels into surrounding tissues (oncotic pressure) and carries vital substances like hormones, vitamins, and drugs throughout the body.</p>
-                <ul>
-                    <li><strong>Hypoalbuminemia (Low Serum Albumin &lt; 3.5 g/dL):</strong> Indicates reduced protein synthesis or excessive protein loss. Major causes include:
-                        <ul>
-                            <li><strong>Chronic Liver Disease:</strong> Advanced Fibrosis or Cirrhosis severely impairs the liver's capacity to synthesize albumin.</li>
-                            <li><strong>Kidney Disease (Nephrotic Syndrome):</strong> Damaged kidney filters allow albumin to spill into urine.</li>
-                            <li><strong>Severe Malnutrition or Malabsorption:</strong> Inadequate dietary protein intake or intestinal disease.</li>
-                            <li><strong>Chronic Inflammation or Infection:</strong> Systemic illness causes decreased liver production of negative acute-phase proteins.</li>
-                        </ul>
-                    </li>
-                    <li><strong>Hyperalbuminemia (High Serum Albumin &gt; 5.2 g/dL):</strong> Almost universally caused by severe 
-                        <!-- HIGHLIGHTED DEHYDRATION BADGE -->
-                        <a href="javascript:void(0)" class="term-badge" onclick="toggleBox('dehydration-info')">Dehydration ℹ️</a>
-                    </li>
-
-                    <!-- HIDDEN DETAILS BOX FOR DEHYDRATION -->
-                    <div id="dehydration-info" class="detail-box">
-                        <strong>What is Dehydration in Blood Testing?</strong><br>
-                        <strong>Dehydration</strong> occurs when the body loses more fluids (water) than it takes in. In blood lab tests, reduced fluid volume causes blood fluid (plasma) to shrink, making circulating proteins like Albumin appear artificially concentrated (Hemoconcentration). Common causes include severe vomiting, diarrhea, inadequate daily water intake, or excessive sweating.
-                    </div>
-                </ul>
-            </div>
-
-            <h2>Standard Clinical Reference Ranges</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Parameter</th>
-                        <th>Standard Reference Range (Adults)</th>
-                        <th>Clinical Significance</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>SGPT / ALT</strong></td>
-                        <td>Male: &lt; 45 U/L <br> Female: &lt; 35 U/L</td>
-                        <td>Most specific marker for liver injury</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Total Bilirubin</strong></td>
-                        <td>0.2 - 1.2 mg/dL</td>
-                        <td>Jaundice and hemolysis screening</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Serum Albumin</strong></td>
-                        <td>3.5 - 5.0 g/dL</td>
-                        <td>Liver synthetic capacity & fluid balance</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <div class="clinical-note">
-                <strong>Important Medical Disclaimer:</strong> Isolated elevations or drops in LFT values require comprehensive clinical context. Results should always be cross-referenced with symptoms and medical advice.
-            </div>
-        </article>
+        <section id="cbc-detail-panel" class="detail-panel" aria-live="polite"></section>
     </main>
 
     <footer>
-        <div class="container">
-            <p>&copy; 2026 Lab Test Guide. Designed for Medical Education.</p>
-        </div>
+        &copy; 2026 Lab Test Guide. Educational Hematology Reference.
     </footer>
 
-    <!-- JAVASCRIPT FOR TOGGLING BOXES (NASH & DEHYDRATION) -->
     <script>
-        function toggleBox(boxId) {
-            var box = document.getElementById(boxId);
-            if (box.style.display === "block") {
-                box.style.display = "none";
-            } else {
-                box.style.display = "block";
-            }
-        }
-    </script>
-
-</body>
-</html>
+        (function () {
+            const cbcData = {
+                hb: {
+                    badge: 'RBC Line • CBC Guide',
+                    title: 'Hemoglobin (Hb)',
+                    summary: 'Hemoglobin is the iron-containing oxygen-transport protein inside red blood cells that carries oxygen from the lungs to tissues and returns carbon dioxide.',
+                    ranges: [
+                        ['Adult Males', '13.5 – 17.5 g/dL'],
+                        ['Adult Females', '12.0 – 15.5 g/dL'],
+                        ['Children', '11.0 – 16.0 g/dL (age-dependent)']
+                    ],
+                    low: [
+                        'Iron deficiency anemia or blood loss',
+                        'Vitamin B12 or folate deficiency',
+                        'Chronic kidney disease or bone marrow disorders',
+                        'Hemolysis or hemoglobinopathies (e.g., thalassemia)'
+                    ],
+                    high: [
+                        'Dehydration and hemoconcentration',
+                        'Heavy smoking or chronic lung disease',
+                        'High-altitude living',
+                        'Polycythemia vera'
+                    ],
+                    note: 'Always interpret Hb alongside PCV/Hematocrit, RBC count, and MCV to classify anemia type.'
+                },
+                rbc: {
+                    badge: 'RBC Line • CBC Guide',
+                    title: 'Total RBC Count (Erythrocytes)',
+                    summary: 'Measures the total number of red blood cells per microliter of blood, reflecting erythropoiesis and oxygen-carrying capacity.',
+                    ranges: [
+                        ['Adult Males', '4.5 – 5.9 × 10⁶/µL'],
+                        ['Adult Females', '4.1 – 5.1 × 10⁶/µL'],
+                        ['Children', '3.8 – 5.5 × 10⁶/µL']
+                    ],
+                    low: [
+                        'Anemia (nutritional, aplastic, or hemolytic)',
+                        'Acute or chronic hemorrhage',
+                        'Kidney disease or endocrine deficiencies'
+                    ],
+                    high: [
+                        'Dehydration or plasma volume loss',
+                        'Chronic hypoxia, COPD, or smoking',
+                        'Polycythemia or renal erythropoietin-secreting tumors'
+                    ],
+                    note: 'A normal or elevated RBC count with low Hb can occur in thalassemia trait; check RBC indices.'
+                },
+                pcv: {
+                    badge: 'RBC Line • CBC Guide',
+                    title: 'PCV / Hematocrit (Packed Cell Volume)',
+                    summary: 'Measures the percentage of total blood volume occupied by red blood cells, helping evaluate blood viscosity, anemia, and fluid balance.',
+                    ranges: [
+                        ['Adult Males', '40% – 50%'],
+                        ['Adult Females', '36% – 44%'],
+                        ['Newborns', '45% – 61%'],
+                        ['Children', '35% – 44%']
+                    ],
+                    low: [
+                        'Iron, vitamin B12, or folate deficiency anemia',
+                        'Acute or chronic blood loss',
+                        'Hemodilution during pregnancy',
+                        'Chronic kidney disease or hemolysis'
+                    ],
+                    high: [
+                        'Dehydration and fluid depletion',
+                        'Plasma leakage / hemoconcentration (e.g., dengue)',
+                        'Smoking, COPD, or high altitude',
+                        'Polycythemia vera'
+                    ],
+                    note: 'Rule of Three: in euvolemic adults, PCV is roughly 3× Hemoglobin (g/dL).'
+                },
+                mcv: {
+                    badge: 'RBC Indices • CBC Guide',
+                    title: 'MCV (Mean Corpuscular Volume)',
+                    summary: 'Measures the average volume (size) of individual red blood cells in femtoliters (fL), categorizing anemias into microcytic, normocytic, or macrocytic.',
+                    ranges: [
+                        ['Adults', '80 – 100 fL'],
+                        ['Children', '75 – 96 fL (age-dependent)']
+                    ],
+                    low: [
+                        'Iron deficiency anemia (microcytic)',
+                        'Thalassemia trait or sideroblastic anemia',
+                        'Selected chronic inflammatory states'
+                    ],
+                    high: [
+                        'Vitamin B12 or folate deficiency (macrocytic)',
+                        'Liver disease or alcohol use disorder',
+                        'Hypothyroidism or reticulocytosis'
+                    ],
+                    note: 'Combine MCV with RDW and peripheral smear review for accurate morphologic classification.'
+                },
+                mch: {
+                    badge: 'RBC Indices • CBC Guide',
+                    title: 'MCH (Mean Corpuscular Hemoglobin)',
+                    summary: 'Represents the average mass (weight) of hemoglobin contained in a single red blood cell, measured in picograms (pg).',
+                    ranges: [
+                        ['Adults', '27 – 33 pg/cell']
+                    ],
+                    low: [
+                        'Iron deficiency anemia',
+                        'Thalassemia and impaired globin synthesis'
+                    ],
+                    high: [
+                        'Megaloblastic anemia (B12/folate deficiency)',
+                        'Macrocytosis without proportional hemoglobin dilution'
+                    ],
+                    note: 'MCH generally tracks closely with MCV across most hematologic conditions.'
+                },
+                mchc: {
+                    badge: 'RBC Indices • CBC Guide',
+                    title: 'MCHC (Mean Corpuscular Hemoglobin Concentration)',
+                    summary: 'Measures the average concentration of hemoglobin relative to the volume of packed red blood cells (g/dL).',
+                    ranges: [
+                        ['Adults', '32 – 36 g/dL']
+                    ],
+                    low: [
+                        'Hypochromic anemias (especially iron deficiency)',
+                        'Severe hemoglobin synthesis defects'
+                    ],
+                    high: [
+                        'Hereditary spherocytosis (true cellular density)',
+                        'Pre-analytical artifacts such as cold agglutinins or lipemia'
+                    ],
+                    note: 'Markedly elevated MCHC warrants checking for specimen clumping or lipemia.'
+                },
+                rdw: {
+                    badge: 'RBC Indices • CBC Guide',
+                    title: 'RDW (Red Cell Distribution Width)',
+                    summary: 'Quantifies variation in red blood cell size (anisocytosis); helps distinguish early iron deficiency from uncomplicated thalassemia trait.',
+                    ranges: [
+                        ['RDW-CV (Typical)', '11.5% – 14.5%']
+                    ],
+                    low: [
+                        'Generally not clinically significant on its own'
+                    ],
+                    high: [
+                        'Early iron deficiency anemia (often elevated before Hb drops)',
+                        'Mixed nutritional deficiencies (iron + B12/folate)',
+                        'Recent transfusion, bleeding, or active hemolysis'
+                    ],
+                    note: 'Interpreting RDW together with MCV narrows the differential diagnosis of anemia.'
+                },
+                tlc: {
+                    badge: 'WBC Line • CBC Guide',
+                    title: 'Total WBC (TLC — Total Leukocyte Count)',
+                    summary: 'Measures the total number of white blood cells circulating in blood, reflecting immune response, infection, or marrow activity.',
+                    ranges: [
+                        ['Adults', '4,000 – 11,000 /µL (4.0 – 11.0 × 10⁹/L)'],
+                        ['Children', '5,000 – 15,000 /µL (age-dependent)']
+                    ],
+                    low: [
+                        'Viral infections or overwhelming sepsis',
+                        'Bone marrow suppression, chemotherapy, or drugs',
+                        'Autoimmune neutropenia or hypersplenism'
+                    ],
+                    high: [
+                        'Bacterial infections and acute inflammation',
+                        'Physical stress, trauma, or corticosteroids',
+                        'Myeloproliferative disorders or leukemias'
+                    ],
+                    note: 'Always review the WBC differential (Neutrophils, Lymphocytes, Eosinophils, Monocytes) with TLC.'
+                },
+                neutrophils: {
+                    badge: 'WBC Differential • CBC Guide',
+                    title: 'Neutrophils',
+                    summary: 'The most abundant granulocytes and first-line phagocytes defending against bacterial infections and acute tissue injury.',
+                    ranges: [
+                        ['Relative (Adults)', '40% – 70% of WBC'],
+                        ['Absolute (ANC)', '1,500 – 8,000 /µL']
+                    ],
+                    low: [
+                        'Post-viral neutropenia, medications, or radiation',
+                        'Severe sepsis, marrow failure, or B12/folate deficiency'
+                    ],
+                    high: [
+                        'Acute bacterial infections',
+                        'Steroid therapy, smoking, burns, or infarction'
+                    ],
+                    note: 'Absolute Neutrophil Count (ANC) is critical for assessing infection risk.'
+                },
+                lymphocytes: {
+                    badge: 'WBC Differential • CBC Guide',
